@@ -1,17 +1,17 @@
 Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
-const require_messages = require("./messages-vUDkl1-0.cjs");
-const require_install = require("./install-C_M5WK98.cjs");
-const require_src = require("./src-SpeGbMJx.cjs");
 let node_child_process = require("node:child_process");
 let node_path = require("node:path");
-//#region src/runtime.ts
+const require_messages = require("./messages-eb3f1874.cjs");
+const require_src = require("./src-4e45f2f4.cjs");
+const require_install = require("./install-ac45a0c4.cjs");
+// src/runtime.ts
 /** The launcher ABI this runtime needs; a launcher runs runtimes of its own ABI or one below (spec RUN-2). */
 const abi = 1;
 /** Entry point `bootstrap.cjs` calls; returns the exit code. */
 async function main(selector, argv, options) {
 	try {
 		if (selector === "cli") {
-			const { run } = await Promise.resolve().then(() => require("./dispatch-B9OSfqsn.cjs"));
+			const { run } = await Promise.resolve().then(() => require("./dispatch-b09cc0ed.cjs"));
 			return await run(argv, {
 				home: options.home,
 				env: process.env
@@ -32,10 +32,10 @@ async function main(selector, argv, options) {
 * The lock is tried once without waiting: npm must never wait on a setup, and `current` is always runnable.
 */
 async function recoverLeftovers(home) {
-	const { resolveDirs } = await Promise.resolve().then(() => require("./home-BaoZZSBy.cjs")).then((n) => n.home_exports);
-	const { hasJournals, recoverDeadJournals } = await Promise.resolve().then(() => require("./journal-_bs-eJRJ.cjs")).then((n) => n.journal_exports);
-	const { lockOwnerLive, readLock, tryLock } = await Promise.resolve().then(() => require("./lock-DBeYN-Zg.cjs")).then((n) => n.lock_exports);
-	const { ownerRecord } = await Promise.resolve().then(() => require("./lease-HBD4CmBx.cjs")).then((n) => n.lease_exports);
+	const { resolveDirs } = await Promise.resolve().then(() => require("./home-afd6f4a6.cjs")).then((n) => n.home_exports);
+	const { hasJournals, recoverDeadJournals } = await Promise.resolve().then(() => require("./journal-e0f35867.cjs")).then((n) => n.journal_exports);
+	const { lockOwnerLive, readLock, tryLock } = await Promise.resolve().then(() => require("./lock-9936a1be.cjs")).then((n) => n.lock_exports);
+	const { ownerRecord } = await Promise.resolve().then(() => require("./lease-ff3a55d9.cjs")).then((n) => n.lease_exports);
 	const dirs = resolveDirs(process.env, home);
 	if (!hasJournals(dirs.journal)) return;
 	const owner = ownerRecord(dirs.machine.id);
@@ -58,7 +58,7 @@ async function launch(selector, argv, home) {
 	await recoverLeftovers(home);
 	let installer = null;
 	const lazy = () => {
-		installer ??= Promise.resolve().then(() => require("./install-C_M5WK98.cjs")).then((n) => n.install_exports).then((install) => install.createInstaller(install.createContext(env, home)));
+		installer ??= Promise.resolve().then(() => require("./install-ac45a0c4.cjs")).then((n) => n.install_exports).then((install) => install.createInstaller(install.createContext(env, home)));
 		return installer;
 	};
 	const providers = {
@@ -73,9 +73,9 @@ async function launch(selector, argv, home) {
 	const script = selector === "npx" ? "npx-cli.js" : "npm-cli.js";
 	if (result.kind === "own" || result.selection === null) return runChild((0, node_path.join)((0, node_path.dirname)(result.cliPath), script), argv, null);
 	const ensured = await (await lazy()).ensure(result.selection);
-	const { createLease, ownerRecord } = await Promise.resolve().then(() => require("./lease-HBD4CmBx.cjs")).then((n) => n.lease_exports);
-	const { startIdentity } = await Promise.resolve().then(() => require("./proc-hB8N9WjN.cjs")).then((n) => n.proc_exports);
-	const { resolveDirs } = await Promise.resolve().then(() => require("./home-BaoZZSBy.cjs")).then((n) => n.home_exports);
+	const { createLease, ownerRecord } = await Promise.resolve().then(() => require("./lease-ff3a55d9.cjs")).then((n) => n.lease_exports);
+	const { startIdentity } = await Promise.resolve().then(() => require("./proc-ca81acc0.cjs")).then((n) => n.proc_exports);
+	const { resolveDirs } = await Promise.resolve().then(() => require("./home-afd6f4a6.cjs")).then((n) => n.home_exports);
 	const machineId = resolveDirs(env, home).machine.id;
 	const leaseForChild = (child) => {
 		const pid = child.pid;
@@ -137,7 +137,6 @@ function runChild(script, argv, release, onSpawn = null) {
 		});
 	});
 }
-//#endregion
 exports.abi = abi;
 exports.main = main;
 exports.runChild = runChild;

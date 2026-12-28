@@ -1,23 +1,13 @@
-const require_rolldown_runtime = require("./rolldown-runtime-BGT596CS.cjs");
-const require_proc = require("./proc-hB8N9WjN.cjs");
-let node_path = require("node:path");
-let node_fs = require("node:fs");
+const require_rolldown_runtime = require("./rolldown-runtime-15335311.cjs");
 let node_crypto = require("node:crypto");
+let node_fs = require("node:fs");
 let node_os = require("node:os");
-//#region src/state/lease.ts
+let node_path = require("node:path");
+const require_proc = require("./proc-ca81acc0.cjs");
+// src/state/lease.ts
 var lease_exports = /* @__PURE__ */ require_rolldown_runtime.__exportAll({
-	acquireShared: () => acquireShared,
-	createGate: () => createGate,
 	createLease: () => createLease,
-	gatePath: () => gatePath,
-	leaseSurvived: () => leaseSurvived,
-	leasesDir: () => leasesDir,
-	listLeases: () => listLeases,
-	newToken: () => newToken,
-	ownerLive: () => ownerLive,
-	ownerRecord: () => ownerRecord,
-	readOwner: () => readOwner,
-	removeGate: () => removeGate
+	ownerRecord: () => ownerRecord
 });
 function leasesDir(entry) {
 	return `${entry}.leases`;
@@ -149,7 +139,6 @@ function createGate(entry, owner) {
 function removeGate(entry) {
 	(0, node_fs.rmSync)(gatePath(entry), { force: true });
 }
-//#endregion
 Object.defineProperty(exports, "acquireShared", {
 	enumerable: true,
 	get: function() {

@@ -1,16 +1,11 @@
-const require_rolldown_runtime = require("./rolldown-runtime-BGT596CS.cjs");
+const require_rolldown_runtime = require("./rolldown-runtime-15335311.cjs");
 let node_child_process = require("node:child_process");
-let node_path = require("node:path");
-let node_fs = require("node:fs");
 let node_crypto = require("node:crypto");
+let node_fs = require("node:fs");
 let node_os = require("node:os");
-//#region src/setup/home.ts
-var home_exports = /* @__PURE__ */ require_rolldown_runtime.__exportAll({
-	cacheBase: () => cacheBase,
-	defaultHome: () => defaultHome,
-	readMachineId: () => readMachineId,
-	resolveDirs: () => resolveDirs
-});
+let node_path = require("node:path");
+// src/setup/home.ts
+var home_exports = /* @__PURE__ */ require_rolldown_runtime.__exportAll({ resolveDirs: () => resolveDirs });
 function localAppData(env) {
 	return env["LOCALAPPDATA"] ?? (0, node_path.join)((0, node_os.homedir)(), "AppData", "Local");
 }
@@ -76,7 +71,6 @@ function resolveDirs(env = process.env, home = env["NPM_VM_HOME"] || defaultHome
 		machine
 	};
 }
-//#endregion
 Object.defineProperty(exports, "home_exports", {
 	enumerable: true,
 	get: function() {

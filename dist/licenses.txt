@@ -1,9 +1,9 @@
 Name: tar
-Version: 7.5.22
+Version: 8.1.12
 License: BlueOak-1.0.0
 Private: false
-Description: tar for node
-Repository: https://github.com/isaacs/node-tar.git
+Description: tar for JavaScript
+Repository: git+https://github.com/isaacs/node-tar.git
 Author: Isaac Z. Schlueter
 License Text:
 ===
@@ -210,7 +210,7 @@ IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 ---
 
 Name: @npmcli/config
-Version: 10.14.0
+Version: 10.14.1
 License: ISC
 Private: false
 Description: Configuration management for the npm cli
@@ -750,7 +750,7 @@ USE OR PERFORMANCE OF THIS SOFTWARE.
 ---
 
 Name: ci-info
-Version: 4.4.0
+Version: 4.5.0
 License: MIT
 Private: false
 Description: Get details about the current Continuous Integration environment
@@ -787,7 +787,7 @@ SOFTWARE.
 ---
 
 Name: @mawesome/npm-vm
-Version: 0.1.0
+Version: 0.1.1
 License: MIT
 Private: false
 Description: Run the npm version a project declares in devEngines, whatever Node is active
@@ -798,7 +798,7 @@ Author: Manzoor Ahmad Wani
 ---
 
 Name: undici
-Version: 7.30.0
+Version: 7.30.5
 License: MIT
 Private: false
 Description: An HTTP/1.1 client, written from scratch for Node.js
@@ -897,7 +897,7 @@ SOFTWARE.
 ---
 
 Name: brace-expansion
-Version: 5.0.9
+Version: 5.1.6
 License: MIT
 Private: false
 Description: Brace expansion as known from sh/bash
@@ -1281,7 +1281,7 @@ Private: false
 ---
 
 Name: fast-xml-parser
-Version: 5.11.2
+Version: 5.12.2
 License: MIT
 Private: false
 Description: Validate XML, Parse XML, Build XML without C/C++ based libraries
@@ -1325,7 +1325,7 @@ Author: Amit Gupta (https://solothought.com)
 ---
 
 Name: xml-naming
-Version: 0.3.0
+Version: 0.3.1
 License: MIT
 Private: false
 Description: Validates XML name productions — Name, NCName, QName, NMToken, NMTokens — for XML 1.0 and 1.1
@@ -1462,7 +1462,7 @@ SOFTWARE.
 ---
 
 Name: is-unsafe
-Version: 2.0.2
+Version: 2.0.4
 License: MIT
 Private: false
 Description: Zero-dependency, DOM-free, pure predicate for detecting unsafe strings across HTML, XML, SVG, SQL, SHELL, and REGEX contexts
@@ -1496,7 +1496,7 @@ SOFTWARE.
 ---
 
 Name: fast-xml-builder
-Version: 1.3.1
+Version: 1.3.4
 License: MIT
 Private: false
 Description: Build XML from JSON without C/C++ based libraries
@@ -3183,12 +3183,12 @@ USE OR PERFORMANCE OF THIS SOFTWARE.
 ---
 
 Name: http-cache-semantics
-Version: 4.2.0
+Version: 4.3.0
 License: BSD-2-Clause
 Private: false
 Description: Parses Cache-Control and other headers. Helps building correct HTTP caches and proxies
 Repository: git+https://github.com/kornelski/http-cache-semantics.git
-Author: Kornel Lesiński <npms2@geekhood.net> (https://kornel.ski/)
+Author: Kornel Lesiński <kornel@geekhood.net> (https://kornel.ski/)
 License Text:
 ===
 
@@ -3605,7 +3605,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ---
 
 Name: ip-address
-Version: 10.7.0
+Version: 10.7.8
 License: MIT
 Private: false
 Description: A library for parsing IPv4 and IPv6 IP addresses in node and the browser.
@@ -4397,7 +4397,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 ---
 
 Name: semver
-Version: 7.8.5
+Version: 7.8.6
 License: ISC
 Private: false
 Description: The semantic version parser used by npm.
@@ -4453,7 +4453,7 @@ IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 ---
 
 Name: lru-cache
-Version: 11.5.2
+Version: 11.6.6
 License: BlueOak-1.0.0
 Private: false
 Description: A cache object that deletes the least-recently-used items.
@@ -4521,7 +4521,7 @@ software or this license, under any kind of legal claim.***
 ---
 
 Name: glob
-Version: 13.0.6
+Version: 13.0.7
 License: BlueOak-1.0.0
 Private: false
 Description: the most correct and second fastest glob implementation in JavaScript
@@ -4694,50 +4694,6 @@ LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE A
 IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
 WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
 SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
----
-
-Name: has-flag
-Version: 4.0.0
-License: MIT
-Private: false
-Description: Check if argv has a specific flag
-Repository: undefined
-Author: Sindre Sorhus <sindresorhus@gmail.com> (sindresorhus.com)
-License Text:
-===
-
-MIT License
-
-Copyright (c) Sindre Sorhus <sindresorhus@gmail.com> (sindresorhus.com)
-
-Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
----
-
-Name: supports-color
-Version: 7.2.0
-License: MIT
-Private: false
-Description: Detect whether a terminal supports color
-Repository: undefined
-Author: Sindre Sorhus <sindresorhus@gmail.com> (sindresorhus.com)
-License Text:
-===
-
-MIT License
-
-Copyright (c) Sindre Sorhus <sindresorhus@gmail.com> (sindresorhus.com)
-
-Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ---
 

@@ -1,8 +1,17 @@
-import { i as __require, t as __commonJSMin } from "./rolldown-runtime-CbG-q-O0.js";
-import { t as require_semver } from "./semver-BS9OiNzT.js";
-import { a as require_lib$11, i as require_index_min, n as require_lib$10, r as require_index_min$1, t as require_commonjs$3 } from "./commonjs-Dtsxoy7i.js";
-import { i as require_src, n as require_dist$12, r as require_dist$10, t as require_dist$11 } from "./dist-B6fi0TOi.js";
-//#region ../../node_modules/.pnpm/@sigstore+protobuf-specs@0.5.1/node_modules/@sigstore/protobuf-specs/dist/__generated__/envelope.js
+/* istanbul ignore file */
+/* istanbul ignore file */
+/* istanbul ignore file */
+import { __commonJSMin } from "./rolldown-runtime-7ecf9146.js";
+import { require_commonjs as require_commonjs$3, require_index_min as require_index_min$1, require_index_min$1 as require_index_min, require_lib as require_lib$10, require_lib$1 as require_lib$11 } from "./commonjs-b048ab9f.js";
+import { require_semver } from "./semver-abac9718.js";
+import { require_dist as require_dist$11, require_dist$1 as require_dist$12, require_dist$2 as require_dist$10, require_src } from "./dist-5c7bd69c.js";
+import { createRequire as __createRequire } from "node:module";
+function __require() {
+	const require = __createRequire(import.meta.url);
+	__require = () => require;
+	return require;
+}
+// ../../node_modules/.pnpm/@sigstore+protobuf-specs@0.5.1/node_modules/@sigstore/protobuf-specs/dist/__generated__/envelope.js
 var require_envelope = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.Signature = exports.Envelope = void 0;
@@ -46,8 +55,7 @@ var require_envelope = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return value !== null && value !== void 0;
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+protobuf-specs@0.5.1/node_modules/@sigstore/protobuf-specs/dist/__generated__/google/protobuf/timestamp.js
+// ../../node_modules/.pnpm/@sigstore+protobuf-specs@0.5.1/node_modules/@sigstore/protobuf-specs/dist/__generated__/google/protobuf/timestamp.js
 var require_timestamp$3 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.Timestamp = void 0;
@@ -69,8 +77,7 @@ var require_timestamp$3 = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return value !== null && value !== void 0;
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+protobuf-specs@0.5.1/node_modules/@sigstore/protobuf-specs/dist/__generated__/sigstore_common.js
+// ../../node_modules/.pnpm/@sigstore+protobuf-specs@0.5.1/node_modules/@sigstore/protobuf-specs/dist/__generated__/sigstore_common.js
 var require_sigstore_common = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.TimeRange = exports.X509CertificateChain = exports.SubjectAlternativeName = exports.X509Certificate = exports.DistinguishedName = exports.ObjectIdentifierValuePair = exports.ObjectIdentifier = exports.PublicKeyIdentifier = exports.PublicKey = exports.RFC3161SignedTimestamp = exports.LogId = exports.MessageSignature = exports.HashOutput = exports.SubjectAlternativeNameType = exports.PublicKeyDetails = exports.HashAlgorithm = void 0;
@@ -548,8 +555,7 @@ var require_sigstore_common = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return value !== null && value !== void 0;
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+protobuf-specs@0.5.1/node_modules/@sigstore/protobuf-specs/dist/__generated__/sigstore_rekor.js
+// ../../node_modules/.pnpm/@sigstore+protobuf-specs@0.5.1/node_modules/@sigstore/protobuf-specs/dist/__generated__/sigstore_rekor.js
 var require_sigstore_rekor = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.TransparencyLogEntry = exports.InclusionPromise = exports.InclusionProof = exports.Checkpoint = exports.KindVersion = void 0;
@@ -642,8 +648,7 @@ var require_sigstore_rekor = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return value !== null && value !== void 0;
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+protobuf-specs@0.5.1/node_modules/@sigstore/protobuf-specs/dist/__generated__/sigstore_bundle.js
+// ../../node_modules/.pnpm/@sigstore+protobuf-specs@0.5.1/node_modules/@sigstore/protobuf-specs/dist/__generated__/sigstore_bundle.js
 var require_sigstore_bundle = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.Bundle = exports.VerificationMaterial = exports.TimestampVerificationData = void 0;
@@ -714,8 +719,7 @@ var require_sigstore_bundle = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return value !== null && value !== void 0;
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+protobuf-specs@0.5.1/node_modules/@sigstore/protobuf-specs/dist/__generated__/sigstore_trustroot.js
+// ../../node_modules/.pnpm/@sigstore+protobuf-specs@0.5.1/node_modules/@sigstore/protobuf-specs/dist/__generated__/sigstore_trustroot.js
 var require_sigstore_trustroot = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.ClientTrustConfig = exports.ServiceConfiguration = exports.Service = exports.SigningConfig = exports.TrustedRoot = exports.CertificateAuthority = exports.TransparencyLogInstance = exports.ServiceSelector = void 0;
@@ -909,8 +913,7 @@ var require_sigstore_trustroot = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return value !== null && value !== void 0;
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+protobuf-specs@0.5.1/node_modules/@sigstore/protobuf-specs/dist/__generated__/sigstore_verification.js
+// ../../node_modules/.pnpm/@sigstore+protobuf-specs@0.5.1/node_modules/@sigstore/protobuf-specs/dist/__generated__/sigstore_verification.js
 var require_sigstore_verification = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.Input = exports.Artifact = exports.ArtifactVerificationOptions_ObserverTimestampOptions = exports.ArtifactVerificationOptions_TlogIntegratedTimestampOptions = exports.ArtifactVerificationOptions_TimestampAuthorityOptions = exports.ArtifactVerificationOptions_CtlogOptions = exports.ArtifactVerificationOptions_TlogOptions = exports.ArtifactVerificationOptions = exports.PublicKeyIdentities = exports.CertificateIdentities = exports.CertificateIdentity = void 0;
@@ -1103,10 +1106,9 @@ var require_sigstore_verification = /* @__PURE__ */ __commonJSMin(((exports) => 
 		return value !== null && value !== void 0;
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+protobuf-specs@0.5.1/node_modules/@sigstore/protobuf-specs/dist/index.js
-var require_dist$9 = /* @__PURE__ */ __commonJSMin(((exports) => {
-	var __createBinding = exports && exports.__createBinding || (Object.create ? (function(o, m, k, k2) {
+// ../../node_modules/.pnpm/@sigstore+protobuf-specs@0.5.1/node_modules/@sigstore/protobuf-specs/dist/index.js
+var require_dist$9 = /* @__PURE__ */ __commonJSMin(((exports, module, this$42) => {
+	var __createBinding = this$42 && this$42.__createBinding || (Object.create ? (function(o, m, k, k2) {
 		if (k2 === void 0) k2 = k;
 		var desc = Object.getOwnPropertyDescriptor(m, k);
 		if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) desc = {
@@ -1120,8 +1122,8 @@ var require_dist$9 = /* @__PURE__ */ __commonJSMin(((exports) => {
 		if (k2 === void 0) k2 = k;
 		o[k2] = m[k];
 	}));
-	var __exportStar = exports && exports.__exportStar || function(m, exports$3) {
-		for (var p in m) if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports$3, p)) __createBinding(exports$3, m, p);
+	var __exportStar = this$42 && this$42.__exportStar || function(m, exports) {
+		for (var p in m) if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports, p)) __createBinding(exports, m, p);
 	};
 	Object.defineProperty(exports, "__esModule", { value: true });
 	__exportStar(require_envelope(), exports);
@@ -1131,8 +1133,7 @@ var require_dist$9 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	__exportStar(require_sigstore_trustroot(), exports);
 	__exportStar(require_sigstore_verification(), exports);
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+bundle@4.0.0/node_modules/@sigstore/bundle/dist/bundle.js
+// ../../node_modules/.pnpm/@sigstore+bundle@4.0.0/node_modules/@sigstore/bundle/dist/bundle.js
 var require_bundle$2 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.BUNDLE_V03_MEDIA_TYPE = exports.BUNDLE_V03_LEGACY_MEDIA_TYPE = exports.BUNDLE_V02_MEDIA_TYPE = exports.BUNDLE_V01_MEDIA_TYPE = void 0;
@@ -1157,8 +1158,7 @@ var require_bundle$2 = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return b.content.$case === "dsseEnvelope";
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+bundle@4.0.0/node_modules/@sigstore/bundle/dist/build.js
+// ../../node_modules/.pnpm/@sigstore+bundle@4.0.0/node_modules/@sigstore/bundle/dist/build.js
 var require_build$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.toMessageSignatureBundle = toMessageSignatureBundle;
@@ -1227,8 +1227,7 @@ var require_build$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 		};
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+bundle@4.0.0/node_modules/@sigstore/bundle/dist/error.js
+// ../../node_modules/.pnpm/@sigstore+bundle@4.0.0/node_modules/@sigstore/bundle/dist/error.js
 var require_error$8 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.ValidationError = void 0;
@@ -1240,8 +1239,7 @@ var require_error$8 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	};
 	exports.ValidationError = ValidationError;
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+bundle@4.0.0/node_modules/@sigstore/bundle/dist/validate.js
+// ../../node_modules/.pnpm/@sigstore+bundle@4.0.0/node_modules/@sigstore/bundle/dist/validate.js
 var require_validate = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.assertBundle = assertBundle;
@@ -1338,8 +1336,7 @@ var require_validate = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return invalidValues;
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+bundle@4.0.0/node_modules/@sigstore/bundle/dist/serialized.js
+// ../../node_modules/.pnpm/@sigstore+bundle@4.0.0/node_modules/@sigstore/bundle/dist/serialized.js
 var require_serialized = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.envelopeToJSON = exports.envelopeFromJSON = exports.bundleToJSON = exports.bundleFromJSON = void 0;
@@ -1373,8 +1370,7 @@ var require_serialized = /* @__PURE__ */ __commonJSMin(((exports) => {
 	};
 	exports.envelopeToJSON = envelopeToJSON;
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+bundle@4.0.0/node_modules/@sigstore/bundle/dist/index.js
+// ../../node_modules/.pnpm/@sigstore+bundle@4.0.0/node_modules/@sigstore/bundle/dist/index.js
 var require_dist$8 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.isBundleV01 = exports.assertBundleV02 = exports.assertBundleV01 = exports.assertBundleLatest = exports.assertBundle = exports.envelopeToJSON = exports.envelopeFromJSON = exports.bundleToJSON = exports.bundleFromJSON = exports.ValidationError = exports.isBundleWithPublicKey = exports.isBundleWithMessageSignature = exports.isBundleWithDsseEnvelope = exports.isBundleWithCertificateChain = exports.BUNDLE_V03_MEDIA_TYPE = exports.BUNDLE_V03_LEGACY_MEDIA_TYPE = exports.BUNDLE_V02_MEDIA_TYPE = exports.BUNDLE_V01_MEDIA_TYPE = exports.toMessageSignatureBundle = exports.toDSSEBundle = void 0;
@@ -1504,8 +1500,7 @@ var require_dist$8 = /* @__PURE__ */ __commonJSMin(((exports) => {
 		}
 	});
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+core@3.2.1/node_modules/@sigstore/core/dist/stream.js
+// ../../node_modules/.pnpm/@sigstore+core@3.2.1/node_modules/@sigstore/core/dist/stream.js
 var require_stream = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.ByteStream = void 0;
@@ -1597,8 +1592,7 @@ var require_stream = /* @__PURE__ */ __commonJSMin(((exports) => {
 		}
 	};
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+core@3.2.1/node_modules/@sigstore/core/dist/asn1/error.js
+// ../../node_modules/.pnpm/@sigstore+core@3.2.1/node_modules/@sigstore/core/dist/asn1/error.js
 var require_error$7 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.ASN1TypeError = exports.ASN1ParseError = void 0;
@@ -1607,8 +1601,7 @@ var require_error$7 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	var ASN1TypeError = class extends Error {};
 	exports.ASN1TypeError = ASN1TypeError;
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+core@3.2.1/node_modules/@sigstore/core/dist/asn1/length.js
+// ../../node_modules/.pnpm/@sigstore+core@3.2.1/node_modules/@sigstore/core/dist/asn1/length.js
 var require_length = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.decodeLength = decodeLength;
@@ -1635,8 +1628,7 @@ var require_length = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return Buffer.from([128 | bytes.length, ...bytes]);
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+core@3.2.1/node_modules/@sigstore/core/dist/asn1/parse.js
+// ../../node_modules/.pnpm/@sigstore+core@3.2.1/node_modules/@sigstore/core/dist/asn1/parse.js
 var require_parse = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.parseInteger = parseInteger;
@@ -1706,8 +1698,7 @@ var require_parse = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return bits;
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+core@3.2.1/node_modules/@sigstore/core/dist/asn1/tag.js
+// ../../node_modules/.pnpm/@sigstore+core@3.2.1/node_modules/@sigstore/core/dist/asn1/tag.js
 var require_tag = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.ASN1Tag = void 0;
@@ -1775,8 +1766,7 @@ var require_tag = /* @__PURE__ */ __commonJSMin(((exports) => {
 	};
 	exports.ASN1Tag = ASN1Tag;
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+core@3.2.1/node_modules/@sigstore/core/dist/asn1/obj.js
+// ../../node_modules/.pnpm/@sigstore+core@3.2.1/node_modules/@sigstore/core/dist/asn1/obj.js
 var require_obj = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.ASN1Obj = void 0;
@@ -1856,8 +1846,7 @@ var require_obj = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return subs;
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+core@3.2.1/node_modules/@sigstore/core/dist/asn1/index.js
+// ../../node_modules/.pnpm/@sigstore+core@3.2.1/node_modules/@sigstore/core/dist/asn1/index.js
 var require_asn1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.ASN1Obj = void 0;
@@ -1869,10 +1858,9 @@ var require_asn1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 		}
 	});
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+core@3.2.1/node_modules/@sigstore/core/dist/crypto.js
-var require_crypto = /* @__PURE__ */ __commonJSMin(((exports) => {
-	var __importDefault = exports && exports.__importDefault || function(mod) {
+// ../../node_modules/.pnpm/@sigstore+core@3.2.1/node_modules/@sigstore/core/dist/crypto.js
+var require_crypto = /* @__PURE__ */ __commonJSMin(((exports, module, this$41) => {
+	var __importDefault = this$41 && this$41.__importDefault || function(mod) {
 		return mod && mod.__esModule ? mod : { "default": mod };
 	};
 	Object.defineProperty(exports, "__esModule", { value: true });
@@ -1880,29 +1868,29 @@ var require_crypto = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.digest = digest;
 	exports.verify = verify;
 	exports.bufferEqual = bufferEqual;
-	const crypto_1$5 = __importDefault(__require("crypto"));
+	const crypto_1 = __importDefault((/* @__PURE__ */ __require())("crypto"));
 	function createPublicKey(key, type = "spki") {
 		if (typeof key === "string") {
-			if (key.startsWith("-----")) return crypto_1$5.default.createPublicKey(key);
-			else return crypto_1$5.default.createPublicKey({
+			if (key.startsWith("-----")) return crypto_1.default.createPublicKey(key);
+			else return crypto_1.default.createPublicKey({
 				key: Buffer.from(key, "base64"),
 				format: "der",
 				type
 			});
-		} else return crypto_1$5.default.createPublicKey({
+		} else return crypto_1.default.createPublicKey({
 			key,
 			format: "der",
 			type
 		});
 	}
 	function digest(algorithm, ...data) {
-		const hash = crypto_1$5.default.createHash(algorithm);
+		const hash = crypto_1.default.createHash(algorithm);
 		for (const d of data) hash.update(d);
 		return hash.digest();
 	}
 	function verify(data, key, signature, algorithm) {
 		try {
-			return crypto_1$5.default.verify(algorithm, data, key, signature);
+			return crypto_1.default.verify(algorithm, data, key, signature);
 		} catch (e) {
 			/* istanbul ignore next */
 			return false;
@@ -1910,15 +1898,14 @@ var require_crypto = /* @__PURE__ */ __commonJSMin(((exports) => {
 	}
 	function bufferEqual(a, b) {
 		try {
-			return crypto_1$5.default.timingSafeEqual(a, b);
+			return crypto_1.default.timingSafeEqual(a, b);
 		} catch {
 			/* istanbul ignore next */
 			return false;
 		}
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+core@3.2.1/node_modules/@sigstore/core/dist/dsse.js
+// ../../node_modules/.pnpm/@sigstore+core@3.2.1/node_modules/@sigstore/core/dist/dsse.js
 var require_dsse$4 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.preAuthEncoding = preAuthEncoding;
@@ -1933,8 +1920,7 @@ var require_dsse$4 = /* @__PURE__ */ __commonJSMin(((exports) => {
 		]);
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+core@3.2.1/node_modules/@sigstore/core/dist/encoding.js
+// ../../node_modules/.pnpm/@sigstore+core@3.2.1/node_modules/@sigstore/core/dist/encoding.js
 var require_encoding$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.base64Encode = base64Encode;
@@ -1948,8 +1934,7 @@ var require_encoding$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return Buffer.from(str, BASE64_ENCODING).toString(UTF8_ENCODING);
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+core@3.2.1/node_modules/@sigstore/core/dist/json.js
+// ../../node_modules/.pnpm/@sigstore+core@3.2.1/node_modules/@sigstore/core/dist/json.js
 var require_json = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.canonicalize = canonicalize;
@@ -1980,8 +1965,7 @@ var require_json = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return buffer;
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+core@3.2.1/node_modules/@sigstore/core/dist/pem.js
+// ../../node_modules/.pnpm/@sigstore+core@3.2.1/node_modules/@sigstore/core/dist/pem.js
 var require_pem = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.toDER = toDER;
@@ -2005,8 +1989,7 @@ var require_pem = /* @__PURE__ */ __commonJSMin(((exports) => {
 		].join("\n").concat("\n");
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+core@3.2.1/node_modules/@sigstore/core/dist/oid.js
+// ../../node_modules/.pnpm/@sigstore+core@3.2.1/node_modules/@sigstore/core/dist/oid.js
 var require_oid$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.SHA2_HASH_ALGOS = exports.RSA_SIGNATURE_ALGOS = exports.ECDSA_SIGNATURE_ALGOS = void 0;
@@ -2028,18 +2011,16 @@ var require_oid$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 		"2.16.840.1.101.3.4.2.3": "sha512"
 	};
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+core@3.2.1/node_modules/@sigstore/core/dist/rfc3161/error.js
+// ../../node_modules/.pnpm/@sigstore+core@3.2.1/node_modules/@sigstore/core/dist/rfc3161/error.js
 var require_error$6 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.RFC3161TimestampVerificationError = void 0;
 	var RFC3161TimestampVerificationError = class extends Error {};
 	exports.RFC3161TimestampVerificationError = RFC3161TimestampVerificationError;
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+core@3.2.1/node_modules/@sigstore/core/dist/rfc3161/tstinfo.js
-var require_tstinfo = /* @__PURE__ */ __commonJSMin(((exports) => {
-	var __createBinding = exports && exports.__createBinding || (Object.create ? (function(o, m, k, k2) {
+// ../../node_modules/.pnpm/@sigstore+core@3.2.1/node_modules/@sigstore/core/dist/rfc3161/tstinfo.js
+var require_tstinfo = /* @__PURE__ */ __commonJSMin(((exports, module, this$40) => {
+	var __createBinding = this$40 && this$40.__createBinding || (Object.create ? (function(o, m, k, k2) {
 		if (k2 === void 0) k2 = k;
 		var desc = Object.getOwnPropertyDescriptor(m, k);
 		if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) desc = {
@@ -2053,7 +2034,7 @@ var require_tstinfo = /* @__PURE__ */ __commonJSMin(((exports) => {
 		if (k2 === void 0) k2 = k;
 		o[k2] = m[k];
 	}));
-	var __setModuleDefault = exports && exports.__setModuleDefault || (Object.create ? (function(o, v) {
+	var __setModuleDefault = this$40 && this$40.__setModuleDefault || (Object.create ? (function(o, v) {
 		Object.defineProperty(o, "default", {
 			enumerable: true,
 			value: v
@@ -2061,7 +2042,7 @@ var require_tstinfo = /* @__PURE__ */ __commonJSMin(((exports) => {
 	}) : function(o, v) {
 		o["default"] = v;
 	});
-	var __importStar = exports && exports.__importStar || (function() {
+	var __importStar = this$40 && this$40.__importStar || (function() {
 		var ownKeys = function(o) {
 			ownKeys = Object.getOwnPropertyNames || function(o) {
 				var ar = [];
@@ -2116,10 +2097,9 @@ var require_tstinfo = /* @__PURE__ */ __commonJSMin(((exports) => {
 	};
 	exports.TSTInfo = TSTInfo;
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+core@3.2.1/node_modules/@sigstore/core/dist/rfc3161/timestamp.js
-var require_timestamp$2 = /* @__PURE__ */ __commonJSMin(((exports) => {
-	var __createBinding = exports && exports.__createBinding || (Object.create ? (function(o, m, k, k2) {
+// ../../node_modules/.pnpm/@sigstore+core@3.2.1/node_modules/@sigstore/core/dist/rfc3161/timestamp.js
+var require_timestamp$2 = /* @__PURE__ */ __commonJSMin(((exports, module, this$39) => {
+	var __createBinding = this$39 && this$39.__createBinding || (Object.create ? (function(o, m, k, k2) {
 		if (k2 === void 0) k2 = k;
 		var desc = Object.getOwnPropertyDescriptor(m, k);
 		if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) desc = {
@@ -2133,7 +2113,7 @@ var require_timestamp$2 = /* @__PURE__ */ __commonJSMin(((exports) => {
 		if (k2 === void 0) k2 = k;
 		o[k2] = m[k];
 	}));
-	var __setModuleDefault = exports && exports.__setModuleDefault || (Object.create ? (function(o, v) {
+	var __setModuleDefault = this$39 && this$39.__setModuleDefault || (Object.create ? (function(o, v) {
 		Object.defineProperty(o, "default", {
 			enumerable: true,
 			value: v
@@ -2141,7 +2121,7 @@ var require_timestamp$2 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	}) : function(o, v) {
 		o["default"] = v;
 	});
-	var __importStar = exports && exports.__importStar || (function() {
+	var __importStar = this$39 && this$39.__importStar || (function() {
 		var ownKeys = function(o) {
 			ownKeys = Object.getOwnPropertyNames || function(o) {
 				var ar = [];
@@ -2277,8 +2257,7 @@ var require_timestamp$2 = /* @__PURE__ */ __commonJSMin(((exports) => {
 		}
 	};
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+core@3.2.1/node_modules/@sigstore/core/dist/rfc3161/index.js
+// ../../node_modules/.pnpm/@sigstore+core@3.2.1/node_modules/@sigstore/core/dist/rfc3161/index.js
 var require_rfc3161 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.RFC3161Timestamp = void 0;
@@ -2290,10 +2269,9 @@ var require_rfc3161 = /* @__PURE__ */ __commonJSMin(((exports) => {
 		}
 	});
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+core@3.2.1/node_modules/@sigstore/core/dist/x509/sct.js
-var require_sct$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
-	var __createBinding = exports && exports.__createBinding || (Object.create ? (function(o, m, k, k2) {
+// ../../node_modules/.pnpm/@sigstore+core@3.2.1/node_modules/@sigstore/core/dist/x509/sct.js
+var require_sct$1 = /* @__PURE__ */ __commonJSMin(((exports, module, this$38) => {
+	var __createBinding = this$38 && this$38.__createBinding || (Object.create ? (function(o, m, k, k2) {
 		if (k2 === void 0) k2 = k;
 		var desc = Object.getOwnPropertyDescriptor(m, k);
 		if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) desc = {
@@ -2307,7 +2285,7 @@ var require_sct$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 		if (k2 === void 0) k2 = k;
 		o[k2] = m[k];
 	}));
-	var __setModuleDefault = exports && exports.__setModuleDefault || (Object.create ? (function(o, v) {
+	var __setModuleDefault = this$38 && this$38.__setModuleDefault || (Object.create ? (function(o, v) {
 		Object.defineProperty(o, "default", {
 			enumerable: true,
 			value: v
@@ -2315,7 +2293,7 @@ var require_sct$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	}) : function(o, v) {
 		o["default"] = v;
 	});
-	var __importStar = exports && exports.__importStar || (function() {
+	var __importStar = this$38 && this$38.__importStar || (function() {
 		var ownKeys = function(o) {
 			ownKeys = Object.getOwnPropertyNames || function(o) {
 				var ar = [];
@@ -2413,8 +2391,7 @@ var require_sct$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 		}
 	};
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+core@3.2.1/node_modules/@sigstore/core/dist/x509/ext.js
+// ../../node_modules/.pnpm/@sigstore+core@3.2.1/node_modules/@sigstore/core/dist/x509/ext.js
 var require_ext = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.X509SCTExtension = exports.X509SubjectKeyIDExtension = exports.X509AuthorityKeyIDExtension = exports.X509SubjectAlternativeNameExtension = exports.X509KeyUsageExtension = exports.X509BasicConstraintsExtension = exports.X509Extension = void 0;
@@ -2528,10 +2505,9 @@ var require_ext = /* @__PURE__ */ __commonJSMin(((exports) => {
 	};
 	exports.X509SCTExtension = X509SCTExtension;
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+core@3.2.1/node_modules/@sigstore/core/dist/x509/cert.js
-var require_cert = /* @__PURE__ */ __commonJSMin(((exports) => {
-	var __createBinding = exports && exports.__createBinding || (Object.create ? (function(o, m, k, k2) {
+// ../../node_modules/.pnpm/@sigstore+core@3.2.1/node_modules/@sigstore/core/dist/x509/cert.js
+var require_cert = /* @__PURE__ */ __commonJSMin(((exports, module, this$37) => {
+	var __createBinding = this$37 && this$37.__createBinding || (Object.create ? (function(o, m, k, k2) {
 		if (k2 === void 0) k2 = k;
 		var desc = Object.getOwnPropertyDescriptor(m, k);
 		if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) desc = {
@@ -2545,7 +2521,7 @@ var require_cert = /* @__PURE__ */ __commonJSMin(((exports) => {
 		if (k2 === void 0) k2 = k;
 		o[k2] = m[k];
 	}));
-	var __setModuleDefault = exports && exports.__setModuleDefault || (Object.create ? (function(o, v) {
+	var __setModuleDefault = this$37 && this$37.__setModuleDefault || (Object.create ? (function(o, v) {
 		Object.defineProperty(o, "default", {
 			enumerable: true,
 			value: v
@@ -2553,7 +2529,7 @@ var require_cert = /* @__PURE__ */ __commonJSMin(((exports) => {
 	}) : function(o, v) {
 		o["default"] = v;
 	});
-	var __importStar = exports && exports.__importStar || (function() {
+	var __importStar = this$37 && this$37.__importStar || (function() {
 		var ownKeys = function(o) {
 			ownKeys = Object.getOwnPropertyNames || function(o) {
 				var ar = [];
@@ -2722,8 +2698,7 @@ var require_cert = /* @__PURE__ */ __commonJSMin(((exports) => {
 		}
 	};
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+core@3.2.1/node_modules/@sigstore/core/dist/x509/index.js
+// ../../node_modules/.pnpm/@sigstore+core@3.2.1/node_modules/@sigstore/core/dist/x509/index.js
 var require_x509 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.X509SCTExtension = exports.X509Certificate = exports.EXTENSION_OID_SCT = void 0;
@@ -2748,10 +2723,9 @@ var require_x509 = /* @__PURE__ */ __commonJSMin(((exports) => {
 		}
 	});
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+core@3.2.1/node_modules/@sigstore/core/dist/index.js
-var require_dist$7 = /* @__PURE__ */ __commonJSMin(((exports) => {
-	var __createBinding = exports && exports.__createBinding || (Object.create ? (function(o, m, k, k2) {
+// ../../node_modules/.pnpm/@sigstore+core@3.2.1/node_modules/@sigstore/core/dist/index.js
+var require_dist$7 = /* @__PURE__ */ __commonJSMin(((exports, module, this$36) => {
+	var __createBinding = this$36 && this$36.__createBinding || (Object.create ? (function(o, m, k, k2) {
 		if (k2 === void 0) k2 = k;
 		var desc = Object.getOwnPropertyDescriptor(m, k);
 		if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) desc = {
@@ -2765,7 +2739,7 @@ var require_dist$7 = /* @__PURE__ */ __commonJSMin(((exports) => {
 		if (k2 === void 0) k2 = k;
 		o[k2] = m[k];
 	}));
-	var __setModuleDefault = exports && exports.__setModuleDefault || (Object.create ? (function(o, v) {
+	var __setModuleDefault = this$36 && this$36.__setModuleDefault || (Object.create ? (function(o, v) {
 		Object.defineProperty(o, "default", {
 			enumerable: true,
 			value: v
@@ -2773,7 +2747,7 @@ var require_dist$7 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	}) : function(o, v) {
 		o["default"] = v;
 	});
-	var __importStar = exports && exports.__importStar || (function() {
+	var __importStar = this$36 && this$36.__importStar || (function() {
 		var ownKeys = function(o) {
 			ownKeys = Object.getOwnPropertyNames || function(o) {
 				var ar = [];
@@ -2840,8 +2814,7 @@ var require_dist$7 = /* @__PURE__ */ __commonJSMin(((exports) => {
 		}
 	});
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+sign@4.1.1_supports-color@7.2.0/node_modules/@sigstore/sign/dist/util/oidc.js
+// ../../node_modules/.pnpm/@sigstore+sign@4.1.1/node_modules/@sigstore/sign/dist/util/oidc.js
 var require_oidc = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.extractJWTSubject = extractJWTSubject;
@@ -2857,8 +2830,7 @@ var require_oidc = /* @__PURE__ */ __commonJSMin(((exports) => {
 		else throw new Error("JWT subject not found");
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+sign@4.1.1_supports-color@7.2.0/node_modules/@sigstore/sign/package.json
+// ../../node_modules/.pnpm/@sigstore+sign@4.1.1/node_modules/@sigstore/sign/package.json
 var require_package$5 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = {
 		"name": "@sigstore/sign",
@@ -2898,24 +2870,22 @@ var require_package$5 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		"engines": { "node": "^20.17.0 || >=22.9.0" }
 	};
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+sign@4.1.1_supports-color@7.2.0/node_modules/@sigstore/sign/dist/util/ua.js
-var require_ua = /* @__PURE__ */ __commonJSMin(((exports) => {
-	var __importDefault = exports && exports.__importDefault || function(mod) {
+// ../../node_modules/.pnpm/@sigstore+sign@4.1.1/node_modules/@sigstore/sign/dist/util/ua.js
+var require_ua = /* @__PURE__ */ __commonJSMin(((exports, module, this$35) => {
+	var __importDefault = this$35 && this$35.__importDefault || function(mod) {
 		return mod && mod.__esModule ? mod : { "default": mod };
 	};
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.getUserAgent = void 0;
-	const os_1$2 = __importDefault(__require("os"));
+	const os_1 = __importDefault((/* @__PURE__ */ __require())("os"));
 	const getUserAgent = () => {
-		return `sigstore-js/${require_package$5().version} (Node ${process.version}) (${os_1$2.default.platform()}/${os_1$2.default.arch()})`;
+		return `sigstore-js/${require_package$5().version} (Node ${process.version}) (${os_1.default.platform()}/${os_1.default.arch()})`;
 	};
 	exports.getUserAgent = getUserAgent;
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+sign@4.1.1_supports-color@7.2.0/node_modules/@sigstore/sign/dist/util/index.js
-var require_util$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
-	var __createBinding = exports && exports.__createBinding || (Object.create ? (function(o, m, k, k2) {
+// ../../node_modules/.pnpm/@sigstore+sign@4.1.1/node_modules/@sigstore/sign/dist/util/index.js
+var require_util$1 = /* @__PURE__ */ __commonJSMin(((exports, module, this$34) => {
+	var __createBinding = this$34 && this$34.__createBinding || (Object.create ? (function(o, m, k, k2) {
 		if (k2 === void 0) k2 = k;
 		var desc = Object.getOwnPropertyDescriptor(m, k);
 		if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) desc = {
@@ -2929,7 +2899,7 @@ var require_util$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 		if (k2 === void 0) k2 = k;
 		o[k2] = m[k];
 	}));
-	var __setModuleDefault = exports && exports.__setModuleDefault || (Object.create ? (function(o, v) {
+	var __setModuleDefault = this$34 && this$34.__setModuleDefault || (Object.create ? (function(o, v) {
 		Object.defineProperty(o, "default", {
 			enumerable: true,
 			value: v
@@ -2937,7 +2907,7 @@ var require_util$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	}) : function(o, v) {
 		o["default"] = v;
 	});
-	var __importStar = exports && exports.__importStar || (function() {
+	var __importStar = this$34 && this$34.__importStar || (function() {
 		var ownKeys = function(o) {
 			ownKeys = Object.getOwnPropertyNames || function(o) {
 				var ar = [];
@@ -2992,8 +2962,7 @@ var require_util$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.oidc = __importStar(require_oidc());
 	exports.ua = __importStar(require_ua());
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+sign@4.1.1_supports-color@7.2.0/node_modules/@sigstore/sign/dist/bundler/base.js
+// ../../node_modules/.pnpm/@sigstore+sign@4.1.1/node_modules/@sigstore/sign/dist/bundler/base.js
 var require_base$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.BaseBundleBuilder = void 0;
@@ -3030,10 +2999,9 @@ var require_base$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 		}
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+sign@4.1.1_supports-color@7.2.0/node_modules/@sigstore/sign/dist/bundler/bundle.js
-var require_bundle$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
-	var __createBinding = exports && exports.__createBinding || (Object.create ? (function(o, m, k, k2) {
+// ../../node_modules/.pnpm/@sigstore+sign@4.1.1/node_modules/@sigstore/sign/dist/bundler/bundle.js
+var require_bundle$1 = /* @__PURE__ */ __commonJSMin(((exports, module, this$33) => {
+	var __createBinding = this$33 && this$33.__createBinding || (Object.create ? (function(o, m, k, k2) {
 		if (k2 === void 0) k2 = k;
 		var desc = Object.getOwnPropertyDescriptor(m, k);
 		if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) desc = {
@@ -3047,7 +3015,7 @@ var require_bundle$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 		if (k2 === void 0) k2 = k;
 		o[k2] = m[k];
 	}));
-	var __setModuleDefault = exports && exports.__setModuleDefault || (Object.create ? (function(o, v) {
+	var __setModuleDefault = this$33 && this$33.__setModuleDefault || (Object.create ? (function(o, v) {
 		Object.defineProperty(o, "default", {
 			enumerable: true,
 			value: v
@@ -3055,7 +3023,7 @@ var require_bundle$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	}) : function(o, v) {
 		o["default"] = v;
 	});
-	var __importStar = exports && exports.__importStar || (function() {
+	var __importStar = this$33 && this$33.__importStar || (function() {
 		var ownKeys = function(o) {
 			ownKeys = Object.getOwnPropertyNames || function(o) {
 				var ar = [];
@@ -3100,8 +3068,7 @@ var require_bundle$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 		});
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+sign@4.1.1_supports-color@7.2.0/node_modules/@sigstore/sign/dist/bundler/dsse.js
+// ../../node_modules/.pnpm/@sigstore+sign@4.1.1/node_modules/@sigstore/sign/dist/bundler/dsse.js
 var require_dsse$3 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.DSSEBundleBuilder = void 0;
@@ -3130,8 +3097,7 @@ var require_dsse$3 = /* @__PURE__ */ __commonJSMin(((exports) => {
 		};
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+sign@4.1.1_supports-color@7.2.0/node_modules/@sigstore/sign/dist/bundler/message.js
+// ../../node_modules/.pnpm/@sigstore+sign@4.1.1/node_modules/@sigstore/sign/dist/bundler/message.js
 var require_message$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.MessageSignatureBundleBuilder = void 0;
@@ -3147,8 +3113,7 @@ var require_message$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	};
 	exports.MessageSignatureBundleBuilder = MessageSignatureBundleBuilder;
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+sign@4.1.1_supports-color@7.2.0/node_modules/@sigstore/sign/dist/bundler/index.js
+// ../../node_modules/.pnpm/@sigstore+sign@4.1.1/node_modules/@sigstore/sign/dist/bundler/index.js
 var require_bundler = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.MessageSignatureBundleBuilder = exports.DSSEBundleBuilder = void 0;
@@ -3167,8 +3132,7 @@ var require_bundler = /* @__PURE__ */ __commonJSMin(((exports) => {
 		}
 	});
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+sign@4.1.1_supports-color@7.2.0/node_modules/@sigstore/sign/dist/external/error.js
+// ../../node_modules/.pnpm/@sigstore+sign@4.1.1/node_modules/@sigstore/sign/dist/external/error.js
 var require_error$5 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.HTTPError = void 0;
@@ -3183,8 +3147,7 @@ var require_error$5 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	};
 	exports.HTTPError = HTTPError;
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+sign@4.1.1_supports-color@7.2.0/node_modules/@sigstore/sign/dist/error.js
+// ../../node_modules/.pnpm/@sigstore+sign@4.1.1/node_modules/@sigstore/sign/dist/error.js
 var require_error$4 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.InternalError = void 0;
@@ -3210,10 +3173,9 @@ var require_error$4 = /* @__PURE__ */ __commonJSMin(((exports) => {
 		});
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/minipass@7.1.3/node_modules/minipass/dist/commonjs/index.js
-var require_commonjs$2 = /* @__PURE__ */ __commonJSMin(((exports) => {
-	var __importDefault = exports && exports.__importDefault || function(mod) {
+// ../../node_modules/.pnpm/minipass@7.1.3/node_modules/minipass/dist/commonjs/index.js
+var require_commonjs$2 = /* @__PURE__ */ __commonJSMin(((exports, module, this$32) => {
+	var __importDefault = this$32 && this$32.__importDefault || function(mod) {
 		return mod && mod.__esModule ? mod : { "default": mod };
 	};
 	Object.defineProperty(exports, "__esModule", { value: true });
@@ -3222,19 +3184,23 @@ var require_commonjs$2 = /* @__PURE__ */ __commonJSMin(((exports) => {
 		stdout: null,
 		stderr: null
 	};
-	const node_events_1 = __require("node:events");
-	const node_stream_1 = __importDefault(__require("node:stream"));
-	const node_string_decoder_1 = __require("node:string_decoder");
+	const node_events_1 = (/* @__PURE__ */ __require())("node:events");
+	const node_stream_1 = __importDefault((/* @__PURE__ */ __require())("node:stream"));
+	const node_string_decoder_1 = (/* @__PURE__ */ __require())("node:string_decoder");
 	/**
 	* Return true if the argument is a Minipass stream, Node stream, or something
 	* else that Minipass can interact with.
 	*/
-	const isStream = (s) => !!s && typeof s === "object" && (s instanceof Minipass || s instanceof node_stream_1.default || (0, exports.isReadable)(s) || (0, exports.isWritable)(s));
+	const isStream = (s) => !!s && typeof s === "object" && (s instanceof Minipass || s instanceof node_stream_1.default || (0, exports.isReadable)(s) || (0, exports.isWritable)(s)) /**
+	* Return true if the argument is a valid {@link Minipass.Readable}
+	*/;
 	exports.isStream = isStream;
 	/**
 	* Return true if the argument is a valid {@link Minipass.Readable}
 	*/
-	const isReadable = (s) => !!s && typeof s === "object" && s instanceof node_events_1.EventEmitter && typeof s.pipe === "function" && s.pipe !== node_stream_1.default.Writable.prototype.pipe;
+	const isReadable = (s) => !!s && typeof s === "object" && s instanceof node_events_1.EventEmitter && typeof s.pipe === "function" && s.pipe !== node_stream_1.default.Writable.prototype.pipe /**
+	* Return true if the argument is a valid {@link Minipass.Writable}
+	*/;
 	exports.isReadable = isReadable;
 	/**
 	* Return true if the argument is a valid {@link Minipass.Writable}
@@ -3631,8 +3597,8 @@ var require_commonjs$2 = /* @__PURE__ */ __commonJSMin(((exports) => {
 			return this[BUFFER].shift();
 		}
 		[FLUSH](noDrain = false) {
-			do			;
-while (this[FLUSHCHUNK](this[BUFFERSHIFT]()) && this[BUFFER].length);
+			do;
+			while (this[FLUSHCHUNK](this[BUFFERSHIFT]()) && this[BUFFER].length);
 			if (!noDrain && !this[BUFFER].length && !this[EOF]) this.emit("drain");
 		}
 		[FLUSHCHUNK](chunk) {
@@ -4043,16 +4009,15 @@ while (this[FLUSHCHUNK](this[BUFFERSHIFT]()) && this[BUFFER].length);
 	};
 	exports.Minipass = Minipass;
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/minizlib@3.1.0/node_modules/minizlib/dist/commonjs/constants.js
-var require_constants$3 = /* @__PURE__ */ __commonJSMin(((exports) => {
-	var __importDefault = exports && exports.__importDefault || function(mod) {
+// ../../node_modules/.pnpm/minizlib@3.1.0/node_modules/minizlib/dist/commonjs/constants.js
+var require_constants$3 = /* @__PURE__ */ __commonJSMin(((exports, module, this$31) => {
+	var __importDefault = this$31 && this$31.__importDefault || function(mod) {
 		return mod && mod.__esModule ? mod : { "default": mod };
 	};
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.constants = void 0;
 	/* c8 ignore start */
-	const realZlibConstants = __importDefault(__require("zlib")).default.constants || { ZLIB_VERNUM: 4736 };
+	const realZlibConstants = __importDefault((/* @__PURE__ */ __require())("zlib")).default.constants || { ZLIB_VERNUM: 4736 };
 	/* c8 ignore stop */
 	exports.constants = Object.freeze(Object.assign(Object.create(null), {
 		Z_NO_FLUSH: 0,
@@ -4092,7 +4057,7 @@ var require_constants$3 = /* @__PURE__ */ __commonJSMin(((exports) => {
 		Z_MAX_WINDOWBITS: 15,
 		Z_DEFAULT_WINDOWBITS: 15,
 		Z_MIN_CHUNK: 64,
-		Z_MAX_CHUNK: Infinity,
+		Z_MAX_CHUNK: 1e400,
 		Z_DEFAULT_CHUNK: 16384,
 		Z_MIN_MEMLEVEL: 1,
 		Z_MAX_MEMLEVEL: 9,
@@ -4163,10 +4128,9 @@ var require_constants$3 = /* @__PURE__ */ __commonJSMin(((exports) => {
 		BROTLI_DECODER_ERROR_UNREACHABLE: -31
 	}, realZlibConstants));
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/minizlib@3.1.0/node_modules/minizlib/dist/commonjs/index.js
-var require_commonjs$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
-	var __createBinding = exports && exports.__createBinding || (Object.create ? (function(o, m, k, k2) {
+// ../../node_modules/.pnpm/minizlib@3.1.0/node_modules/minizlib/dist/commonjs/index.js
+var require_commonjs$1 = /* @__PURE__ */ __commonJSMin(((exports, module, this$30) => {
+	var __createBinding = this$30 && this$30.__createBinding || (Object.create ? (function(o, m, k, k2) {
 		if (k2 === void 0) k2 = k;
 		var desc = Object.getOwnPropertyDescriptor(m, k);
 		if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) desc = {
@@ -4180,7 +4144,7 @@ var require_commonjs$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 		if (k2 === void 0) k2 = k;
 		o[k2] = m[k];
 	}));
-	var __setModuleDefault = exports && exports.__setModuleDefault || (Object.create ? (function(o, v) {
+	var __setModuleDefault = this$30 && this$30.__setModuleDefault || (Object.create ? (function(o, v) {
 		Object.defineProperty(o, "default", {
 			enumerable: true,
 			value: v
@@ -4188,7 +4152,7 @@ var require_commonjs$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	}) : function(o, v) {
 		o["default"] = v;
 	});
-	var __importStar = exports && exports.__importStar || (function() {
+	var __importStar = this$30 && this$30.__importStar || (function() {
 		var ownKeys = function(o) {
 			ownKeys = Object.getOwnPropertyNames || function(o) {
 				var ar = [];
@@ -4207,15 +4171,15 @@ var require_commonjs$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 			return result;
 		};
 	})();
-	var __importDefault = exports && exports.__importDefault || function(mod) {
+	var __importDefault = this$30 && this$30.__importDefault || function(mod) {
 		return mod && mod.__esModule ? mod : { "default": mod };
 	};
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.ZstdDecompress = exports.ZstdCompress = exports.BrotliDecompress = exports.BrotliCompress = exports.Unzip = exports.InflateRaw = exports.DeflateRaw = exports.Gunzip = exports.Gzip = exports.Inflate = exports.Deflate = exports.Zlib = exports.ZlibError = exports.constants = void 0;
-	const assert_1 = __importDefault(__require("assert"));
-	const buffer_1$1 = __require("buffer");
+	const assert_1 = __importDefault((/* @__PURE__ */ __require())("assert"));
+	const buffer_1 = (/* @__PURE__ */ __require())("buffer");
 	const minipass_1 = require_commonjs$2();
-	const realZlib = __importStar(__require("zlib"));
+	const realZlib = __importStar((/* @__PURE__ */ __require())("zlib"));
 	const constants_js_1 = require_constants$3();
 	var constants_js_2 = require_constants$3();
 	Object.defineProperty(exports, "constants", {
@@ -4224,11 +4188,11 @@ var require_commonjs$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 			return constants_js_2.constants;
 		}
 	});
-	const OriginalBufferConcat = buffer_1$1.Buffer.concat;
-	const desc = Object.getOwnPropertyDescriptor(buffer_1$1.Buffer, "concat");
+	const OriginalBufferConcat = buffer_1.Buffer.concat;
+	const desc = Object.getOwnPropertyDescriptor(buffer_1.Buffer, "concat");
 	const noop = (args) => args;
 	const passthroughBufferConcat = desc?.writable === true || desc?.set !== void 0 ? (makeNoOp) => {
-		buffer_1$1.Buffer.concat = makeNoOp ? noop : OriginalBufferConcat;
+		buffer_1.Buffer.concat = makeNoOp ? noop : OriginalBufferConcat;
 	} : (_) => {};
 	const _superWrite = Symbol("_superWrite");
 	var ZlibError = class extends Error {
@@ -4307,7 +4271,7 @@ var require_commonjs$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 		flush(flushFlag) {
 			if (this.ended) return;
 			if (typeof flushFlag !== "number") flushFlag = this.#fullFlushFlag;
-			this.write(Object.assign(buffer_1$1.Buffer.alloc(0), { [_flushFlag]: flushFlag }));
+			this.write(Object.assign(buffer_1.Buffer.alloc(0), { [_flushFlag]: flushFlag }));
 		}
 		end(chunk, encoding, cb) {
 			/* c8 ignore start */
@@ -4337,7 +4301,7 @@ var require_commonjs$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 		}
 		write(chunk, encoding, cb) {
 			if (typeof encoding === "function") cb = encoding, encoding = "utf8";
-			if (typeof chunk === "string") chunk = buffer_1$1.Buffer.from(chunk, encoding);
+			if (typeof chunk === "string") chunk = buffer_1.Buffer.from(chunk, encoding);
 			if (this.#sawError) return;
 			(0, assert_1.default)(this.#handle, "zlib binding closed");
 			const nativeHandle = this.#handle._handle;
@@ -4367,9 +4331,9 @@ var require_commonjs$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 			if (result) {
 				if (Array.isArray(result) && result.length > 0) {
 					const r = result[0];
-					writeReturn = this[_superWrite](buffer_1$1.Buffer.from(r));
+					writeReturn = this[_superWrite](buffer_1.Buffer.from(r));
 					for (let i = 1; i < result.length; i++) writeReturn = this[_superWrite](result[i]);
-				} else writeReturn = this[_superWrite](buffer_1$1.Buffer.from(result));
+				} else writeReturn = this[_superWrite](buffer_1.Buffer.from(result));
 			}
 			if (cb) cb();
 			return writeReturn;
@@ -4417,6 +4381,7 @@ var require_commonjs$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 					this.#level = level;
 					this.#strategy = strategy;
 				}
+				/* c8 ignore stop */
 			}
 		}
 	};
@@ -4514,8 +4479,7 @@ var require_commonjs$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	};
 	exports.ZstdDecompress = ZstdDecompress;
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/minipass-sized@2.0.0/node_modules/minipass-sized/dist/commonjs/index.js
+// ../../node_modules/.pnpm/minipass-sized@2.0.0/node_modules/minipass-sized/dist/commonjs/index.js
 var require_commonjs = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.MinipassSized = exports.SizeError = void 0;
@@ -4569,8 +4533,7 @@ var require_commonjs = /* @__PURE__ */ __commonJSMin(((exports) => {
 	};
 	exports.MinipassSized = MinipassSized;
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/minipass-fetch@5.0.2/node_modules/minipass-fetch/lib/blob.js
+// ../../node_modules/.pnpm/minipass-fetch@5.0.2/node_modules/minipass-fetch/lib/blob.js
 var require_blob = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const { Minipass } = require_commonjs$2();
 	const TYPE = Symbol("type");
@@ -4636,8 +4599,7 @@ var require_blob = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	});
 	module.exports = Blob;
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/minipass-fetch@5.0.2/node_modules/minipass-fetch/lib/fetch-error.js
+// ../../node_modules/.pnpm/minipass-fetch@5.0.2/node_modules/minipass-fetch/lib/fetch-error.js
 var require_fetch_error = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var FetchError = class extends Error {
 		constructor(message, type, systemError) {
@@ -4659,10 +4621,9 @@ var require_fetch_error = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	};
 	module.exports = FetchError;
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/safer-buffer@2.1.2/node_modules/safer-buffer/safer.js
+// ../../node_modules/.pnpm/safer-buffer@2.1.2/node_modules/safer-buffer/safer.js
 var require_safer = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	var buffer = __require("buffer");
+	var buffer = (/* @__PURE__ */ __require())("buffer");
 	var Buffer = buffer.Buffer;
 	var safer = {};
 	var key;
@@ -4701,8 +4662,7 @@ var require_safer = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	}
 	module.exports = safer;
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/iconv-lite@0.7.2/node_modules/iconv-lite/lib/bom-handling.js
+// ../../node_modules/.pnpm/iconv-lite@0.7.2/node_modules/iconv-lite/lib/bom-handling.js
 var require_bom_handling = /* @__PURE__ */ __commonJSMin(((exports) => {
 	var BOMChar = "﻿";
 	exports.PrependBOM = PrependBOMWrapper;
@@ -4740,17 +4700,15 @@ var require_bom_handling = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return this.decoder.end();
 	};
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/iconv-lite@0.7.2/node_modules/iconv-lite/lib/helpers/merge-exports.js
+// ../../node_modules/.pnpm/iconv-lite@0.7.2/node_modules/iconv-lite/lib/helpers/merge-exports.js
 var require_merge_exports = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var hasOwn = typeof Object.hasOwn === "undefined" ? Function.call.bind(Object.prototype.hasOwnProperty) : Object.hasOwn;
-	function mergeModules(target, module$1) {
-		for (var key in module$1) if (hasOwn(module$1, key)) target[key] = module$1[key];
+	function mergeModules(target, module) {
+		for (var key in module) if (hasOwn(module, key)) target[key] = module[key];
 	}
 	module.exports = mergeModules;
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/iconv-lite@0.7.2/node_modules/iconv-lite/encodings/internal.js
+// ../../node_modules/.pnpm/iconv-lite@0.7.2/node_modules/iconv-lite/encodings/internal.js
 var require_internal = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var Buffer = require_safer().Buffer;
 	module.exports = {
@@ -4789,7 +4747,7 @@ var require_internal = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	}
 	InternalCodec.prototype.encoder = InternalEncoder;
 	InternalCodec.prototype.decoder = InternalDecoder;
-	var StringDecoder = __require("string_decoder").StringDecoder;
+	var StringDecoder = (/* @__PURE__ */ __require())("string_decoder").StringDecoder;
 	function InternalDecoder(options, codec) {
 		this.decoder = new StringDecoder(codec.enc);
 	}
@@ -4913,8 +4871,7 @@ var require_internal = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		}
 	};
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/iconv-lite@0.7.2/node_modules/iconv-lite/encodings/utf32.js
+// ../../node_modules/.pnpm/iconv-lite@0.7.2/node_modules/iconv-lite/encodings/utf32.js
 var require_utf32 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	var Buffer = require_safer().Buffer;
 	exports._utf32 = Utf32Codec;
@@ -5108,8 +5065,7 @@ var require_utf32 = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return defaultEncoding || "utf-32le";
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/iconv-lite@0.7.2/node_modules/iconv-lite/encodings/utf16.js
+// ../../node_modules/.pnpm/iconv-lite@0.7.2/node_modules/iconv-lite/encodings/utf16.js
 var require_utf16 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	var Buffer = require_safer().Buffer;
 	exports.utf16be = Utf16BECodec;
@@ -5230,8 +5186,7 @@ var require_utf16 = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return defaultEncoding || "utf-16le";
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/iconv-lite@0.7.2/node_modules/iconv-lite/encodings/utf7.js
+// ../../node_modules/.pnpm/iconv-lite@0.7.2/node_modules/iconv-lite/encodings/utf7.js
 var require_utf7 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	var Buffer = require_safer().Buffer;
 	exports.utf7 = Utf7Codec;
@@ -5419,8 +5374,7 @@ var require_utf7 = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return res;
 	};
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/iconv-lite@0.7.2/node_modules/iconv-lite/encodings/sbcs-codec.js
+// ../../node_modules/.pnpm/iconv-lite@0.7.2/node_modules/iconv-lite/encodings/sbcs-codec.js
 var require_sbcs_codec = /* @__PURE__ */ __commonJSMin(((exports) => {
 	var Buffer = require_safer().Buffer;
 	exports._sbcs = SBCSCodec;
@@ -5466,8 +5420,7 @@ var require_sbcs_codec = /* @__PURE__ */ __commonJSMin(((exports) => {
 	};
 	SBCSDecoder.prototype.end = function() {};
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/iconv-lite@0.7.2/node_modules/iconv-lite/encodings/sbcs-data.js
+// ../../node_modules/.pnpm/iconv-lite@0.7.2/node_modules/iconv-lite/encodings/sbcs-data.js
 var require_sbcs_data = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = {
 		10029: "maccenteuro",
@@ -5614,8 +5567,7 @@ var require_sbcs_data = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		csmacintosh: "macintosh"
 	};
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/iconv-lite@0.7.2/node_modules/iconv-lite/encodings/sbcs-data-generated.js
+// ../../node_modules/.pnpm/iconv-lite@0.7.2/node_modules/iconv-lite/encodings/sbcs-data-generated.js
 var require_sbcs_data_generated = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = {
 		"437": "cp437",
@@ -6066,8 +6018,7 @@ var require_sbcs_data_generated = /* @__PURE__ */ __commonJSMin(((exports, modul
 		}
 	};
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/iconv-lite@0.7.2/node_modules/iconv-lite/encodings/dbcs-codec.js
+// ../../node_modules/.pnpm/iconv-lite@0.7.2/node_modules/iconv-lite/encodings/dbcs-codec.js
 var require_dbcs_codec = /* @__PURE__ */ __commonJSMin(((exports) => {
 	var Buffer = require_safer().Buffer;
 	exports._dbcs = DBCSCodec;
@@ -6429,8 +6380,7 @@ var require_dbcs_codec = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return l;
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/iconv-lite@0.7.2/node_modules/iconv-lite/encodings/tables/shiftjis.json
+// ../../node_modules/.pnpm/iconv-lite@0.7.2/node_modules/iconv-lite/encodings/tables/shiftjis.json
 var require_shiftjis = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = [
 		[
@@ -6718,8 +6668,7 @@ var require_shiftjis = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		["fc40", "髜魵魲鮏鮱鮻鰀鵰鵫鶴鸙黑"]
 	];
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/iconv-lite@0.7.2/node_modules/iconv-lite/encodings/tables/eucjp.json
+// ../../node_modules/.pnpm/iconv-lite@0.7.2/node_modules/iconv-lite/encodings/tables/eucjp.json
 var require_eucjp = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = [
 		[
@@ -7140,8 +7089,7 @@ var require_eucjp = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		]
 	];
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/iconv-lite@0.7.2/node_modules/iconv-lite/encodings/tables/cp936.json
+// ../../node_modules/.pnpm/iconv-lite@0.7.2/node_modules/iconv-lite/encodings/tables/cp936.json
 var require_cp936 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = [
 		[
@@ -9721,8 +9669,7 @@ var require_cp936 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		["fe40", "兀嗀﨎﨏﨑﨓﨔礼﨟蘒﨡﨣﨤﨧﨨﨩"]
 	];
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/iconv-lite@0.7.2/node_modules/iconv-lite/encodings/tables/gbk-added.json
+// ../../node_modules/.pnpm/iconv-lite@0.7.2/node_modules/iconv-lite/encodings/tables/gbk-added.json
 var require_gbk_added = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = [
 		[
@@ -9948,8 +9895,7 @@ var require_gbk_added = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		["8135f437", ""]
 	];
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/iconv-lite@0.7.2/node_modules/iconv-lite/encodings/tables/gb18030-ranges.json
+// ../../node_modules/.pnpm/iconv-lite@0.7.2/node_modules/iconv-lite/encodings/tables/gb18030-ranges.json
 var require_gb18030_ranges = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = {
 		"uChars": [
@@ -10372,8 +10318,7 @@ var require_gb18030_ranges = /* @__PURE__ */ __commonJSMin(((exports, module) =>
 		]
 	};
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/iconv-lite@0.7.2/node_modules/iconv-lite/encodings/tables/cp949.json
+// ../../node_modules/.pnpm/iconv-lite@0.7.2/node_modules/iconv-lite/encodings/tables/cp949.json
 var require_cp949 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = [
 		[
@@ -12589,8 +12534,7 @@ var require_cp949 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		["fda1", "爻肴酵驍侯候厚后吼喉嗅帿後朽煦珝逅勛勳塤壎焄熏燻薰訓暈薨喧暄煊萱卉喙毁彙徽揮暉煇諱輝麾休携烋畦虧恤譎鷸兇凶匈洶胸黑昕欣炘痕吃屹紇訖欠欽歆吸恰洽翕興僖凞喜噫囍姬嬉希憙憘戱晞曦熙熹熺犧禧稀羲詰"]
 	];
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/iconv-lite@0.7.2/node_modules/iconv-lite/encodings/tables/cp950.json
+// ../../node_modules/.pnpm/iconv-lite@0.7.2/node_modules/iconv-lite/encodings/tables/cp950.json
 var require_cp950 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = [
 		[
@@ -12813,8 +12757,7 @@ var require_cp950 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		["f9a1", "龤灨灥糷虪蠾蠽蠿讞貜躩軉靋顳顴飌饡馫驤驦驧鬤鸕鸗齈戇欞爧虌躨钂钀钁驩驨鬮鸙爩虋讟钃鱹麷癵驫鱺鸝灩灪麤齾齉龘碁銹裏墻恒粧嫺╔╦╗╠╬╣╚╩╝╒╤╕╞╪╡╘╧╛╓╥╖╟╫╢╙╨╜║═╭╮╰╯▓"]
 	];
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/iconv-lite@0.7.2/node_modules/iconv-lite/encodings/tables/big5-added.json
+// ../../node_modules/.pnpm/iconv-lite@0.7.2/node_modules/iconv-lite/encodings/tables/big5-added.json
 var require_big5_added = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = [
 		["8740", "䏰䰲䘃䖦䕸𧉧䵷䖳𧲱䳢𧳅㮕䜶䝄䱇䱀𤊿𣘗𧍒𦺋𧃒䱗𪍑䝏䗚䲅𧱬䴇䪤䚡𦬣爥𥩔𡩣𣸆𣽡晍囻"],
@@ -12979,8 +12922,7 @@ var require_big5_added = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		["fea1", "𤅟𤩹𨮏孆𨰃𡢞瓈𡦈甎瓩甞𨻙𡩋寗𨺬鎅畍畊畧畮𤾂㼄𤴓疎瑝疞疴瘂瘬癑癏癯癶𦏵皐臯㟸𦤑𦤎皡皥皷盌𦾟葢𥂝𥅽𡸜眞眦着撯𥈠睘𣊬瞯𨥤𨥨𡛁矴砉𡍶𤨒棊碯磇磓隥礮𥗠磗礴碱𧘌辸袄𨬫𦂃𢘜禆褀椂禀𥡗禝𧬹礼禩渪𧄦㺨秆𩄍秔"]
 	];
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/iconv-lite@0.7.2/node_modules/iconv-lite/encodings/dbcs-data.js
+// ../../node_modules/.pnpm/iconv-lite@0.7.2/node_modules/iconv-lite/encodings/dbcs-data.js
 var require_dbcs_data = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = {
 		shiftjis: {
@@ -13159,8 +13101,7 @@ var require_dbcs_data = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		xxbig5: "big5hkscs"
 	};
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/iconv-lite@0.7.2/node_modules/iconv-lite/encodings/index.js
+// ../../node_modules/.pnpm/iconv-lite@0.7.2/node_modules/iconv-lite/encodings/index.js
 var require_encodings = /* @__PURE__ */ __commonJSMin(((exports) => {
 	var mergeModules = require_merge_exports();
 	var modules = [
@@ -13174,13 +13115,9 @@ var require_encodings = /* @__PURE__ */ __commonJSMin(((exports) => {
 		require_dbcs_codec(),
 		require_dbcs_data()
 	];
-	for (var i = 0; i < modules.length; i++) {
-		var module = modules[i];
-		mergeModules(exports, module);
-	}
+	for (var i = 0; i < modules.length; i++) mergeModules(exports, modules[i]);
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/iconv-lite@0.7.2/node_modules/iconv-lite/lib/streams.js
+// ../../node_modules/.pnpm/iconv-lite@0.7.2/node_modules/iconv-lite/lib/streams.js
 var require_streams = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var Buffer = require_safer().Buffer;
 	module.exports = function(streamModule) {
@@ -13265,8 +13202,7 @@ var require_streams = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		};
 	};
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/iconv-lite@0.7.2/node_modules/iconv-lite/lib/index.js
+// ../../node_modules/.pnpm/iconv-lite@0.7.2/node_modules/iconv-lite/lib/index.js
 var require_lib$9 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var Buffer = require_safer().Buffer;
 	var bomHandling = require_bom_handling();
@@ -13365,15 +13301,14 @@ var require_lib$9 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	};
 	var streamModule;
 	try {
-		streamModule = __require("stream");
+		streamModule = (/* @__PURE__ */ __require())("stream");
 	} catch (e) {}
 	if (streamModule && streamModule.Transform) module.exports.enableStreamingAPI(streamModule);
 	else module.exports.encodeStream = module.exports.decodeStream = function() {
 		throw new Error("iconv-lite Streaming API is not enabled. Use iconv.enableStreamingAPI(require('stream')); to enable it.");
 	};
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/minipass-fetch@5.0.2/node_modules/minipass-fetch/lib/body.js
+// ../../node_modules/.pnpm/minipass-fetch@5.0.2/node_modules/minipass-fetch/lib/body.js
 var require_body = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const { Minipass } = require_commonjs$2();
 	const { MinipassSized } = require_commonjs();
@@ -13540,8 +13475,7 @@ var require_body = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	};
 	module.exports = Body;
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/minipass-fetch@5.0.2/node_modules/minipass-fetch/lib/headers.js
+// ../../node_modules/.pnpm/minipass-fetch@5.0.2/node_modules/minipass-fetch/lib/headers.js
 var require_headers = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const invalidTokenRegex = /[^^_`a-zA-Z\-0-9!#$%&'*+.|~]/;
 	const invalidHeaderCharRegex = /[^\t\x20-\x7e\x80-\xff]/;
@@ -13707,10 +13641,9 @@ var require_headers = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	Object.setPrototypeOf(HeadersIterator.prototype, Object.getPrototypeOf(Object.getPrototypeOf([][Symbol.iterator]())));
 	module.exports = Headers;
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/minipass-fetch@5.0.2/node_modules/minipass-fetch/lib/response.js
+// ../../node_modules/.pnpm/minipass-fetch@5.0.2/node_modules/minipass-fetch/lib/response.js
 var require_response = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	const { STATUS_CODES } = __require("http");
+	const { STATUS_CODES } = (/* @__PURE__ */ __require())("http");
 	const Headers = require_headers();
 	const Body = require_body();
 	const { clone, extractContentType } = Body;
@@ -13780,8 +13713,7 @@ var require_response = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		clone: { enumerable: true }
 	});
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/minipass-fetch@5.0.2/node_modules/minipass-fetch/package.json
+// ../../node_modules/.pnpm/minipass-fetch@5.0.2/node_modules/minipass-fetch/package.json
 var require_package$4 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = {
 		"name": "minipass-fetch",
@@ -13844,10 +13776,9 @@ var require_package$4 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		}
 	};
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/minipass-fetch@5.0.2/node_modules/minipass-fetch/lib/request.js
+// ../../node_modules/.pnpm/minipass-fetch@5.0.2/node_modules/minipass-fetch/lib/request.js
 var require_request = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	const { URL: URL$3 } = __require("url");
+	const { URL } = (/* @__PURE__ */ __require())("url");
 	const { Minipass } = require_commonjs$2();
 	const Headers = require_headers();
 	const { exportNodeCompatibleHeaders } = Headers;
@@ -13862,7 +13793,7 @@ var require_request = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	};
 	var Request = class Request extends Body {
 		constructor(input, init = {}) {
-			const parsedURL = isRequest(input) ? new URL$3(input.url) : input && input.href ? new URL$3(input.href) : new URL$3(`${input}`);
+			const parsedURL = isRequest(input) ? new URL(input.url) : input && input.href ? new URL(input.href) : new URL(`${input}`);
 			if (isRequest(input)) init = {
 				...input[INTERNALS],
 				...init
@@ -13988,8 +13919,7 @@ var require_request = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		signal: { enumerable: true }
 	});
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/minipass-fetch@5.0.2/node_modules/minipass-fetch/lib/abort-error.js
+// ../../node_modules/.pnpm/minipass-fetch@5.0.2/node_modules/minipass-fetch/lib/abort-error.js
 var require_abort_error = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var AbortError = class extends Error {
 		constructor(message) {
@@ -14005,12 +13935,11 @@ var require_abort_error = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	};
 	module.exports = AbortError;
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/minipass-fetch@5.0.2/node_modules/minipass-fetch/lib/index.js
+// ../../node_modules/.pnpm/minipass-fetch@5.0.2/node_modules/minipass-fetch/lib/index.js
 var require_lib$8 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	const { URL: URL$2 } = __require("url");
-	const http = __require("http");
-	const https = __require("https");
+	const { URL } = (/* @__PURE__ */ __require())("url");
+	const http = (/* @__PURE__ */ __require())("http");
+	const https = (/* @__PURE__ */ __require())("https");
 	const zlib = require_commonjs$1();
 	const { Minipass } = require_commonjs$2();
 	const { writeToStream, getTotalBytes } = require_body();
@@ -14027,7 +13956,7 @@ var require_lib$8 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 			return Promise.resolve().then(() => new Promise((resolve, reject) => {
 				let type, data;
 				try {
-					const { pathname, search } = new URL$2(url);
+					const { pathname, search } = new URL(url);
 					const split = pathname.split(",");
 					if (split.length < 2) throw new Error("invalid data: URI");
 					const mime = split.shift();
@@ -14094,7 +14023,7 @@ var require_lib$8 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 					const location = headers.get("Location");
 					let locationURL = null;
 					try {
-						locationURL = location === null ? null : new URL$2(location, request.url).toString();
+						locationURL = location === null ? null : new URL(location, request.url).toString();
 					} catch {
 						if (request.redirect !== "manual") {
 							reject(new FetchError(`uri requested responds with an invalid redirect URL: ${location}`, "invalid-redirect"));
@@ -14126,7 +14055,7 @@ var require_lib$8 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 							finalize();
 							return;
 						}
-						request.headers.set("host", new URL$2(locationURL).host);
+						request.headers.set("host", new URL(locationURL).host);
 						const requestOpts = {
 							headers: new Headers(request.headers),
 							follow: request.follow,
@@ -14138,8 +14067,8 @@ var require_lib$8 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 							signal: request.signal,
 							timeout: request.timeout
 						};
-						const parsedOriginal = new URL$2(request.url);
-						const parsedRedirect = new URL$2(locationURL);
+						const parsedOriginal = new URL(request.url);
+						const parsedRedirect = new URL(locationURL);
 						if (parsedOriginal.hostname !== parsedRedirect.hostname) {
 							requestOpts.headers.delete("authorization");
 							requestOpts.headers.delete("cookie");
@@ -14239,10 +14168,9 @@ var require_lib$8 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	fetch.FetchError = FetchError;
 	fetch.AbortError = AbortError;
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/make-fetch-happen@15.0.6_supports-color@7.2.0/node_modules/make-fetch-happen/lib/options.js
+// ../../node_modules/.pnpm/make-fetch-happen@15.0.6/node_modules/make-fetch-happen/lib/options.js
 var require_options$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	const dns$2 = __require("dns");
+	const dns = (/* @__PURE__ */ __require())("dns");
 	const conditionalHeaders = [
 		"if-modified-since",
 		"if-none-match",
@@ -14267,7 +14195,7 @@ var require_options$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		};
 		options.dns = {
 			ttl: 3e5,
-			lookup: dns$2.lookup,
+			lookup: dns.lookup,
 			...options.dns
 		};
 		options.cache = options.cache || "default";
@@ -14282,8 +14210,7 @@ var require_options$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	};
 	module.exports = configureOptions;
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/http-cache-semantics@4.2.0/node_modules/http-cache-semantics/index.js
+// ../../node_modules/.pnpm/http-cache-semantics@4.3.0/node_modules/http-cache-semantics/index.js
 var require_http_cache_semantics = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	/**
 	* @typedef {Object} HttpRequest
@@ -14519,11 +14446,14 @@ var require_http_cache_semantics = /* @__PURE__ */ __commonJSMin(((exports, modu
 		}
 		/**
 		* @param {{headers: Record<string, string>, synchronous: boolean}|undefined} revalidation - Revalidation information, if any.
-		* @returns {{response: {headers: Record<string, string>}, revalidation: {headers: Record<string, string>, synchronous: boolean}|undefined}} An object with a cached response headers and revalidation info.
+		* @returns {{response: HttpResponse, revalidation: {headers: Record<string, string>, synchronous: boolean}|undefined}} An object with a cached response headers and revalidation info.
 		*/
 		_evaluateRequestHitResult(revalidation) {
 			return {
-				response: { headers: this.responseHeaders() },
+				response: {
+					headers: this.responseHeaders(),
+					status: this._status
+				},
 				revalidation
 			};
 		}
@@ -14567,9 +14497,9 @@ var require_http_cache_semantics = /* @__PURE__ */ __commonJSMin(((exports, modu
 		* }
 		* ```
 		* @param {HttpRequest} req - new incoming HTTP request
-		* @returns {{response: {headers: Record<string, string>}|undefined, revalidation: {headers: Record<string, string>, synchronous: boolean}|undefined}} An object containing keys:
+		* @returns {{response: HttpResponse|undefined, revalidation: {headers: Record<string, string>, synchronous: boolean}|undefined}} An object containing keys:
 		*   - revalidation: { headers: Record<string, string>, synchronous: boolean } Set if you should send this to the origin server
-		*   - response: { headers: Record<string, string> } Set if you can respond to the client with these cached headers
+		*   - response: HttpResponse Set if you can respond to the client with these cached headers
 		*/
 		evaluateRequest(req) {
 			this._assertRequestHasHeaders(req);
@@ -14608,9 +14538,11 @@ var require_http_cache_semantics = /* @__PURE__ */ __commonJSMin(((exports, modu
 		*/
 		_varyMatches(req) {
 			if (!this._resHeaders.vary) return true;
-			if (this._resHeaders.vary === "*") return false;
 			const fields = this._resHeaders.vary.trim().toLowerCase().split(/\s*,\s*/);
-			for (const name of fields) if (req.headers[name] !== this._reqHeaders[name]) return false;
+			for (const name of fields) {
+				if (name === "*") return false;
+				if ((Object.prototype.hasOwnProperty.call(req.headers, name) && req.headers[name]) !== (Object.prototype.hasOwnProperty.call(this._reqHeaders, name) && this._reqHeaders[name])) return false;
+			}
 			return true;
 		}
 		/**
@@ -14650,6 +14582,13 @@ var require_http_cache_semantics = /* @__PURE__ */ __commonJSMin(((exports, modu
 			headers.age = `${Math.round(age)}`;
 			headers.date = new Date(this.now()).toUTCString();
 			return headers;
+		}
+		/**
+		* Returns the status code of the cached response.
+		* @returns {number} The response status code.
+		*/
+		status() {
+			return this._status;
 		}
 		/**
 		* Returns the Date header value from the response or the current time if invalid.
@@ -14875,8 +14814,7 @@ var require_http_cache_semantics = /* @__PURE__ */ __commonJSMin(((exports, modu
 		}
 	};
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/negotiator@1.0.0/node_modules/negotiator/lib/charset.js
+// ../../node_modules/.pnpm/negotiator@1.0.0/node_modules/negotiator/lib/charset.js
 /**
 * negotiator
 * Copyright(c) 2012 Isaac Z. Schlueter
@@ -15001,8 +14939,7 @@ var require_charset = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		return spec.q > 0;
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/negotiator@1.0.0/node_modules/negotiator/lib/encoding.js
+// ../../node_modules/.pnpm/negotiator@1.0.0/node_modules/negotiator/lib/encoding.js
 /**
 * negotiator
 * Copyright(c) 2012 Isaac Z. Schlueter
@@ -15148,8 +15085,7 @@ var require_encoding = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		return spec.q > 0;
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/negotiator@1.0.0/node_modules/negotiator/lib/language.js
+// ../../node_modules/.pnpm/negotiator@1.0.0/node_modules/negotiator/lib/language.js
 /**
 * negotiator
 * Copyright(c) 2012 Isaac Z. Schlueter
@@ -15280,8 +15216,7 @@ var require_language = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		return spec.q > 0;
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/negotiator@1.0.0/node_modules/negotiator/lib/mediaType.js
+// ../../node_modules/.pnpm/negotiator@1.0.0/node_modules/negotiator/lib/mediaType.js
 /**
 * negotiator
 * Copyright(c) 2012 Isaac Z. Schlueter
@@ -15476,8 +15411,7 @@ var require_mediaType = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		return parameters;
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/negotiator@1.0.0/node_modules/negotiator/index.js
+// ../../node_modules/.pnpm/negotiator@1.0.0/node_modules/negotiator/index.js
 /*!
 * negotiator
 * Copyright(c) 2012 Federico Romero
@@ -15543,10 +15477,9 @@ var require_negotiator = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	Negotiator.prototype.preferredMediaType = Negotiator.prototype.mediaType;
 	Negotiator.prototype.preferredMediaTypes = Negotiator.prototype.mediaTypes;
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/ssri@13.0.1/node_modules/ssri/lib/index.js
+// ../../node_modules/.pnpm/ssri@13.0.1/node_modules/ssri/lib/index.js
 var require_lib$7 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	const crypto$2 = __require("crypto");
+	const crypto = (/* @__PURE__ */ __require())("crypto");
 	const { Minipass } = require_commonjs$2();
 	const SPEC_ALGORITHMS = [
 		"sha512",
@@ -15554,7 +15487,7 @@ var require_lib$7 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		"sha256"
 	];
 	const DEFAULT_ALGORITHMS = ["sha512"];
-	const NODE_HASHES = crypto$2.getHashes();
+	const NODE_HASHES = crypto.getHashes();
 	const BASE64_REGEX = /^[a-z0-9+/]+(?:=?=?)$/i;
 	const SRI_REGEX = /^([a-z0-9]+)-([^?]+)(\?[?\S*]*)?$/;
 	const STRICT_SRI_REGEX = /^([a-z0-9]+)-([A-Za-z0-9+/=]{44,88})(\?[\x21-\x7E]*)?$/;
@@ -15588,7 +15521,7 @@ var require_lib$7 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 			if (opts?.algorithms) this.algorithms = [...opts.algorithms];
 			else this.algorithms = [...DEFAULT_ALGORITHMS];
 			if (this.algorithm !== null && !this.algorithms.includes(this.algorithm)) this.algorithms.push(this.algorithm);
-			this.hashes = this.algorithms.map(crypto$2.createHash);
+			this.hashes = this.algorithms.map(crypto.createHash);
 		}
 		#getOptions() {
 			this.sri = this.opts?.integrity ? parse(this.opts?.integrity, this.opts) : null;
@@ -15802,7 +15735,7 @@ var require_lib$7 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		const algorithms = opts?.algorithms || [...DEFAULT_ALGORITHMS];
 		const optString = getOptString(opts?.options);
 		return algorithms.reduce((acc, algo) => {
-			const hash = new Hash(`${algo}-${crypto$2.createHash(algo).update(data).digest("base64")}${optString}`, opts);
+			const hash = new Hash(`${algo}-${crypto.createHash(algo).update(data).digest("base64")}${optString}`, opts);
 			// istanbul ignore else - it would be VERY strange if the string we just calculated with an algo did not have an algo or digest.
 			if (hash.algorithm && hash.digest) {
 				const hashAlgo = hash.algorithm;
@@ -15837,7 +15770,7 @@ var require_lib$7 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		const algorithm = sri.pickAlgorithm(opts);
 		const newSri = parse({
 			algorithm,
-			digest: crypto$2.createHash(algorithm).update(data).digest("base64")
+			digest: crypto.createHash(algorithm).update(data).digest("base64")
 		});
 		const match = newSri.match(sri, opts);
 		opts = opts || {};
@@ -15886,7 +15819,7 @@ var require_lib$7 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	function createIntegrity(opts) {
 		const algorithms = opts?.algorithms || [...DEFAULT_ALGORITHMS];
 		const optString = getOptString(opts?.options);
-		const hashes = algorithms.map(crypto$2.createHash);
+		const hashes = algorithms.map(crypto.createHash);
 		return {
 			update: function(chunk, enc) {
 				hashes.forEach((h) => h.update(chunk, enc));
@@ -15906,8 +15839,7 @@ var require_lib$7 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		return DEFAULT_PRIORITY.indexOf(algo1.toLowerCase()) >= DEFAULT_PRIORITY.indexOf(algo2.toLowerCase()) ? algo1 : algo2;
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/make-fetch-happen@15.0.6_supports-color@7.2.0/node_modules/make-fetch-happen/lib/cache/policy.js
+// ../../node_modules/.pnpm/make-fetch-happen@15.0.6/node_modules/make-fetch-happen/lib/cache/policy.js
 var require_policy$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const CacheSemantics = require_http_cache_semantics();
 	const Negotiator = require_negotiator();
@@ -15995,8 +15927,7 @@ var require_policy$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	};
 	module.exports = CachePolicy;
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/make-fetch-happen@15.0.6_supports-color@7.2.0/node_modules/make-fetch-happen/lib/cache/errors.js
+// ../../node_modules/.pnpm/make-fetch-happen@15.0.6/node_modules/make-fetch-happen/lib/cache/errors.js
 var require_errors$2 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var NotCachedError = class extends Error {
 		constructor(url) {
@@ -16006,16 +15937,15 @@ var require_errors$2 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	};
 	module.exports = { NotCachedError };
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/minipass@3.3.6/node_modules/minipass/index.js
+// ../../node_modules/.pnpm/minipass@3.3.6/node_modules/minipass/index.js
 var require_minipass = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const proc = typeof process === "object" && process ? process : {
 		stdout: null,
 		stderr: null
 	};
-	const EE$2 = __require("events");
-	const Stream = __require("stream");
-	const SD = __require("string_decoder").StringDecoder;
+	const EE = (/* @__PURE__ */ __require())("events");
+	const Stream = (/* @__PURE__ */ __require())("stream");
+	const SD = (/* @__PURE__ */ __require())("string_decoder").StringDecoder;
 	const EOF = Symbol("EOF");
 	const MAYBE_EMIT_END = Symbol("maybeEmitEnd");
 	const EMITTED_END = Symbol("emittedEnd");
@@ -16239,8 +16169,8 @@ var require_minipass = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 			return this.buffer.shift();
 		}
 		[FLUSH](noDrain) {
-			do			;
-while (this[FLUSHCHUNK](this[BUFFERSHIFT]()));
+			do;
+			while (this[FLUSHCHUNK](this[BUFFERSHIFT]()));
 			if (!noDrain && !this.buffer.length && !this[EOF]) this.emit("drain");
 		}
 		[FLUSHCHUNK](chunk) {
@@ -16438,12 +16368,11 @@ while (this[FLUSHCHUNK](this[BUFFERSHIFT]()));
 			return this;
 		}
 		static isStream(s) {
-			return !!s && (s instanceof Minipass || s instanceof Stream || s instanceof EE$2 && (typeof s.pipe === "function" || typeof s.write === "function" && typeof s.end === "function"));
+			return !!s && (s instanceof Minipass || s instanceof Stream || s instanceof EE && (typeof s.pipe === "function" || typeof s.write === "function" && typeof s.end === "function"));
 		}
 	};
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/minipass-flush@1.0.7/node_modules/minipass-flush/index.js
+// ../../node_modules/.pnpm/minipass-flush@1.0.7/node_modules/minipass-flush/index.js
 var require_minipass_flush = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const Minipass = require_minipass();
 	const _flush = Symbol("_flush");
@@ -16470,8 +16399,7 @@ var require_minipass_flush = /* @__PURE__ */ __commonJSMin(((exports, module) =>
 	};
 	module.exports = Flush;
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/minipass-collect@2.0.1/node_modules/minipass-collect/index.js
+// ../../node_modules/.pnpm/minipass-collect@2.0.1/node_modules/minipass-collect/index.js
 var require_minipass_collect = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const { Minipass } = require_commonjs$2();
 	const _data = Symbol("_data");
@@ -16526,12 +16454,11 @@ var require_minipass_collect = /* @__PURE__ */ __commonJSMin(((exports, module) 
 	};
 	module.exports.PassThrough = CollectPassThrough;
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/minipass-pipeline@1.2.4/node_modules/minipass-pipeline/index.js
+// ../../node_modules/.pnpm/minipass-pipeline@1.2.4/node_modules/minipass-pipeline/index.js
 var require_minipass_pipeline = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const Minipass = require_minipass();
-	const EE$1 = __require("events");
-	const isStream = (s) => s && s instanceof EE$1 && (typeof s.pipe === "function" || typeof s.write === "function" && typeof s.end === "function");
+	const EE = (/* @__PURE__ */ __require())("events");
+	const isStream = (s) => s && s instanceof EE && (typeof s.pipe === "function" || typeof s.write === "function" && typeof s.end === "function");
 	const _head = Symbol("_head");
 	const _tail = Symbol("_tail");
 	const _linkStreams = Symbol("_linkStreams");
@@ -16618,8 +16545,7 @@ var require_minipass_pipeline = /* @__PURE__ */ __commonJSMin(((exports, module)
 	};
 	module.exports = Pipeline;
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@npmcli+fs@5.0.0/node_modules/@npmcli/fs/lib/common/get-options.js
+// ../../node_modules/.pnpm/@npmcli+fs@5.0.0/node_modules/@npmcli/fs/lib/common/get-options.js
 var require_get_options = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const getOptions = (input, { copy, wrap }) => {
 		const result = {};
@@ -16630,8 +16556,7 @@ var require_get_options = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	};
 	module.exports = getOptions;
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@npmcli+fs@5.0.0/node_modules/@npmcli/fs/lib/common/node.js
+// ../../node_modules/.pnpm/@npmcli+fs@5.0.0/node_modules/@npmcli/fs/lib/common/node.js
 var require_node = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const semver = require_semver();
 	const satisfies = (range) => {
@@ -16639,10 +16564,9 @@ var require_node = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	};
 	module.exports = { satisfies };
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@npmcli+fs@5.0.0/node_modules/@npmcli/fs/lib/cp/errors.js
+// ../../node_modules/.pnpm/@npmcli+fs@5.0.0/node_modules/@npmcli/fs/lib/cp/errors.js
 var require_errors$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	const { inspect } = __require("util");
+	const { inspect } = (/* @__PURE__ */ __require())("util");
 	var SystemError = class {
 		constructor(code, prefix, context) {
 			let message = `${prefix}: ${context.syscall} returned ${context.code} (${context.message})`;
@@ -16745,14 +16669,13 @@ var require_errors$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		}
 	};
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@npmcli+fs@5.0.0/node_modules/@npmcli/fs/lib/cp/polyfill.js
+// ../../node_modules/.pnpm/@npmcli+fs@5.0.0/node_modules/@npmcli/fs/lib/cp/polyfill.js
 var require_polyfill = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const { ERR_FS_CP_DIR_TO_NON_DIR, ERR_FS_CP_EEXIST, ERR_FS_CP_EINVAL, ERR_FS_CP_FIFO_PIPE, ERR_FS_CP_NON_DIR_TO_DIR, ERR_FS_CP_SOCKET, ERR_FS_CP_SYMLINK_TO_SUBDIRECTORY, ERR_FS_CP_UNKNOWN, ERR_FS_EISDIR, ERR_INVALID_ARG_TYPE } = require_errors$1();
-	const { constants: { errno: { EEXIST, EISDIR, EINVAL, ENOTDIR } } } = __require("os");
-	const { chmod, copyFile, lstat, mkdir: mkdir$3, readdir: readdir$2, readlink, stat: stat$1, symlink, unlink, utimes } = __require("fs/promises");
-	const { dirname: dirname$1, isAbsolute: isAbsolute$1, join: join$3, parse, resolve: resolve$1, sep: sep$1, toNamespacedPath } = __require("path");
-	const { fileURLToPath } = __require("url");
+	const { constants: { errno: { EEXIST, EISDIR, EINVAL, ENOTDIR } } } = (/* @__PURE__ */ __require())("os");
+	const { chmod, copyFile, lstat, mkdir, readdir, readlink, stat, symlink, unlink, utimes } = (/* @__PURE__ */ __require())("fs/promises");
+	const { dirname, isAbsolute, join, parse, resolve, sep, toNamespacedPath } = (/* @__PURE__ */ __require())("path");
+	const { fileURLToPath } = (/* @__PURE__ */ __require())("url");
 	const defaultOptions = {
 		dereference: false,
 		errorOnExist: false,
@@ -16816,7 +16739,7 @@ var require_polyfill = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		return destStat.ino && destStat.dev && destStat.ino === srcStat.ino && destStat.dev === srcStat.dev;
 	}
 	function getStats(src, dest, opts) {
-		const statFunc = opts.dereference ? (file) => stat$1(file, { bigint: true }) : (file) => lstat(file, { bigint: true });
+		const statFunc = opts.dereference ? (file) => stat(file, { bigint: true }) : (file) => lstat(file, { bigint: true });
 		return Promise.all([statFunc(src), statFunc(dest).catch((err) => {
 			// istanbul ignore next: unsure how to cover.
 			if (err.code === "ENOENT") return null;
@@ -16825,25 +16748,25 @@ var require_polyfill = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		})]);
 	}
 	async function checkParentDir(destStat, src, dest, opts) {
-		const destParent = dirname$1(dest);
+		const destParent = dirname(dest);
 		if (await pathExists(destParent)) return getStatsForCopy(destStat, src, dest, opts);
-		await mkdir$3(destParent, { recursive: true });
+		await mkdir(destParent, { recursive: true });
 		return getStatsForCopy(destStat, src, dest, opts);
 	}
 	function pathExists(dest) {
-		return stat$1(dest).then(
+		return stat(dest).then(
 			() => true,
 			// istanbul ignore next: not sure when this would occur
 			(err) => err.code === "ENOENT" ? false : Promise.reject(err)
 		);
 	}
 	async function checkParentPaths(src, srcStat, dest) {
-		const srcParent = resolve$1(dirname$1(src));
-		const destParent = resolve$1(dirname$1(dest));
+		const srcParent = resolve(dirname(src));
+		const destParent = resolve(dirname(dest));
 		if (destParent === srcParent || destParent === parse(destParent).root) return;
 		let destStat;
 		try {
-			destStat = await stat$1(destParent, { bigint: true });
+			destStat = await stat(destParent, { bigint: true });
 		} catch (err) {
 			// istanbul ignore else: not sure when this would occur
 			if (err.code === "ENOENT") return;
@@ -16858,7 +16781,7 @@ var require_polyfill = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		});
 		return checkParentPaths(src, srcStat, destParent);
 	}
-	const normalizePathToArray = (path) => resolve$1(path).split(sep$1).filter(Boolean);
+	const normalizePathToArray = (path) => resolve(path).split(sep).filter(Boolean);
 	function isSrcSubdir(src, dest) {
 		const srcArr = normalizePathToArray(src);
 		const destArr = normalizePathToArray(dest);
@@ -16872,7 +16795,7 @@ var require_polyfill = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		return getStatsForCopy(destStat, src, dest, opts);
 	}
 	async function getStatsForCopy(destStat, src, dest, opts) {
-		const srcStat = await (opts.dereference ? stat$1 : lstat)(src);
+		const srcStat = await (opts.dereference ? stat : lstat)(src);
 		// istanbul ignore else: can't portably test FIFO
 		if (srcStat.isDirectory() && opts.recursive) return onDir(srcStat, destStat, src, dest, opts);
 		else if (srcStat.isDirectory()) throw new ERR_FS_EISDIR({
@@ -16944,7 +16867,7 @@ var require_polyfill = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		return chmod(dest, srcMode);
 	}
 	async function setDestTimestamps(src, dest) {
-		const updatedSrcStat = await stat$1(src);
+		const updatedSrcStat = await stat(src);
 		return utimes(dest, updatedSrcStat.atime, updatedSrcStat.mtime);
 	}
 	function onDir(srcStat, destStat, src, dest, opts) {
@@ -16952,23 +16875,23 @@ var require_polyfill = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		return copyDir(src, dest, opts);
 	}
 	async function mkDirAndCopy(srcMode, src, dest, opts) {
-		await mkdir$3(dest);
+		await mkdir(dest);
 		await copyDir(src, dest, opts);
 		return setDestMode(dest, srcMode);
 	}
 	async function copyDir(src, dest, opts) {
-		const dir = await readdir$2(src);
+		const dir = await readdir(src);
 		for (let i = 0; i < dir.length; i++) {
 			const item = dir[i];
-			const srcItem = join$3(src, item);
-			const destItem = join$3(dest, item);
+			const srcItem = join(src, item);
+			const destItem = join(dest, item);
 			const { destStat } = await checkPaths(srcItem, destItem, opts);
 			await startCopy(destStat, srcItem, destItem, opts);
 		}
 	}
 	async function onLink(destStat, src, dest) {
 		let resolvedSrc = await readlink(src);
-		if (!isAbsolute$1(resolvedSrc)) resolvedSrc = resolve$1(dirname$1(src), resolvedSrc);
+		if (!isAbsolute(resolvedSrc)) resolvedSrc = resolve(dirname(src), resolvedSrc);
 		if (!destStat) return symlink(resolvedSrc, dest);
 		let resolvedDest;
 		try {
@@ -16979,14 +16902,14 @@ var require_polyfill = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 			// istanbul ignore next: should not be possible
 			throw err;
 		}
-		if (!isAbsolute$1(resolvedDest)) resolvedDest = resolve$1(dirname$1(dest), resolvedDest);
+		if (!isAbsolute(resolvedDest)) resolvedDest = resolve(dirname(dest), resolvedDest);
 		if (isSrcSubdir(resolvedSrc, resolvedDest)) throw new ERR_FS_CP_EINVAL({
 			message: `cannot copy ${resolvedSrc} to a subdirectory of self ${resolvedDest}`,
 			path: dest,
 			syscall: "cp",
 			errno: EINVAL
 		});
-		if ((await stat$1(src)).isDirectory() && isSrcSubdir(resolvedDest, resolvedSrc)) throw new ERR_FS_CP_SYMLINK_TO_SUBDIRECTORY({
+		if ((await stat(src)).isDirectory() && isSrcSubdir(resolvedDest, resolvedSrc)) throw new ERR_FS_CP_SYMLINK_TO_SUBDIRECTORY({
 			message: `cannot overwrite ${resolvedDest} with ${resolvedSrc}`,
 			path: dest,
 			syscall: "cp",
@@ -17000,10 +16923,9 @@ var require_polyfill = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	}
 	module.exports = cp;
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@npmcli+fs@5.0.0/node_modules/@npmcli/fs/lib/cp/index.js
+// ../../node_modules/.pnpm/@npmcli+fs@5.0.0/node_modules/@npmcli/fs/lib/cp/index.js
 var require_cp = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	const fs$7 = __require("fs/promises");
+	const fs = (/* @__PURE__ */ __require())("fs/promises");
 	const getOptions = require_get_options();
 	const node = require_node();
 	const polyfill = require_polyfill();
@@ -17018,20 +16940,19 @@ var require_cp = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 			"recursive"
 		] });
 		// istanbul ignore next
-		return useNative ? fs$7.cp(src, dest, options) : polyfill(src, dest, options);
+		return useNative ? fs.cp(src, dest, options) : polyfill(src, dest, options);
 	};
 	module.exports = cp;
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@npmcli+fs@5.0.0/node_modules/@npmcli/fs/lib/with-temp-dir.js
+// ../../node_modules/.pnpm/@npmcli+fs@5.0.0/node_modules/@npmcli/fs/lib/with-temp-dir.js
 var require_with_temp_dir = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	const { join: join$2, sep } = __require("path");
+	const { join, sep } = (/* @__PURE__ */ __require())("path");
 	const getOptions = require_get_options();
-	const { mkdir: mkdir$2, mkdtemp, rm: rm$3 } = __require("fs/promises");
+	const { mkdir, mkdtemp, rm } = (/* @__PURE__ */ __require())("fs/promises");
 	const withTempDir = async (root, fn, opts) => {
 		const options = getOptions(opts, { copy: ["tmpPrefix"] });
-		await mkdir$2(root, { recursive: true });
-		const target = await mkdtemp(join$2(`${root}${sep}`, options.tmpPrefix || ""));
+		await mkdir(root, { recursive: true });
+		const target = await mkdtemp(join(`${root}${sep}`, options.tmpPrefix || ""));
 		let err;
 		let result;
 		try {
@@ -17040,7 +16961,7 @@ var require_with_temp_dir = /* @__PURE__ */ __commonJSMin(((exports, module) => 
 			err = _err;
 		}
 		try {
-			await rm$3(target, {
+			await rm(target, {
 				force: true,
 				recursive: true
 			});
@@ -17050,27 +16971,25 @@ var require_with_temp_dir = /* @__PURE__ */ __commonJSMin(((exports, module) => 
 	};
 	module.exports = withTempDir;
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@npmcli+fs@5.0.0/node_modules/@npmcli/fs/lib/readdir-scoped.js
+// ../../node_modules/.pnpm/@npmcli+fs@5.0.0/node_modules/@npmcli/fs/lib/readdir-scoped.js
 var require_readdir_scoped = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	const { readdir: readdir$1 } = __require("fs/promises");
-	const { join: join$1 } = __require("path");
+	const { readdir } = (/* @__PURE__ */ __require())("fs/promises");
+	const { join } = (/* @__PURE__ */ __require())("path");
 	const readdirScoped = async (dir) => {
 		const results = [];
-		for (const item of await readdir$1(dir)) if (item.startsWith("@")) for (const scopedItem of await readdir$1(join$1(dir, item))) results.push(join$1(item, scopedItem));
+		for (const item of await readdir(dir)) if (item.startsWith("@")) for (const scopedItem of await readdir(join(dir, item))) results.push(join(item, scopedItem));
 		else results.push(item);
 		return results;
 	};
 	module.exports = readdirScoped;
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@npmcli+fs@5.0.0/node_modules/@npmcli/fs/lib/move-file.js
+// ../../node_modules/.pnpm/@npmcli+fs@5.0.0/node_modules/@npmcli/fs/lib/move-file.js
 var require_move_file = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	const { dirname, join, resolve, relative, isAbsolute } = __require("path");
-	const fs$6 = __require("fs/promises");
+	const { dirname, join, resolve, relative, isAbsolute } = (/* @__PURE__ */ __require())("path");
+	const fs = (/* @__PURE__ */ __require())("fs/promises");
 	const pathExists = async (path) => {
 		try {
-			await fs$6.access(path);
+			await fs.access(path);
 			return true;
 		} catch (er) {
 			return er.code !== "ENOENT";
@@ -17083,34 +17002,34 @@ var require_move_file = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 			...options
 		};
 		if (!options.overwrite && await pathExists(destination)) throw new Error(`The destination file exists: ${destination}`);
-		await fs$6.mkdir(dirname(destination), { recursive: true });
+		await fs.mkdir(dirname(destination), { recursive: true });
 		try {
-			await fs$6.rename(source, destination);
+			await fs.rename(source, destination);
 		} catch (error) {
 			if (error.code === "EXDEV" || error.code === "EPERM") {
-				const sourceStat = await fs$6.lstat(source);
+				const sourceStat = await fs.lstat(source);
 				if (sourceStat.isDirectory()) {
-					const files = await fs$6.readdir(source);
+					const files = await fs.readdir(source);
 					await Promise.all(files.map((file) => moveFile(join(source, file), join(destination, file), options, false, symlinks)));
 				} else if (sourceStat.isSymbolicLink()) symlinks.push({
 					source,
 					destination
 				});
-				else await fs$6.copyFile(source, destination);
+				else await fs.copyFile(source, destination);
 			} else throw error;
 		}
 		if (root) {
 			await Promise.all(symlinks.map(async ({ source: symSource, destination: symDestination }) => {
-				let target = await fs$6.readlink(symSource);
+				let target = await fs.readlink(symSource);
 				if (isAbsolute(target)) target = resolve(symDestination, relative(symSource, target));
 				let targetStat = "file";
 				try {
-					targetStat = await fs$6.stat(resolve(dirname(symSource), target));
+					targetStat = await fs.stat(resolve(dirname(symSource), target));
 					if (targetStat.isDirectory()) targetStat = "junction";
 				} catch {}
-				await fs$6.symlink(target, symDestination, targetStat);
+				await fs.symlink(target, symDestination, targetStat);
 			}));
-			await fs$6.rm(source, {
+			await fs.rm(source, {
 				recursive: true,
 				force: true
 			});
@@ -17118,8 +17037,7 @@ var require_move_file = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	};
 	module.exports = moveFile;
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@npmcli+fs@5.0.0/node_modules/@npmcli/fs/lib/index.js
+// ../../node_modules/.pnpm/@npmcli+fs@5.0.0/node_modules/@npmcli/fs/lib/index.js
 var require_lib$6 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = {
 		cp: require_cp(),
@@ -17128,27 +17046,26 @@ var require_lib$6 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		moveFile: require_move_file()
 	};
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/cacache@20.0.4/node_modules/cacache/lib/util/tmp.js
+// ../../node_modules/.pnpm/cacache@20.0.4/node_modules/cacache/lib/util/tmp.js
 var require_tmp = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	const crypto$1 = __require("crypto");
+	const crypto = (/* @__PURE__ */ __require())("crypto");
 	const { withTempDir } = require_lib$6();
-	const fs$5 = __require("fs/promises");
-	const path$7 = __require("path");
+	const fs = (/* @__PURE__ */ __require())("fs/promises");
+	const path = (/* @__PURE__ */ __require())("path");
 	module.exports.mkdir = mktmpdir;
 	module.exports.tmpName = function tmpName(cache, tmpPrefix) {
-		const id = crypto$1.randomUUID();
-		return path$7.join(cache, "tmp", tmpPrefix ? `${tmpPrefix}-${id}` : id);
+		const id = crypto.randomUUID();
+		return path.join(cache, "tmp", tmpPrefix ? `${tmpPrefix}-${id}` : id);
 	};
 	async function mktmpdir(cache, opts = {}) {
 		const { tmpPrefix } = opts;
-		const tmpDir = path$7.join(cache, "tmp");
-		await fs$5.mkdir(tmpDir, {
+		const tmpDir = path.join(cache, "tmp");
+		await fs.mkdir(tmpDir, {
 			recursive: true,
 			owner: "inherit"
 		});
-		const target = `${tmpDir}${path$7.sep}${tmpPrefix || ""}`;
-		return fs$5.mkdtemp(target, { owner: "inherit" });
+		const target = `${tmpDir}${path.sep}${tmpPrefix || ""}`;
+		return fs.mkdtemp(target, { owner: "inherit" });
 	}
 	module.exports.withTmp = withTmp;
 	function withTmp(cache, opts, cb) {
@@ -17156,11 +17073,10 @@ var require_tmp = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 			cb = opts;
 			opts = {};
 		}
-		return withTempDir(path$7.join(cache, "tmp"), cb, opts);
+		return withTempDir(path.join(cache, "tmp"), cb, opts);
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/cacache@20.0.4/node_modules/cacache/package.json
+// ../../node_modules/.pnpm/cacache@20.0.4/node_modules/cacache/package.json
 var require_package$3 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = {
 		"name": "cacache",
@@ -17234,8 +17150,7 @@ var require_package$3 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		"tap": { "nyc-arg": ["--exclude", "tap-snapshots/**"] }
 	};
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/cacache@20.0.4/node_modules/cacache/lib/util/hash-to-segments.js
+// ../../node_modules/.pnpm/cacache@20.0.4/node_modules/cacache/lib/util/hash-to-segments.js
 var require_hash_to_segments = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = hashToSegments;
 	function hashToSegments(hash) {
@@ -17246,30 +17161,28 @@ var require_hash_to_segments = /* @__PURE__ */ __commonJSMin(((exports, module) 
 		];
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/cacache@20.0.4/node_modules/cacache/lib/content/path.js
+// ../../node_modules/.pnpm/cacache@20.0.4/node_modules/cacache/lib/content/path.js
 var require_path = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const contentVer = require_package$3()["cache-version"].content;
 	const hashToSegments = require_hash_to_segments();
-	const path$6 = __require("path");
+	const path = (/* @__PURE__ */ __require())("path");
 	const ssri = require_lib$7();
 	module.exports = contentPath;
 	function contentPath(cache, integrity) {
 		const sri = ssri.parse(integrity, { single: true });
-		return path$6.join(contentDir(cache), sri.algorithm, ...hashToSegments(sri.hexDigest()));
+		return path.join(contentDir(cache), sri.algorithm, ...hashToSegments(sri.hexDigest()));
 	}
 	module.exports.contentDir = contentDir;
 	function contentDir(cache) {
-		return path$6.join(cache, `content-v${contentVer}`);
+		return path.join(cache, `content-v${contentVer}`);
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/cacache@20.0.4/node_modules/cacache/lib/entry-index.js
+// ../../node_modules/.pnpm/cacache@20.0.4/node_modules/cacache/lib/entry-index.js
 var require_entry_index = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	const crypto = __require("crypto");
-	const { appendFile, mkdir: mkdir$1, readFile: readFile$1, readdir, rm: rm$2, writeFile: writeFile$1 } = __require("fs/promises");
+	const crypto = (/* @__PURE__ */ __require())("crypto");
+	const { appendFile, mkdir, readFile, readdir, rm, writeFile } = (/* @__PURE__ */ __require())("fs/promises");
 	const { Minipass } = require_commonjs$2();
-	const path$5 = __require("path");
+	const path = (/* @__PURE__ */ __require())("path");
 	const ssri = require_lib$7();
 	const { tmpName } = require_tmp();
 	const contentPath = require_path();
@@ -17301,21 +17214,21 @@ var require_entry_index = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		}).join("\n");
 		const setup = async () => {
 			const target = tmpName(cache, opts.tmpPrefix);
-			await mkdir$1(path$5.dirname(target), { recursive: true });
+			await mkdir(path.dirname(target), { recursive: true });
 			return {
 				target,
 				moved: false
 			};
 		};
 		const teardown = async (tmp) => {
-			if (!tmp.moved) return rm$2(tmp.target, {
+			if (!tmp.moved) return rm(tmp.target, {
 				recursive: true,
 				force: true
 			});
 		};
 		const write = async (tmp) => {
-			await writeFile$1(tmp.target, newIndex, { flag: "wx" });
-			await mkdir$1(path$5.dirname(bucket), { recursive: true });
+			await writeFile(tmp.target, newIndex, { flag: "wx" });
+			await mkdir(path.dirname(bucket), { recursive: true });
 			await moveFile(tmp.target, bucket);
 			tmp.moved = true;
 		};
@@ -17339,7 +17252,7 @@ var require_entry_index = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 			metadata
 		};
 		try {
-			await mkdir$1(path$5.dirname(bucket), { recursive: true });
+			await mkdir(path.dirname(bucket), { recursive: true });
 			const stringified = JSON.stringify(entry);
 			await appendFile(bucket, `\n${hashEntry(stringified)}\t${stringified}`);
 		} catch (err) {
@@ -17365,7 +17278,7 @@ var require_entry_index = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	function del(cache, key, opts = {}) {
 		if (!opts.removeFully) return insert(cache, key, null, opts);
 		const bucket = bucketPath(cache, key);
-		return rm$2(bucket, {
+		return rm(bucket, {
 			recursive: true,
 			force: true
 		});
@@ -17375,15 +17288,15 @@ var require_entry_index = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		const indexDir = bucketDir(cache);
 		const stream = new Minipass({ objectMode: true });
 		Promise.resolve().then(async () => {
-			const { default: pMap } = await import("./p-map-CGpa6KYX.js");
+			const { default: pMap } = await import("./p-map-8095e478.js");
 			await pMap(await readdirOrEmpty(indexDir), async (bucket) => {
-				const bucketPath = path$5.join(indexDir, bucket);
+				const bucketPath = path.join(indexDir, bucket);
 				const subbuckets = await readdirOrEmpty(bucketPath);
 				await pMap(subbuckets, async (subbucket) => {
-					const subbucketPath = path$5.join(bucketPath, subbucket);
+					const subbucketPath = path.join(bucketPath, subbucket);
 					const subbucketEntries = await readdirOrEmpty(subbucketPath);
 					await pMap(subbucketEntries, async (entry) => {
-						const entryPath = path$5.join(subbucketPath, entry);
+						const entryPath = path.join(subbucketPath, entry);
 						try {
 							const reduced = (await bucketEntries(entryPath)).reduce((acc, entry) => {
 								acc.set(entry.key, entry);
@@ -17414,7 +17327,7 @@ var require_entry_index = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	}
 	module.exports.bucketEntries = bucketEntries;
 	async function bucketEntries(bucket, filter) {
-		return _bucketEntries(await readFile$1(bucket, "utf8"), filter);
+		return _bucketEntries(await readFile(bucket, "utf8"), filter);
 	}
 	function _bucketEntries(data) {
 		const entries = [];
@@ -17433,12 +17346,12 @@ var require_entry_index = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	}
 	module.exports.bucketDir = bucketDir;
 	function bucketDir(cache) {
-		return path$5.join(cache, `index-v${indexV}`);
+		return path.join(cache, `index-v${indexV}`);
 	}
 	module.exports.bucketPath = bucketPath;
 	function bucketPath(cache, key) {
 		const hashed = hashKey(key);
-		return path$5.join.apply(path$5, [bucketDir(cache)].concat(hashToSegments(hashed)));
+		return path.join.apply(path, [bucketDir(cache)].concat(hashToSegments(hashed)));
 	}
 	module.exports.hashKey = hashKey;
 	function hashKey(key) {
@@ -17469,8 +17382,7 @@ var require_entry_index = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		});
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/cacache@20.0.4/node_modules/cacache/lib/memoization.js
+// ../../node_modules/.pnpm/cacache@20.0.4/node_modules/cacache/lib/memoization.js
 var require_memoization = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const { LRUCache } = require_index_min();
 	const MEMOIZED = new LRUCache({
@@ -17526,13 +17438,12 @@ var require_memoization = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		else return MEMOIZED;
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/fs-minipass@3.0.3/node_modules/fs-minipass/lib/index.js
+// ../../node_modules/.pnpm/fs-minipass@3.0.3/node_modules/fs-minipass/lib/index.js
 var require_lib$5 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	const { Minipass } = require_commonjs$2();
-	const EE = __require("events").EventEmitter;
-	const fs$4 = __require("fs");
-	const writev = fs$4.writev;
+	const EE = (/* @__PURE__ */ __require())("events").EventEmitter;
+	const fs = (/* @__PURE__ */ __require())("fs");
+	const writev = fs.writev;
 	const _autoClose = Symbol("_autoClose");
 	const _close = Symbol("_close");
 	const _ended = Symbol("_ended");
@@ -17573,7 +17484,7 @@ var require_lib$5 = /* @__PURE__ */ __commonJSMin(((exports) => {
 			this[_path] = path;
 			this[_readSize] = opt.readSize || 16777216;
 			this[_reading] = false;
-			this[_size] = typeof opt.size === "number" ? opt.size : Infinity;
+			this[_size] = typeof opt.size === "number" ? opt.size : 1e400;
 			this[_remain] = this[_size];
 			this[_autoClose] = typeof opt.autoClose === "boolean" ? opt.autoClose : true;
 			if (typeof this[_fd] === "number") this[_read]();
@@ -17592,7 +17503,7 @@ var require_lib$5 = /* @__PURE__ */ __commonJSMin(((exports) => {
 			throw new TypeError("this is a readable stream");
 		}
 		[_open]() {
-			fs$4.open(this[_path], "r", (er, fd) => this[_onopen](er, fd));
+			fs.open(this[_path], "r", (er, fd) => this[_onopen](er, fd));
 		}
 		[_onopen](er, fd) {
 			if (er) this[_onerror](er);
@@ -17611,7 +17522,7 @@ var require_lib$5 = /* @__PURE__ */ __commonJSMin(((exports) => {
 				const buf = this[_makeBuf]();
 				/* istanbul ignore if */
 				if (buf.length === 0) return process.nextTick(() => this[_onread](null, 0, buf));
-				fs$4.read(this[_fd], buf, 0, buf.length, null, (er, br, b) => this[_onread](er, br, b));
+				fs.read(this[_fd], buf, 0, buf.length, null, (er, br, b) => this[_onread](er, br, b));
 			}
 		}
 		[_onread](er, br, buf) {
@@ -17623,7 +17534,7 @@ var require_lib$5 = /* @__PURE__ */ __commonJSMin(((exports) => {
 			if (this[_autoClose] && typeof this[_fd] === "number") {
 				const fd = this[_fd];
 				this[_fd] = null;
-				fs$4.close(fd, (er) => er ? this.emit("error", er) : this.emit("close"));
+				fs.close(fd, (er) => er ? this.emit("error", er) : this.emit("close"));
 			}
 		}
 		[_onerror](er) {
@@ -17661,7 +17572,7 @@ var require_lib$5 = /* @__PURE__ */ __commonJSMin(((exports) => {
 		[_open]() {
 			let threw = true;
 			try {
-				this[_onopen](null, fs$4.openSync(this[_path], "r"));
+				this[_onopen](null, fs.openSync(this[_path], "r"));
 				threw = false;
 			} finally {
 				if (threw) this[_close]();
@@ -17675,7 +17586,7 @@ var require_lib$5 = /* @__PURE__ */ __commonJSMin(((exports) => {
 					do {
 						const buf = this[_makeBuf]();
 						/* istanbul ignore next */
-						const br = buf.length === 0 ? 0 : fs$4.readSync(this[_fd], buf, 0, buf.length, null);
+						const br = buf.length === 0 ? 0 : fs.readSync(this[_fd], buf, 0, buf.length, null);
 						if (!this[_handleChunk](br, buf)) break;
 					} while (true);
 					this[_reading] = false;
@@ -17689,7 +17600,7 @@ var require_lib$5 = /* @__PURE__ */ __commonJSMin(((exports) => {
 			if (this[_autoClose] && typeof this[_fd] === "number") {
 				const fd = this[_fd];
 				this[_fd] = null;
-				fs$4.closeSync(fd);
+				fs.closeSync(fd);
 				this.emit("close");
 			}
 		}
@@ -17734,7 +17645,7 @@ var require_lib$5 = /* @__PURE__ */ __commonJSMin(((exports) => {
 			this.emit("error", er);
 		}
 		[_open]() {
-			fs$4.open(this[_path], this[_flags], this[_mode], (er, fd) => this[_onopen](er, fd));
+			fs.open(this[_path], this[_flags], this[_mode], (er, fd) => this[_onopen](er, fd));
 		}
 		[_onopen](er, fd) {
 			if (this[_defaultFlag] && this[_flags] === "r+" && er && er.code === "ENOENT") {
@@ -17769,7 +17680,7 @@ var require_lib$5 = /* @__PURE__ */ __commonJSMin(((exports) => {
 			return true;
 		}
 		[_write](buf) {
-			fs$4.write(this[_fd], buf, 0, buf.length, this[_pos], (er, bw) => this[_onwrite](er, bw));
+			fs.write(this[_fd], buf, 0, buf.length, this[_pos], (er, bw) => this[_onwrite](er, bw));
 		}
 		[_onwrite](er, bw) {
 			if (er) this[_onerror](er);
@@ -17803,7 +17714,7 @@ var require_lib$5 = /* @__PURE__ */ __commonJSMin(((exports) => {
 			if (this[_autoClose] && typeof this[_fd] === "number") {
 				const fd = this[_fd];
 				this[_fd] = null;
-				fs$4.close(fd, (er) => er ? this.emit("error", er) : this.emit("close"));
+				fs.close(fd, (er) => er ? this.emit("error", er) : this.emit("close"));
 			}
 		}
 	};
@@ -17811,28 +17722,28 @@ var require_lib$5 = /* @__PURE__ */ __commonJSMin(((exports) => {
 		[_open]() {
 			let fd;
 			if (this[_defaultFlag] && this[_flags] === "r+") try {
-				fd = fs$4.openSync(this[_path], this[_flags], this[_mode]);
+				fd = fs.openSync(this[_path], this[_flags], this[_mode]);
 			} catch (er) {
 				if (er.code === "ENOENT") {
 					this[_flags] = "w";
 					return this[_open]();
 				} else throw er;
 			}
-			else fd = fs$4.openSync(this[_path], this[_flags], this[_mode]);
+			else fd = fs.openSync(this[_path], this[_flags], this[_mode]);
 			this[_onopen](null, fd);
 		}
 		[_close]() {
 			if (this[_autoClose] && typeof this[_fd] === "number") {
 				const fd = this[_fd];
 				this[_fd] = null;
-				fs$4.closeSync(fd);
+				fs.closeSync(fd);
 				this.emit("close");
 			}
 		}
 		[_write](buf) {
 			let threw = true;
 			try {
-				this[_onwrite](null, fs$4.writeSync(this[_fd], buf, 0, buf.length, this[_pos]));
+				this[_onwrite](null, fs.writeSync(this[_fd], buf, 0, buf.length, this[_pos]));
 				threw = false;
 			} finally {
 				if (threw) try {
@@ -17846,10 +17757,9 @@ var require_lib$5 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.WriteStream = WriteStream;
 	exports.WriteStreamSync = WriteStreamSync;
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/cacache@20.0.4/node_modules/cacache/lib/content/read.js
+// ../../node_modules/.pnpm/cacache@20.0.4/node_modules/cacache/lib/content/read.js
 var require_read = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	const fs$3 = __require("fs/promises");
+	const fs = (/* @__PURE__ */ __require())("fs/promises");
 	const fsm = require_lib$5();
 	const ssri = require_lib$7();
 	const contentPath = require_path();
@@ -17860,13 +17770,13 @@ var require_read = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		const { size } = opts;
 		const { stat, cpath, sri } = await withContentSri(cache, integrity, async (cpath, sri) => {
 			return {
-				stat: size ? { size } : await fs$3.stat(cpath),
+				stat: size ? { size } : await fs.stat(cpath),
 				cpath,
 				sri
 			};
 		});
 		if (stat.size > MAX_SINGLE_READ_SIZE) return readPipeline(cpath, stat.size, sri, new Pipeline()).concat();
-		const data = await fs$3.readFile(cpath, { encoding: null });
+		const data = await fs.readFile(cpath, { encoding: null });
 		if (stat.size !== data.length) throw sizeError(stat.size, data.length);
 		if (!ssri.checkData(data, sri)) throw integrityError(sri, cpath);
 		return data;
@@ -17889,7 +17799,7 @@ var require_read = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		Promise.resolve().then(async () => {
 			const { stat, cpath, sri } = await withContentSri(cache, integrity, async (cpath, sri) => {
 				return {
-					stat: size ? { size } : await fs$3.stat(cpath),
+					stat: size ? { size } : await fs.stat(cpath),
 					cpath,
 					sri
 				};
@@ -17901,7 +17811,7 @@ var require_read = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports.copy = copy;
 	function copy(cache, integrity, dest) {
 		return withContentSri(cache, integrity, (cpath) => {
-			return fs$3.copyFile(cpath, dest);
+			return fs.copyFile(cpath, dest);
 		});
 	}
 	module.exports.hasContent = hasContent;
@@ -17909,7 +17819,7 @@ var require_read = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		if (!integrity) return false;
 		try {
 			return await withContentSri(cache, integrity, async (cpath, sri) => {
-				const stat = await fs$3.stat(cpath);
+				const stat = await fs.stat(cpath);
 				return {
 					size: stat.size,
 					sri,
@@ -17960,8 +17870,7 @@ var require_read = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		return err;
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/cacache@20.0.4/node_modules/cacache/lib/get.js
+// ../../node_modules/.pnpm/cacache@20.0.4/node_modules/cacache/lib/get.js
 var require_get = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const Collect = require_minipass_collect();
 	const { Minipass } = require_commonjs$2();
@@ -18087,17 +17996,16 @@ var require_get = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports.copy.byDigest = copyByDigest;
 	module.exports.hasContent = read.hasContent;
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/cacache@20.0.4/node_modules/cacache/lib/content/write.js
+// ../../node_modules/.pnpm/cacache@20.0.4/node_modules/cacache/lib/content/write.js
 var require_write = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	const events = __require("events");
+	const events = (/* @__PURE__ */ __require())("events");
 	const contentPath = require_path();
-	const fs$2 = __require("fs/promises");
+	const fs = (/* @__PURE__ */ __require())("fs/promises");
 	const { moveFile } = require_lib$6();
 	const { Minipass } = require_commonjs$2();
 	const Pipeline = require_minipass_pipeline();
 	const Flush = require_minipass_flush();
-	const path$4 = __require("path");
+	const path = (/* @__PURE__ */ __require())("path");
 	const ssri = require_lib$7();
 	const { tmpName } = require_tmp();
 	const fsm = require_lib$5();
@@ -18112,10 +18020,10 @@ var require_write = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 			const tmp = await makeTmp(cache, opts);
 			const hash = sri[algo].toString();
 			try {
-				await fs$2.writeFile(tmp.target, data, { flag: "wx" });
+				await fs.writeFile(tmp.target, data, { flag: "wx" });
 				await moveToDestination(tmp, cache, hash, opts);
 			} finally {
-				if (!tmp.moved) await fs$2.rm(tmp.target, {
+				if (!tmp.moved) await fs.rm(tmp.target, {
 					recursive: true,
 					force: true
 				});
@@ -18169,7 +18077,7 @@ var require_write = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 			await moveToDestination(tmp, cache, res.integrity, opts);
 			return res;
 		} finally {
-			if (!tmp.moved) await fs$2.rm(tmp.target, {
+			if (!tmp.moved) await fs.rm(tmp.target, {
 				recursive: true,
 				force: true
 			});
@@ -18209,7 +18117,7 @@ var require_write = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	}
 	async function makeTmp(cache, opts) {
 		const tmpTarget = tmpName(cache, opts.tmpPrefix);
-		await fs$2.mkdir(path$4.dirname(tmpTarget), { recursive: true });
+		await fs.mkdir(path.dirname(tmpTarget), { recursive: true });
 		return {
 			target: tmpTarget,
 			moved: false
@@ -18217,9 +18125,9 @@ var require_write = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	}
 	async function moveToDestination(tmp, cache, sri) {
 		const destination = contentPath(cache, sri);
-		const destDir = path$4.dirname(destination);
+		const destDir = path.dirname(destination);
 		if (moveOperations.has(destination)) return moveOperations.get(destination);
-		moveOperations.set(destination, fs$2.mkdir(destDir, { recursive: true }).then(async () => {
+		moveOperations.set(destination, fs.mkdir(destDir, { recursive: true }).then(async () => {
 			await moveFile(tmp.target, destination, { overwrite: false });
 			tmp.moved = true;
 			return tmp.moved;
@@ -18247,8 +18155,7 @@ var require_write = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		return err;
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/cacache@20.0.4/node_modules/cacache/lib/put.js
+// ../../node_modules/.pnpm/cacache@20.0.4/node_modules/cacache/lib/put.js
 var require_put = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const index = require_entry_index();
 	const memo = require_memoization();
@@ -18309,25 +18216,23 @@ var require_put = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		return pipeline;
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/cacache@20.0.4/node_modules/cacache/lib/util/glob.js
+// ../../node_modules/.pnpm/cacache@20.0.4/node_modules/cacache/lib/util/glob.js
 var require_glob = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const { glob } = require_index_min$1();
-	const path$3 = __require("path");
-	const globify = (pattern) => pattern.split(path$3.win32.sep).join(path$3.posix.sep);
+	const path = (/* @__PURE__ */ __require())("path");
+	const globify = (pattern) => pattern.split(path.win32.sep).join(path.posix.sep);
 	module.exports = (path, options) => glob(globify(path), options);
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/cacache@20.0.4/node_modules/cacache/lib/content/rm.js
+// ../../node_modules/.pnpm/cacache@20.0.4/node_modules/cacache/lib/content/rm.js
 var require_rm$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	const fs$1 = __require("fs/promises");
+	const fs = (/* @__PURE__ */ __require())("fs/promises");
 	const contentPath = require_path();
 	const { hasContent } = require_read();
 	module.exports = rm;
 	async function rm(cache, integrity) {
 		const content = await hasContent(cache, integrity);
 		if (content && content.sri) {
-			await fs$1.rm(contentPath(cache, content.sri), {
+			await fs.rm(contentPath(cache, content.sri), {
 				recursive: true,
 				force: true
 			});
@@ -18335,14 +18240,13 @@ var require_rm$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		} else return false;
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/cacache@20.0.4/node_modules/cacache/lib/rm.js
+// ../../node_modules/.pnpm/cacache@20.0.4/node_modules/cacache/lib/rm.js
 var require_rm = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	const { rm: rm$1 } = __require("fs/promises");
+	const { rm } = (/* @__PURE__ */ __require())("fs/promises");
 	const glob = require_glob();
 	const index = require_entry_index();
 	const memo = require_memoization();
-	const path$2 = __require("path");
+	const path = (/* @__PURE__ */ __require())("path");
 	const rmContent = require_rm$1();
 	module.exports = entry;
 	module.exports.entry = entry;
@@ -18358,25 +18262,24 @@ var require_rm = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports.all = all;
 	async function all(cache) {
 		memo.clearMemoized();
-		const paths = await glob(path$2.join(cache, "*(content-*|index-*)"), {
+		const paths = await glob(path.join(cache, "*(content-*|index-*)"), {
 			silent: true,
 			nosort: true
 		});
-		return Promise.all(paths.map((p) => rm$1(p, {
+		return Promise.all(paths.map((p) => rm(p, {
 			recursive: true,
 			force: true
 		})));
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/cacache@20.0.4/node_modules/cacache/lib/verify.js
+// ../../node_modules/.pnpm/cacache@20.0.4/node_modules/cacache/lib/verify.js
 var require_verify$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	const { mkdir, readFile, rm, stat, truncate, writeFile } = __require("fs/promises");
+	const { mkdir, readFile, rm, stat, truncate, writeFile } = (/* @__PURE__ */ __require())("fs/promises");
 	const contentPath = require_path();
 	const fsm = require_lib$5();
 	const glob = require_glob();
 	const index = require_entry_index();
-	const path$1 = __require("path");
+	const path = (/* @__PURE__ */ __require())("path");
 	const ssri = require_lib$7();
 	const hasOwnProperty = (obj, key) => Object.prototype.hasOwnProperty.call(obj, key);
 	const verifyOpts = (opts) => ({
@@ -18426,7 +18329,7 @@ var require_verify$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	}
 	async function garbageCollect(cache, opts) {
 		opts.log.silly("verify", "garbage collecting content");
-		const { default: pMap } = await import("./p-map-CGpa6KYX.js");
+		const { default: pMap } = await import("./p-map-8095e478.js");
 		const indexStream = index.lsStream(cache);
 		const liveContent = /* @__PURE__ */ new Set();
 		indexStream.on("data", (entry) => {
@@ -18438,7 +18341,7 @@ var require_verify$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 			indexStream.on("end", resolve).on("error", reject);
 		});
 		const contentDir = contentPath.contentDir(cache);
-		const files = await glob(path$1.join(contentDir, "**"), {
+		const files = await glob(path.join(contentDir, "**"), {
 			follow: false,
 			nodir: true,
 			nosort: true
@@ -18501,7 +18404,7 @@ var require_verify$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	}
 	async function rebuildIndex(cache, opts) {
 		opts.log.silly("verify", "rebuilding index");
-		const { default: pMap } = await import("./p-map-CGpa6KYX.js");
+		const { default: pMap } = await import("./p-map-8095e478.js");
 		const entries = await index.ls(cache);
 		const stats = {
 			missingContent: 0,
@@ -18552,24 +18455,23 @@ var require_verify$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	}
 	function cleanTmp(cache, opts) {
 		opts.log.silly("verify", "cleaning tmp directory");
-		return rm(path$1.join(cache, "tmp"), {
+		return rm(path.join(cache, "tmp"), {
 			recursive: true,
 			force: true
 		});
 	}
 	async function writeVerifile(cache, opts) {
-		const verifile = path$1.join(cache, "_lastverified");
+		const verifile = path.join(cache, "_lastverified");
 		opts.log.silly("verify", "writing verifile to " + verifile);
 		return writeFile(verifile, `${Date.now()}`);
 	}
 	module.exports.lastRun = lastRun;
 	async function lastRun(cache) {
-		const data = await readFile(path$1.join(cache, "_lastverified"), { encoding: "utf8" });
+		const data = await readFile(path.join(cache, "_lastverified"), { encoding: "utf8" });
 		return /* @__PURE__ */ new Date(+data);
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/cacache@20.0.4/node_modules/cacache/lib/index.js
+// ../../node_modules/.pnpm/cacache@20.0.4/node_modules/cacache/lib/index.js
 var require_lib$4 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const get = require_get();
 	const put = require_put();
@@ -18604,8 +18506,7 @@ var require_lib$4 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports.verify = verify;
 	module.exports.verify.lastRun = verify.lastRun;
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/make-fetch-happen@15.0.6_supports-color@7.2.0/node_modules/make-fetch-happen/lib/pipeline.js
+// ../../node_modules/.pnpm/make-fetch-happen@15.0.6/node_modules/make-fetch-happen/lib/pipeline.js
 var require_pipeline = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const MinipassPipeline = require_minipass_pipeline();
 	var CachingMinipassPipeline = class extends MinipassPipeline {
@@ -18628,10 +18529,9 @@ var require_pipeline = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	};
 	module.exports = CachingMinipassPipeline;
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/make-fetch-happen@15.0.6_supports-color@7.2.0/node_modules/make-fetch-happen/lib/cache/key.js
+// ../../node_modules/.pnpm/make-fetch-happen@15.0.6/node_modules/make-fetch-happen/lib/cache/key.js
 var require_key$3 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	const { URL: URL$1, format } = __require("url");
+	const { URL, format } = (/* @__PURE__ */ __require())("url");
 	const formatOptions = {
 		auth: false,
 		fragment: false,
@@ -18639,13 +18539,12 @@ var require_key$3 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		unicode: false
 	};
 	const cacheKey = (request) => {
-		const parsed = new URL$1(request.url);
+		const parsed = new URL(request.url);
 		return `make-fetch-happen:request-cache:${format(parsed, formatOptions)}`;
 	};
 	module.exports = cacheKey;
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@npmcli+redact@4.0.0/node_modules/@npmcli/redact/lib/matchers.js
+// ../../node_modules/.pnpm/@npmcli+redact@4.0.0/node_modules/@npmcli/redact/lib/matchers.js
 var require_matchers = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const TYPE_REGEX = "regex";
 	const TYPE_URL = "url";
@@ -18715,8 +18614,7 @@ var require_matchers = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		}
 	};
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@npmcli+redact@4.0.0/node_modules/@npmcli/redact/lib/utils.js
+// ../../node_modules/.pnpm/@npmcli+redact@4.0.0/node_modules/@npmcli/redact/lib/utils.js
 var require_utils$2 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const { URL_MATCHER, TYPE_URL, TYPE_REGEX, TYPE_PATH } = require_matchers();
 	/**
@@ -18740,9 +18638,11 @@ var require_utils$2 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	* provieds a regex "or" of the url versions of a string
 	*/
 	const urlEncodeRegexGroup = (value) => {
+		const decoded = decodeURIComponent(value);
+		const encoded = encodeURIComponent(value);
 		return [.../* @__PURE__ */ new Set([
-			encodeURIComponent(value),
-			decodeURIComponent(value),
+			encoded,
+			decoded,
 			value
 		])].map(escapeRegExp).join("|");
 	};
@@ -18887,8 +18787,7 @@ var require_utils$2 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		redactUrlPassword
 	};
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@npmcli+redact@4.0.0/node_modules/@npmcli/redact/lib/index.js
+// ../../node_modules/.pnpm/@npmcli+redact@4.0.0/node_modules/@npmcli/redact/lib/index.js
 var require_lib$3 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const matchers = require_matchers();
 	const { redactUrlPassword } = require_utils$2();
@@ -18918,13 +18817,12 @@ var require_lib$3 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		redactLog
 	};
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@npmcli+agent@4.0.2_supports-color@7.2.0/node_modules/@npmcli/agent/lib/dns.js
+// ../../node_modules/.pnpm/@npmcli+agent@4.0.2/node_modules/@npmcli/agent/lib/dns.js
 var require_dns = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const { LRUCache } = require_index_min();
-	const dns$1 = __require("dns");
+	const dns = (/* @__PURE__ */ __require())("dns");
 	const cache = new LRUCache({ max: 50 });
-	const getOptions = ({ family = 0, hints = dns$1.ADDRCONFIG, all = false, verbatim = void 0, ttl = 3e5, lookup = dns$1.lookup }) => ({
+	const getOptions = ({ family = 0, hints = dns.ADDRCONFIG, all = false, verbatim = void 0, ttl = 3e5, lookup = dns.lookup }) => ({
 		hints,
 		lookup: (hostname, ...args) => {
 			const callback = args.pop();
@@ -18956,8 +18854,7 @@ var require_dns = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		getOptions
 	};
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@npmcli+agent@4.0.2_supports-color@7.2.0/node_modules/@npmcli/agent/lib/options.js
+// ../../node_modules/.pnpm/@npmcli+agent@4.0.2/node_modules/@npmcli/agent/lib/options.js
 var require_options = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const dns = require_dns();
 	const normalizeOptions = (opts) => {
@@ -18966,7 +18863,7 @@ var require_options = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		const normalized = {
 			keepAliveMsecs: keepAlive ? 1e3 : void 0,
 			maxSockets: opts.maxSockets ?? 15,
-			maxTotalSockets: Infinity,
+			maxTotalSockets: 1e400,
 			maxFreeSockets: keepAlive ? 256 : void 0,
 			scheduling: "fifo",
 			...opts,
@@ -19022,11 +18919,10 @@ var require_options = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		cacheOptions
 	};
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/smart-buffer@4.2.0/node_modules/smart-buffer/build/utils.js
+// ../../node_modules/.pnpm/smart-buffer@4.2.0/node_modules/smart-buffer/build/utils.js
 var require_utils$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
-	const buffer_1 = __require("buffer");
+	const buffer_1 = (/* @__PURE__ */ __require())("buffer");
 	/**
 	* Error strings
 	*/
@@ -19118,8 +19014,7 @@ var require_utils$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	}
 	exports.bigIntAndBufferInt64Check = bigIntAndBufferInt64Check;
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/smart-buffer@4.2.0/node_modules/smart-buffer/build/smartbuffer.js
+// ../../node_modules/.pnpm/smart-buffer@4.2.0/node_modules/smart-buffer/build/smartbuffer.js
 var require_smartbuffer = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	const utils_1 = require_utils$1();
@@ -20208,8 +20103,7 @@ var require_smartbuffer = /* @__PURE__ */ __commonJSMin(((exports) => {
 		}
 	};
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/socks@2.8.9/node_modules/socks/build/common/constants.js
+// ../../node_modules/.pnpm/socks@2.8.9/node_modules/socks/build/common/constants.js
 var require_constants$2 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.SOCKS5_NO_ACCEPTABLE_AUTH = exports.SOCKS5_CUSTOM_AUTH_END = exports.SOCKS5_CUSTOM_AUTH_START = exports.SOCKS_INCOMING_PACKET_SIZES = exports.SocksClientState = exports.Socks5Response = exports.Socks5HostType = exports.Socks5Auth = exports.Socks4Response = exports.SocksCommand = exports.ERRORS = exports.DEFAULT_TIMEOUT = void 0;
@@ -20309,8 +20203,7 @@ var require_constants$2 = /* @__PURE__ */ __commonJSMin(((exports) => {
 		SocksClientState[SocksClientState["Error"] = 99] = "Error";
 	})(SocksClientState || (exports.SocksClientState = SocksClientState = {}));
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/socks@2.8.9/node_modules/socks/build/common/util.js
+// ../../node_modules/.pnpm/socks@2.8.9/node_modules/socks/build/common/util.js
 var require_util = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.shuffleArray = exports.SocksClientError = void 0;
@@ -20336,8 +20229,7 @@ var require_util = /* @__PURE__ */ __commonJSMin(((exports) => {
 	}
 	exports.shuffleArray = shuffleArray;
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/ip-address@10.7.0/node_modules/ip-address/dist/address-error.js
+// ../../node_modules/.pnpm/ip-address@10.7.8/node_modules/ip-address/dist/address-error.js
 var require_address_error = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.AddressError = void 0;
@@ -20350,8 +20242,7 @@ var require_address_error = /* @__PURE__ */ __commonJSMin(((exports) => {
 	};
 	exports.AddressError = AddressError;
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/ip-address@10.7.0/node_modules/ip-address/dist/common.js
+// ../../node_modules/.pnpm/ip-address@10.7.8/node_modules/ip-address/dist/common.js
 var require_common = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.isInSubnet = isInSubnet;
@@ -20390,8 +20281,14 @@ var require_common = /* @__PURE__ */ __commonJSMin(((exports) => {
 	* {@link isInSubnet} when classifying a single address — notably when the
 	* address came from untrusted input and the result backs a trust-boundary
 	* decision such as an SSRF allow/deny filter.
+	*
+	* An address of one family is never inside a network of the other, so an
+	* `Address4` against an `Address6` (or the reverse) is `false`. To compare
+	* across families, convert first: `Address6.fromAddress4()`, `to4()`, or
+	* `toAddress4Nat64()`.
 	*/
 	function isHostInSubnet(address) {
+		if (this.binaryZeroPad().length !== address.binaryZeroPad().length) return false;
 		return this.mask(address.subnetMask) === address.mask();
 	}
 	/**
@@ -20459,13 +20356,12 @@ var require_common = /* @__PURE__ */ __commonJSMin(((exports) => {
 	*/
 	function testBit(binaryValue, position) {
 		const { length } = binaryValue;
-		if (position > length) return false;
-		const positionInString = length - position;
+		if (position >= length) return false;
+		const positionInString = length - position - 1;
 		return binaryValue.substring(positionInString, positionInString + 1) === "1";
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/ip-address@10.7.0/node_modules/ip-address/dist/v4/constants.js
+// ../../node_modules/.pnpm/ip-address@10.7.8/node_modules/ip-address/dist/v4/constants.js
 var require_constants$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.SPECIAL_PURPOSE = exports.RE_SUBNET_STRING = exports.RE_ADDRESS = exports.GROUPS = exports.BITS = void 0;
@@ -20617,10 +20513,9 @@ var require_constants$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 		]
 	];
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/ip-address@10.7.0/node_modules/ip-address/dist/ipv4.js
-var require_ipv4 = /* @__PURE__ */ __commonJSMin(((exports) => {
-	var __createBinding = exports && exports.__createBinding || (Object.create ? (function(o, m, k, k2) {
+// ../../node_modules/.pnpm/ip-address@10.7.8/node_modules/ip-address/dist/ipv4.js
+var require_ipv4 = /* @__PURE__ */ __commonJSMin(((exports, module, this$29) => {
+	var __createBinding = this$29 && this$29.__createBinding || (Object.create ? (function(o, m, k, k2) {
 		if (k2 === void 0) k2 = k;
 		var desc = Object.getOwnPropertyDescriptor(m, k);
 		if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) desc = {
@@ -20634,7 +20529,7 @@ var require_ipv4 = /* @__PURE__ */ __commonJSMin(((exports) => {
 		if (k2 === void 0) k2 = k;
 		o[k2] = m[k];
 	}));
-	var __setModuleDefault = exports && exports.__setModuleDefault || (Object.create ? (function(o, v) {
+	var __setModuleDefault = this$29 && this$29.__setModuleDefault || (Object.create ? (function(o, v) {
 		Object.defineProperty(o, "default", {
 			enumerable: true,
 			value: v
@@ -20642,7 +20537,7 @@ var require_ipv4 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	}) : function(o, v) {
 		o["default"] = v;
 	});
-	var __importStar = exports && exports.__importStar || function(mod) {
+	var __importStar = this$29 && this$29.__importStar || function(mod) {
 		if (mod && mod.__esModule) return mod;
 		var result = {};
 		if (mod != null) {
@@ -20676,7 +20571,9 @@ var require_ipv4 = /* @__PURE__ */ __commonJSMin(((exports) => {
 			*/
 			this.isCorrect = isCorrect4;
 			/**
-			* Returns true if the given address is in the subnet of the current address
+			* Returns true if the given address is in the subnet of the current address.
+			* An `Address6` is never in the subnet of an `Address4`; convert with
+			* `to4()` or `Address6.fromAddress4()` to compare across families.
 			* @returns {boolean}
 			*/
 			this.isInSubnet = common.isInSubnet;
@@ -20686,6 +20583,8 @@ var require_ipv4 = /* @__PURE__ */ __commonJSMin(((exports) => {
 			* when classifying a single address, so the answer doesn't change with the
 			* CIDR suffix the caller happened to write — notably when the address came
 			* from untrusted input and the result backs a trust-boundary decision.
+			* An `Address6` is never in the subnet of an `Address4`; convert with
+			* `to4()` or `Address6.fromAddress4()` to compare across families.
 			* @returns {boolean}
 			*/
 			this.isHostInSubnet = common.isHostInSubnet;
@@ -20698,6 +20597,8 @@ var require_ipv4 = /* @__PURE__ */ __commonJSMin(((exports) => {
 				if (this.subnetMask < 0 || this.subnetMask > constants.BITS) throw new address_error_1.AddressError("Invalid subnet mask.");
 				address = address.replace(constants.RE_SUBNET_STRING, "");
 			}
+			const longest = constants.GROUPS * 4 - 1;
+			if (address.length > longest) throw new address_error_1.AddressError(`IPv4 addresses are at most ${longest} characters.`);
 			this.addressMinusSuffix = address;
 			this.parsedAddress = this.parse(address);
 		}
@@ -20810,19 +20711,24 @@ var require_ipv4 = /* @__PURE__ */ __commonJSMin(((exports) => {
 		* @returns {Address4}
 		*/
 		static fromInteger(integer) {
-			if (!Number.isInteger(integer) || integer < 0 || integer > 4294967295) throw new address_error_1.AddressError("IPv4 integer must be in the range 0 to 2**32 - 1");
+			if (!Number.isInteger(integer) || integer < 0 || integer > 0xffffffff) throw new address_error_1.AddressError("IPv4 integer must be in the range 0 to 2**32 - 1");
 			return Address4.fromHex(integer.toString(16).padStart(8, "0"));
 		}
 		/**
-		* Return an address from in-addr.arpa form
+		* Return an address from in-addr.arpa form: the four octets reversed, with
+		* or without the `.in-addr.arpa` suffix and root dot, in any case. Throws
+		* `AddressError` unless the reversed labels form a valid IPv4 address, so
+		* `fromArpa(x.reverseForm())` round-trips {@link reverseForm}.
 		* @param {string} arpaFormAddress - an 'in-addr.arpa' form ipv4 address
 		* @returns {Adress4}
 		* @example
-		* var address = Address4.fromArpa(42.2.0.192.in-addr.arpa.)
+		* var address = Address4.fromArpa('42.2.0.192.in-addr.arpa.')
 		* address.correctForm(); // '192.0.2.42'
 		*/
 		static fromArpa(arpaFormAddress) {
-			const address = arpaFormAddress.replace(/(\.in-addr\.arpa)?\.$/, "").split(".").reverse().join(".");
+			const longest = constants.GROUPS * 4 - 1 + 3 + 14;
+			if (arpaFormAddress.length > longest) throw new address_error_1.AddressError(`in-addr.arpa names are at most ${longest} characters.`);
+			const address = arpaFormAddress.replace(/(\.in-addr\.arpa)?\.?$/i, "").split(".").reverse().join(".");
 			return new Address4(address);
 		}
 		/**
@@ -20966,7 +20872,7 @@ var require_ipv4 = /* @__PURE__ */ __commonJSMin(((exports) => {
 		* @returns {Address4}
 		*/
 		static fromBigInt(bigInt) {
-			if (bigInt < BigInt(0) || bigInt > BigInt(4294967295)) throw new address_error_1.AddressError("IPv4 BigInt must be in the range 0 to 2**32 - 1");
+			if (bigInt < BigInt(0) || bigInt > BigInt(0xffffffff)) throw new address_error_1.AddressError("IPv4 BigInt must be in the range 0 to 2**32 - 1");
 			return Address4.fromHex(bigInt.toString(16).padStart(8, "0"));
 		}
 		/**
@@ -21159,8 +21065,7 @@ var require_ipv4 = /* @__PURE__ */ __commonJSMin(((exports) => {
 		reachable
 	}));
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/ip-address@10.7.0/node_modules/ip-address/dist/v6/constants.js
+// ../../node_modules/.pnpm/ip-address@10.7.8/node_modules/ip-address/dist/v6/constants.js
 var require_constants = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.SPECIAL_PURPOSE = exports.RE_URL_WITH_PORT = exports.RE_URL = exports.RE_ZONE_STRING = exports.RE_SUBNET_STRING = exports.RE_BAD_ADDRESS = exports.RE_BAD_CHARACTERS = exports.TYPES = exports.SCOPES = exports.GROUPS = exports.BITS = void 0;
@@ -21208,6 +21113,7 @@ var require_constants = /* @__PURE__ */ __commonJSMin(((exports) => {
 		"::/128": "Unspecified",
 		"::1/128": "Loopback",
 		"::ffff:0:0/96": "IPv4-mapped",
+		"::ffff:0:0:0/96": "IPv4-translated",
 		"ff00::/8": "Multicast",
 		"fe80::/10": "Link-local unicast",
 		"fc00::/7": "Unique local",
@@ -21244,6 +21150,9 @@ var require_constants = /* @__PURE__ */ __commonJSMin(((exports) => {
 	* A regular expression that matches an IPv6 zone
 	* @memberof Address6
 	* @static
+	* @deprecated Takes quadratic time on input holding many `%` characters
+	* followed by a line terminator. The library finds the zone by index, as
+	* `Address6`'s constructor shows, and 11.0.0 removes this export.
 	*/
 	exports.RE_ZONE_STRING = /%.*$/;
 	exports.RE_URL = /^(?:\[([0-9a-f:.]+)\]|([0-9a-f:.]+))(?:[/?#].*)?$/i;
@@ -21389,8 +21298,7 @@ var require_constants = /* @__PURE__ */ __commonJSMin(((exports) => {
 		]
 	];
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/ip-address@10.7.0/node_modules/ip-address/dist/v6/helpers.js
+// ../../node_modules/.pnpm/ip-address@10.7.8/node_modules/ip-address/dist/v6/helpers.js
 var require_helpers$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.escapeHtml = escapeHtml;
@@ -21433,10 +21341,9 @@ var require_helpers$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 		});
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/ip-address@10.7.0/node_modules/ip-address/dist/v6/regular-expressions.js
-var require_regular_expressions = /* @__PURE__ */ __commonJSMin(((exports) => {
-	var __createBinding = exports && exports.__createBinding || (Object.create ? (function(o, m, k, k2) {
+// ../../node_modules/.pnpm/ip-address@10.7.8/node_modules/ip-address/dist/v6/regular-expressions.js
+var require_regular_expressions = /* @__PURE__ */ __commonJSMin(((exports, module, this$28) => {
+	var __createBinding = this$28 && this$28.__createBinding || (Object.create ? (function(o, m, k, k2) {
 		if (k2 === void 0) k2 = k;
 		var desc = Object.getOwnPropertyDescriptor(m, k);
 		if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) desc = {
@@ -21450,7 +21357,7 @@ var require_regular_expressions = /* @__PURE__ */ __commonJSMin(((exports) => {
 		if (k2 === void 0) k2 = k;
 		o[k2] = m[k];
 	}));
-	var __setModuleDefault = exports && exports.__setModuleDefault || (Object.create ? (function(o, v) {
+	var __setModuleDefault = this$28 && this$28.__setModuleDefault || (Object.create ? (function(o, v) {
 		Object.defineProperty(o, "default", {
 			enumerable: true,
 			value: v
@@ -21458,7 +21365,7 @@ var require_regular_expressions = /* @__PURE__ */ __commonJSMin(((exports) => {
 	}) : function(o, v) {
 		o["default"] = v;
 	});
-	var __importStar = exports && exports.__importStar || function(mod) {
+	var __importStar = this$28 && this$28.__importStar || function(mod) {
 		if (mod && mod.__esModule) return mod;
 		var result = {};
 		if (mod != null) {
@@ -21511,10 +21418,9 @@ var require_regular_expressions = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return groupPossibilities(possibilities);
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/ip-address@10.7.0/node_modules/ip-address/dist/ipv6.js
-var require_ipv6 = /* @__PURE__ */ __commonJSMin(((exports) => {
-	var __createBinding = exports && exports.__createBinding || (Object.create ? (function(o, m, k, k2) {
+// ../../node_modules/.pnpm/ip-address@10.7.8/node_modules/ip-address/dist/ipv6.js
+var require_ipv6 = /* @__PURE__ */ __commonJSMin(((exports, module, this$27) => {
+	var __createBinding = this$27 && this$27.__createBinding || (Object.create ? (function(o, m, k, k2) {
 		if (k2 === void 0) k2 = k;
 		var desc = Object.getOwnPropertyDescriptor(m, k);
 		if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) desc = {
@@ -21528,7 +21434,7 @@ var require_ipv6 = /* @__PURE__ */ __commonJSMin(((exports) => {
 		if (k2 === void 0) k2 = k;
 		o[k2] = m[k];
 	}));
-	var __setModuleDefault = exports && exports.__setModuleDefault || (Object.create ? (function(o, v) {
+	var __setModuleDefault = this$27 && this$27.__setModuleDefault || (Object.create ? (function(o, v) {
 		Object.defineProperty(o, "default", {
 			enumerable: true,
 			value: v
@@ -21536,7 +21442,7 @@ var require_ipv6 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	}) : function(o, v) {
 		o["default"] = v;
 	});
-	var __importStar = exports && exports.__importStar || function(mod) {
+	var __importStar = this$27 && this$27.__importStar || function(mod) {
 		if (mod && mod.__esModule) return mod;
 		var result = {};
 		if (mod != null) {
@@ -21599,7 +21505,9 @@ var require_ipv6 = /* @__PURE__ */ __commonJSMin(((exports) => {
 			this.v4 = false;
 			this.zone = "";
 			/**
-			* Returns true if the given address is in the subnet of the current address
+			* Returns true if the given address is in the subnet of the current address.
+			* An `Address4` is never in the subnet of an `Address6`; convert with
+			* `Address6.fromAddress4()` or `to4()` to compare across families.
 			* @returns {boolean}
 			*/
 			this.isInSubnet = common.isInSubnet;
@@ -21609,6 +21517,8 @@ var require_ipv6 = /* @__PURE__ */ __commonJSMin(((exports) => {
 			* when classifying a single address, so the answer doesn't change with the
 			* CIDR suffix the caller happened to write — notably when the address came
 			* from untrusted input and the result backs a trust-boundary decision.
+			* An `Address4` is never in the subnet of an `Address6`; convert with
+			* `Address6.fromAddress4()` or `to4()` to compare across families.
 			* @returns {boolean}
 			*/
 			this.isHostInSubnet = common.isHostInSubnet;
@@ -21629,11 +21539,13 @@ var require_ipv6 = /* @__PURE__ */ __commonJSMin(((exports) => {
 				address = address.replace(constants6.RE_SUBNET_STRING, "");
 			}
 			if (/\//.test(address)) throw new address_error_1.AddressError("Invalid subnet mask.");
-			const zone = constants6.RE_ZONE_STRING.exec(address);
-			if (zone) {
-				this.zone = zone[0];
-				address = address.replace(constants6.RE_ZONE_STRING, "");
+			const zoneStart = address.indexOf("%");
+			if (zoneStart !== -1 && /^.*$/.test(address.slice(zoneStart))) {
+				this.zone = address.slice(zoneStart);
+				address = address.slice(0, zoneStart);
 			}
+			const longest = this.groups * 5 + 5;
+			if (address.length > longest) throw new address_error_1.AddressError(`IPv6 addresses are at most ${longest} characters.`);
 			this.addressMinusSuffix = address;
 			this.parsedAddress = this.parse(this.addressMinusSuffix);
 		}
@@ -21819,7 +21731,7 @@ var require_ipv6 = /* @__PURE__ */ __commonJSMin(((exports) => {
 		* Address6.fromArpa('8.b.d.0.1.0.0.2.ip6.arpa.').networkForm(); // '2001:db8::/32'
 		*/
 		static fromArpa(arpaFormAddress) {
-			const nibbles = arpaFormAddress.replace(/(\.ip6\.arpa)?\.?$/, "");
+			const nibbles = arpaFormAddress.replace(/(\.ip6\.arpa)?\.?$/i, "");
 			if (!/^[0-9a-f](\.[0-9a-f]){0,31}$/i.test(nibbles)) throw new address_error_1.AddressError("Invalid 'ip6.arpa' form.");
 			const reversed = nibbles.split(".").reverse();
 			const subnetMask = reversed.length * 4;
@@ -21975,7 +21887,9 @@ var require_ipv6 = /* @__PURE__ */ __commonJSMin(((exports) => {
 			return "Global";
 		}
 		/**
-		* Return the type of the address
+		* Return the type of the address. An address in no named range is
+		* `Global unicast` inside `2000::/3` and `Reserved` outside it, matching the
+		* [IANA IPv6 Address Space Registry](https://www.iana.org/assignments/ipv6-address-space/).
 		* @returns {String}
 		*/
 		getType() {
@@ -21983,7 +21897,7 @@ var require_ipv6 = /* @__PURE__ */ __commonJSMin(((exports) => {
 				const entry = TYPE_SUBNETS[i];
 				if (this.isHostInSubnet(entry[0])) return entry[1];
 			}
-			return "Global unicast";
+			return this.isHostInSubnet(GLOBAL_UNICAST_SUBNET) ? "Global unicast" : "Reserved";
 		}
 		/**
 		* Return the bits in the given range as a BigInt
@@ -22117,7 +22031,7 @@ var require_ipv6 = /* @__PURE__ */ __commonJSMin(((exports) => {
 		parse(address) {
 			address = this.parse4in6(address);
 			const badCharacters = address.match(constants6.RE_BAD_CHARACTERS);
-			if (badCharacters) throw new address_error_1.AddressError(`Bad character${badCharacters.length > 1 ? "s" : ""} detected in address: ${badCharacters.join("")}`, address.replace(constants6.RE_BAD_CHARACTERS, "<span class=\"parse-error\">$1</span>"));
+			if (badCharacters) throw new address_error_1.AddressError(`Bad character${badCharacters.length > 1 ? "s" : ""} detected in address: ${badCharacters.join("")}`, address.replace(constants6.RE_BAD_CHARACTERS, (character) => `<span class="parse-error">${helpers.escapeHtml(character)}</span>`));
 			const badAddress = address.match(constants6.RE_BAD_ADDRESS);
 			if (badAddress) throw new address_error_1.AddressError(`Address failed regex: ${badAddress.join("")}`, address.replace(constants6.RE_BAD_ADDRESS, "<span class=\"parse-error\">$1</span>"));
 			let groups = [];
@@ -22430,7 +22344,8 @@ var require_ipv6 = /* @__PURE__ */ __commonJSMin(((exports) => {
 		* embedded address as an {@link Address4}; otherwise return null.
 		*
 		* The special-property checks (`isLoopback`, `isLinkLocal`, `isMulticast`,
-		* `isUnspecified`, `isPrivate`, `isCGNAT`, `isBroadcast`) call this first and
+		* `isUnspecified`, `isPrivate`, `isCGNAT`, `isBroadcast`, `isDocumentation`,
+		* `isBenchmarking`, `isGlobal`) call this first and
 		* delegate to the embedded {@link Address4} when present, so a literal such as
 		* `::ffff:127.0.0.1` is classified by what it actually reaches (loopback)
 		* rather than by its IPv6 wrapper (which `getType()` reports as IPv4-mapped).
@@ -22533,10 +22448,15 @@ var require_ipv6 = /* @__PURE__ */ __commonJSMin(((exports) => {
 			return this.getType() === "Unspecified";
 		}
 		/**
-		* Returns true if the address is in the documentation prefix `2001:db8::/32` ([RFC 3849](https://datatracker.ietf.org/doc/html/rfc3849)).
+		* Returns true for the IPv6 documentation prefixes `2001:db8::/32`
+		* ([RFC 3849](https://datatracker.ietf.org/doc/html/rfc3849)) and `3fff::/20`
+		* ([RFC 9637](https://datatracker.ietf.org/doc/html/rfc9637)). IPv4-mapped
+		* and NAT64 well-known addresses are checked against the IPv4 TEST-NET ranges.
 		* @returns {boolean}
 		*/
 		isDocumentation() {
+			const embedded = this.embeddedIPv4();
+			if (embedded) return embedded.isDocumentation();
 			return DOCUMENTATION_SUBNETS.some((subnet) => this.isHostInSubnet(subnet));
 		}
 		/**
@@ -22579,12 +22499,18 @@ var require_ipv6 = /* @__PURE__ */ __commonJSMin(((exports) => {
 		/**
 		* Returns the address as an HTTP URL with the host bracketed, e.g.
 		* `http://[2001:db8::1]/`. If `optionalPort` is provided it is appended,
-		* e.g. `http://[2001:db8::1]:8080/`.
+		* e.g. `http://[2001:db8::1]:8080/`. Throws `AddressError` unless the
+		* supplied port is an integer from 0 to 65535 or a string of ASCII decimal
+		* digits representing a value in that range.
 		*/
 		href(optionalPort) {
-			if (optionalPort === void 0) optionalPort = "";
-			else optionalPort = `:${optionalPort}`;
-			return `http://[${this.correctForm()}]${optionalPort}/`;
+			let suffix = "";
+			if (optionalPort !== void 0) {
+				const port = typeof optionalPort === "number" ? String(optionalPort) : optionalPort;
+				if (typeof port !== "string" || !/^[0-9]+$/.test(port) || Number(port) > 65535) throw new address_error_1.AddressError("Port must be a decimal integer from 0 to 65535.");
+				suffix = `:${port}`;
+			}
+			return `http://[${this.correctForm()}]${suffix}/`;
 		}
 		/**
 		* Returns an HTML `<a>` element whose `href` encodes the address in a URL
@@ -22693,10 +22619,9 @@ var require_ipv6 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	const NAT64_WELL_KNOWN_SUBNET = new Address6("64:ff9b::/96");
 	const NAT64_LOCAL_USE_SUBNET = new Address6("64:ff9b:1::/48");
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/ip-address@10.7.0/node_modules/ip-address/dist/ip-address.js
-var require_ip_address = /* @__PURE__ */ __commonJSMin(((exports) => {
-	var __createBinding = exports && exports.__createBinding || (Object.create ? (function(o, m, k, k2) {
+// ../../node_modules/.pnpm/ip-address@10.7.8/node_modules/ip-address/dist/ip-address.js
+var require_ip_address = /* @__PURE__ */ __commonJSMin(((exports, module, this$26) => {
+	var __createBinding = this$26 && this$26.__createBinding || (Object.create ? (function(o, m, k, k2) {
 		if (k2 === void 0) k2 = k;
 		var desc = Object.getOwnPropertyDescriptor(m, k);
 		if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) desc = {
@@ -22710,7 +22635,7 @@ var require_ip_address = /* @__PURE__ */ __commonJSMin(((exports) => {
 		if (k2 === void 0) k2 = k;
 		o[k2] = m[k];
 	}));
-	var __setModuleDefault = exports && exports.__setModuleDefault || (Object.create ? (function(o, v) {
+	var __setModuleDefault = this$26 && this$26.__setModuleDefault || (Object.create ? (function(o, v) {
 		Object.defineProperty(o, "default", {
 			enumerable: true,
 			value: v
@@ -22718,7 +22643,7 @@ var require_ip_address = /* @__PURE__ */ __commonJSMin(((exports) => {
 	}) : function(o, v) {
 		o["default"] = v;
 	});
-	var __importStar = exports && exports.__importStar || function(mod) {
+	var __importStar = this$26 && this$26.__importStar || function(mod) {
 		if (mod && mod.__esModule) return mod;
 		var result = {};
 		if (mod != null) {
@@ -22752,16 +22677,15 @@ var require_ip_address = /* @__PURE__ */ __commonJSMin(((exports) => {
 	});
 	exports.v6 = { helpers: __importStar(require_helpers$1()) };
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/socks@2.8.9/node_modules/socks/build/common/helpers.js
+// ../../node_modules/.pnpm/socks@2.8.9/node_modules/socks/build/common/helpers.js
 var require_helpers = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.ipToBuffer = exports.int32ToIpv4 = exports.ipv4ToInt32 = exports.validateSocksClientChainOptions = exports.validateSocksClientOptions = void 0;
 	const util_1 = require_util();
 	const constants_1 = require_constants$2();
-	const stream = __require("stream");
+	const stream = (/* @__PURE__ */ __require())("stream");
 	const ip_address_1 = require_ip_address();
-	const net$3 = __require("net");
+	const net = (/* @__PURE__ */ __require())("net");
 	/**
 	* Validates the provided SocksClientOptions
 	* @param options { SocksClientOptions }
@@ -22839,18 +22763,17 @@ var require_helpers = /* @__PURE__ */ __commonJSMin(((exports) => {
 	}
 	exports.int32ToIpv4 = int32ToIpv4;
 	function ipToBuffer(ip) {
-		if (net$3.isIPv4(ip)) {
+		if (net.isIPv4(ip)) {
 			const address = new ip_address_1.Address4(ip);
 			return Buffer.from(address.toArray());
-		} else if (net$3.isIPv6(ip)) {
+		} else if (net.isIPv6(ip)) {
 			const address = new ip_address_1.Address6(ip);
 			return Buffer.from(address.canonicalForm().split(":").map((segment) => segment.padStart(4, "0")).join(""), "hex");
 		} else throw new Error("Invalid IP address format");
 	}
 	exports.ipToBuffer = ipToBuffer;
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/socks@2.8.9/node_modules/socks/build/common/receivebuffer.js
+// ../../node_modules/.pnpm/socks@2.8.9/node_modules/socks/build/common/receivebuffer.js
 var require_receivebuffer = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.ReceiveBuffer = void 0;
@@ -22888,10 +22811,9 @@ var require_receivebuffer = /* @__PURE__ */ __commonJSMin(((exports) => {
 	};
 	exports.ReceiveBuffer = ReceiveBuffer;
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/socks@2.8.9/node_modules/socks/build/client/socksclient.js
-var require_socksclient = /* @__PURE__ */ __commonJSMin(((exports) => {
-	var __awaiter = exports && exports.__awaiter || function(thisArg, _arguments, P, generator) {
+// ../../node_modules/.pnpm/socks@2.8.9/node_modules/socks/build/client/socksclient.js
+var require_socksclient = /* @__PURE__ */ __commonJSMin(((exports, module, this$25) => {
+	var __awaiter = this$25 && this$25.__awaiter || function(thisArg, _arguments, P, generator) {
 		function adopt(value) {
 			return value instanceof P ? value : new P(function(resolve) {
 				resolve(value);
@@ -22920,8 +22842,8 @@ var require_socksclient = /* @__PURE__ */ __commonJSMin(((exports) => {
 	};
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.SocksClientError = exports.SocksClient = void 0;
-	const events_1 = __require("events");
-	const net$2 = __require("net");
+	const events_1 = (/* @__PURE__ */ __require())("events");
+	const net = (/* @__PURE__ */ __require())("net");
 	const smart_buffer_1 = require_smartbuffer();
 	const constants_1 = require_constants$2();
 	const helpers_1 = require_helpers();
@@ -23033,10 +22955,10 @@ var require_socksclient = /* @__PURE__ */ __commonJSMin(((exports) => {
 			const buff = new smart_buffer_1.SmartBuffer();
 			buff.writeUInt16BE(0);
 			buff.writeUInt8(options.frameNumber || 0);
-			if (net$2.isIPv4(options.remoteHost.host)) {
+			if (net.isIPv4(options.remoteHost.host)) {
 				buff.writeUInt8(constants_1.Socks5HostType.IPv4);
 				buff.writeUInt32BE((0, helpers_1.ipv4ToInt32)(options.remoteHost.host));
-			} else if (net$2.isIPv6(options.remoteHost.host)) {
+			} else if (net.isIPv6(options.remoteHost.host)) {
 				buff.writeUInt8(constants_1.Socks5HostType.IPv6);
 				buff.writeBuffer((0, helpers_1.ipToBuffer)(options.remoteHost.host));
 			} else {
@@ -23089,7 +23011,7 @@ var require_socksclient = /* @__PURE__ */ __commonJSMin(((exports) => {
 			const timer = setTimeout(() => this.onEstablishedTimeout(), this.options.timeout || constants_1.DEFAULT_TIMEOUT);
 			if (timer.unref && typeof timer.unref === "function") timer.unref();
 			if (existingSocket) this.socket = existingSocket;
-			else this.socket = new net$2.Socket();
+			else this.socket = new net.Socket();
 			this.socket.once("close", this.onClose);
 			this.socket.once("error", this.onError);
 			this.socket.once("connect", this.onConnect);
@@ -23203,7 +23125,7 @@ var require_socksclient = /* @__PURE__ */ __commonJSMin(((exports) => {
 			buff.writeUInt8(4);
 			buff.writeUInt8(constants_1.SocksCommand[this.options.command]);
 			buff.writeUInt16BE(this.options.destination.port);
-			if (net$2.isIPv4(this.options.destination.host)) {
+			if (net.isIPv4(this.options.destination.host)) {
 				buff.writeBuffer((0, helpers_1.ipToBuffer)(this.options.destination.host));
 				buff.writeStringNT(userId);
 			} else {
@@ -23362,10 +23284,10 @@ var require_socksclient = /* @__PURE__ */ __commonJSMin(((exports) => {
 			buff.writeUInt8(5);
 			buff.writeUInt8(constants_1.SocksCommand[this.options.command]);
 			buff.writeUInt8(0);
-			if (net$2.isIPv4(this.options.destination.host)) {
+			if (net.isIPv4(this.options.destination.host)) {
 				buff.writeUInt8(constants_1.Socks5HostType.IPv4);
 				buff.writeBuffer((0, helpers_1.ipToBuffer)(this.options.destination.host));
-			} else if (net$2.isIPv6(this.options.destination.host)) {
+			} else if (net.isIPv6(this.options.destination.host)) {
 				buff.writeUInt8(constants_1.Socks5HostType.IPv6);
 				buff.writeBuffer((0, helpers_1.ipToBuffer)(this.options.destination.host));
 			} else {
@@ -23509,10 +23431,9 @@ var require_socksclient = /* @__PURE__ */ __commonJSMin(((exports) => {
 		}
 	};
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/socks@2.8.9/node_modules/socks/build/index.js
-var require_build = /* @__PURE__ */ __commonJSMin(((exports) => {
-	var __createBinding = exports && exports.__createBinding || (Object.create ? (function(o, m, k, k2) {
+// ../../node_modules/.pnpm/socks@2.8.9/node_modules/socks/build/index.js
+var require_build = /* @__PURE__ */ __commonJSMin(((exports, module, this$24) => {
+	var __createBinding = this$24 && this$24.__createBinding || (Object.create ? (function(o, m, k, k2) {
 		if (k2 === void 0) k2 = k;
 		var desc = Object.getOwnPropertyDescriptor(m, k);
 		if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) desc = {
@@ -23526,16 +23447,15 @@ var require_build = /* @__PURE__ */ __commonJSMin(((exports) => {
 		if (k2 === void 0) k2 = k;
 		o[k2] = m[k];
 	}));
-	var __exportStar = exports && exports.__exportStar || function(m, exports$2) {
-		for (var p in m) if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports$2, p)) __createBinding(exports$2, m, p);
+	var __exportStar = this$24 && this$24.__exportStar || function(m, exports) {
+		for (var p in m) if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports, p)) __createBinding(exports, m, p);
 	};
 	Object.defineProperty(exports, "__esModule", { value: true });
 	__exportStar(require_socksclient(), exports);
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/socks-proxy-agent@8.0.5_supports-color@7.2.0/node_modules/socks-proxy-agent/dist/index.js
-var require_dist$6 = /* @__PURE__ */ __commonJSMin(((exports) => {
-	var __createBinding = exports && exports.__createBinding || (Object.create ? (function(o, m, k, k2) {
+// ../../node_modules/.pnpm/socks-proxy-agent@8.0.5/node_modules/socks-proxy-agent/dist/index.js
+var require_dist$6 = /* @__PURE__ */ __commonJSMin(((exports, module, this$23) => {
+	var __createBinding = this$23 && this$23.__createBinding || (Object.create ? (function(o, m, k, k2) {
 		if (k2 === void 0) k2 = k;
 		var desc = Object.getOwnPropertyDescriptor(m, k);
 		if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) desc = {
@@ -23549,7 +23469,7 @@ var require_dist$6 = /* @__PURE__ */ __commonJSMin(((exports) => {
 		if (k2 === void 0) k2 = k;
 		o[k2] = m[k];
 	}));
-	var __setModuleDefault = exports && exports.__setModuleDefault || (Object.create ? (function(o, v) {
+	var __setModuleDefault = this$23 && this$23.__setModuleDefault || (Object.create ? (function(o, v) {
 		Object.defineProperty(o, "default", {
 			enumerable: true,
 			value: v
@@ -23557,7 +23477,7 @@ var require_dist$6 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	}) : function(o, v) {
 		o["default"] = v;
 	});
-	var __importStar = exports && exports.__importStar || function(mod) {
+	var __importStar = this$23 && this$23.__importStar || function(mod) {
 		if (mod && mod.__esModule) return mod;
 		var result = {};
 		if (mod != null) {
@@ -23566,7 +23486,7 @@ var require_dist$6 = /* @__PURE__ */ __commonJSMin(((exports) => {
 		__setModuleDefault(result, mod);
 		return result;
 	};
-	var __importDefault = exports && exports.__importDefault || function(mod) {
+	var __importDefault = this$23 && this$23.__importDefault || function(mod) {
 		return mod && mod.__esModule ? mod : { "default": mod };
 	};
 	Object.defineProperty(exports, "__esModule", { value: true });
@@ -23574,13 +23494,13 @@ var require_dist$6 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	const socks_1 = require_build();
 	const agent_base_1 = require_dist$10();
 	const debug_1 = __importDefault(require_src());
-	const dns = __importStar(__require("dns"));
-	const net$1 = __importStar(__require("net"));
-	const tls$1 = __importStar(__require("tls"));
-	const url_1$1 = __require("url");
+	const dns = __importStar((/* @__PURE__ */ __require())("dns"));
+	const net = __importStar((/* @__PURE__ */ __require())("net"));
+	const tls = __importStar((/* @__PURE__ */ __require())("tls"));
+	const url_1 = (/* @__PURE__ */ __require())("url");
 	const debug = (0, debug_1.default)("socks-proxy-agent");
 	const setServernameFromNonIpHost = (options) => {
-		if (options.servername === void 0 && options.host && !net$1.isIP(options.host)) return {
+		if (options.servername === void 0 && options.host && !net.isIP(options.host)) return {
 			...options,
 			servername: options.host
 		};
@@ -23632,7 +23552,7 @@ var require_dist$6 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	var SocksProxyAgent = class extends agent_base_1.Agent {
 		constructor(uri, opts) {
 			super(opts);
-			const { proxy, lookup } = parseSocksURL(typeof uri === "string" ? new url_1$1.URL(uri) : uri);
+			const { proxy, lookup } = parseSocksURL(typeof uri === "string" ? new url_1.URL(uri) : uri);
 			this.shouldLookup = lookup;
 			this.proxy = proxy;
 			this.timeout = opts?.timeout ?? null;
@@ -23677,7 +23597,7 @@ var require_dist$6 = /* @__PURE__ */ __commonJSMin(((exports) => {
 			}
 			if (opts.secureEndpoint) {
 				debug("Upgrading socket connection to TLS");
-				const tlsSocket = tls$1.connect({
+				const tlsSocket = tls.connect({
 					...omit(setServernameFromNonIpHost(opts), "host", "path", "port"),
 					socket
 				});
@@ -23705,8 +23625,7 @@ var require_dist$6 = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return ret;
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@npmcli+agent@4.0.2_supports-color@7.2.0/node_modules/@npmcli/agent/lib/errors.js
+// ../../node_modules/.pnpm/@npmcli+agent@4.0.2/node_modules/@npmcli/agent/lib/errors.js
 var require_errors = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var InvalidProxyProtocolError = class extends Error {
 		constructor(url) {
@@ -23759,8 +23678,7 @@ var require_errors = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		TransferTimeoutError
 	};
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@npmcli+agent@4.0.2_supports-color@7.2.0/node_modules/@npmcli/agent/lib/proxy.js
+// ../../node_modules/.pnpm/@npmcli+agent@4.0.2/node_modules/@npmcli/agent/lib/proxy.js
 var require_proxy = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const { HttpProxyAgent } = require_dist$11();
 	const { HttpsProxyAgent } = require_dist$12();
@@ -23811,13 +23729,12 @@ var require_proxy = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		proxyCache: PROXY_CACHE
 	};
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@npmcli+agent@4.0.2_supports-color@7.2.0/node_modules/@npmcli/agent/lib/agents.js
+// ../../node_modules/.pnpm/@npmcli+agent@4.0.2/node_modules/@npmcli/agent/lib/agents.js
 var require_agents = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	const net = __require("net");
-	const tls = __require("tls");
-	const { once } = __require("events");
-	const timers = __require("timers/promises");
+	const net = (/* @__PURE__ */ __require())("net");
+	const tls = (/* @__PURE__ */ __require())("tls");
+	const { once } = (/* @__PURE__ */ __require())("events");
+	const timers = (/* @__PURE__ */ __require())("timers/promises");
 	const { normalizeOptions, cacheOptions } = require_options();
 	const { getProxy, getProxyAgent, proxyCache } = require_proxy();
 	const Errors = require_errors();
@@ -23971,8 +23888,7 @@ var require_agents = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		}
 	};
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@npmcli+agent@4.0.2_supports-color@7.2.0/node_modules/@npmcli/agent/lib/index.js
+// ../../node_modules/.pnpm/@npmcli+agent@4.0.2/node_modules/@npmcli/agent/lib/index.js
 var require_lib$2 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const { LRUCache } = require_index_min();
 	const { normalizeOptions, cacheOptions } = require_options();
@@ -24017,8 +23933,7 @@ var require_lib$2 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		}
 	};
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/make-fetch-happen@15.0.6_supports-color@7.2.0/node_modules/make-fetch-happen/package.json
+// ../../node_modules/.pnpm/make-fetch-happen@15.0.6/node_modules/make-fetch-happen/package.json
 var require_package$2 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = {
 		"name": "make-fetch-happen",
@@ -24088,8 +24003,7 @@ var require_package$2 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		}
 	};
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/make-fetch-happen@15.0.6_supports-color@7.2.0/node_modules/make-fetch-happen/lib/remote.js
+// ../../node_modules/.pnpm/make-fetch-happen@15.0.6/node_modules/make-fetch-happen/lib/remote.js
 var require_remote = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const { Minipass } = require_commonjs$2();
 	const fetch = require_lib$8();
@@ -24168,14 +24082,13 @@ var require_remote = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	};
 	module.exports = remoteFetch;
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/make-fetch-happen@15.0.6_supports-color@7.2.0/node_modules/make-fetch-happen/lib/cache/entry.js
+// ../../node_modules/.pnpm/make-fetch-happen@15.0.6/node_modules/make-fetch-happen/lib/cache/entry.js
 var require_entry$2 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const { Request, Response } = require_lib$8();
 	const { Minipass } = require_commonjs$2();
 	const MinipassFlush = require_minipass_flush();
 	const cacache = require_lib$4();
-	const url$1 = __require("url");
+	const url = (/* @__PURE__ */ __require())("url");
 	const CachingMinipassPipeline = require_pipeline();
 	const CachePolicy = require_policy$1();
 	const cacheKey = require_key$3();
@@ -24213,7 +24126,7 @@ var require_entry$2 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		if (response.status !== 200 && response.status !== 304) metadata.status = response.status;
 		for (const name of KEEP_REQUEST_HEADERS) if (request.headers.has(name)) metadata.reqHeaders[name] = request.headers.get(name);
 		const host = request.headers.get("host");
-		const parsedUrl = new url$1.URL(request.url);
+		const parsedUrl = new url.URL(request.url);
 		if (host && parsedUrl.host !== host) metadata.reqHeaders.host = host;
 		if (response.headers.has("vary")) {
 			const vary = response.headers.get("vary");
@@ -24438,8 +24351,7 @@ var require_entry$2 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		}
 	};
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/make-fetch-happen@15.0.6_supports-color@7.2.0/node_modules/make-fetch-happen/lib/cache/index.js
+// ../../node_modules/.pnpm/make-fetch-happen@15.0.6/node_modules/make-fetch-happen/lib/cache/index.js
 var require_cache = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const { NotCachedError } = require_errors$2();
 	const CacheEntry = require_entry$2();
@@ -24466,11 +24378,10 @@ var require_cache = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	};
 	module.exports = cacheFetch;
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/make-fetch-happen@15.0.6_supports-color@7.2.0/node_modules/make-fetch-happen/lib/fetch.js
+// ../../node_modules/.pnpm/make-fetch-happen@15.0.6/node_modules/make-fetch-happen/lib/fetch.js
 var require_fetch$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const { FetchError, Request, isRedirect } = require_lib$8();
-	const url = __require("url");
+	const url = (/* @__PURE__ */ __require())("url");
 	const CachePolicy = require_policy$1();
 	const cache = require_cache();
 	const remote = require_remote();
@@ -24527,8 +24438,7 @@ var require_fetch$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	};
 	module.exports = fetch;
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/make-fetch-happen@15.0.6_supports-color@7.2.0/node_modules/make-fetch-happen/lib/index.js
+// ../../node_modules/.pnpm/make-fetch-happen@15.0.6/node_modules/make-fetch-happen/lib/index.js
 var require_lib$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const { FetchError, Headers, Request, Response } = require_lib$8();
 	const configureOptions = require_options$1();
@@ -24562,16 +24472,15 @@ var require_lib$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports.Request = Request;
 	module.exports.Response = Response;
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+sign@4.1.1_supports-color@7.2.0/node_modules/@sigstore/sign/dist/external/fetch.js
-var require_fetch = /* @__PURE__ */ __commonJSMin(((exports) => {
-	var __importDefault = exports && exports.__importDefault || function(mod) {
+// ../../node_modules/.pnpm/@sigstore+sign@4.1.1/node_modules/@sigstore/sign/dist/external/fetch.js
+var require_fetch = /* @__PURE__ */ __commonJSMin(((exports, module, this$22) => {
+	var __importDefault = this$22 && this$22.__importDefault || function(mod) {
 		return mod && mod.__esModule ? mod : { "default": mod };
 	};
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.fetchWithRetry = fetchWithRetry;
 	const promise_retry_1 = require_lib$10();
-	const http2_1 = __require("http2");
+	const http2_1 = (/* @__PURE__ */ __require())("http2");
 	const make_fetch_happen_1 = __importDefault(require_lib$1());
 	const proc_log_1 = require_lib$11();
 	const util_1 = require_util$1();
@@ -24625,8 +24534,7 @@ var require_fetch = /* @__PURE__ */ __commonJSMin(((exports) => {
 		};
 	};
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+sign@4.1.1_supports-color@7.2.0/node_modules/@sigstore/sign/dist/external/fulcio.js
+// ../../node_modules/.pnpm/@sigstore+sign@4.1.1/node_modules/@sigstore/sign/dist/external/fulcio.js
 var require_fulcio$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.Fulcio = void 0;
@@ -24652,8 +24560,7 @@ var require_fulcio$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	};
 	exports.Fulcio = Fulcio;
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+sign@4.1.1_supports-color@7.2.0/node_modules/@sigstore/sign/dist/signer/fulcio/ca.js
+// ../../node_modules/.pnpm/@sigstore+sign@4.1.1/node_modules/@sigstore/sign/dist/signer/fulcio/ca.js
 var require_ca = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.CAClient = void 0;
@@ -24692,22 +24599,21 @@ var require_ca = /* @__PURE__ */ __commonJSMin(((exports) => {
 		};
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+sign@4.1.1_supports-color@7.2.0/node_modules/@sigstore/sign/dist/signer/fulcio/ephemeral.js
+// ../../node_modules/.pnpm/@sigstore+sign@4.1.1/node_modules/@sigstore/sign/dist/signer/fulcio/ephemeral.js
 var require_ephemeral = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.EphemeralSigner = void 0;
-	const crypto_1$4 = __require("crypto");
+	const crypto_1 = (/* @__PURE__ */ __require())("crypto");
 	const EC_KEYPAIR_TYPE = "ec";
 	const P256_CURVE = "P-256";
 	var EphemeralSigner = class {
 		keypair;
 		constructor() {
-			this.keypair = (0, crypto_1$4.generateKeyPairSync)(EC_KEYPAIR_TYPE, { namedCurve: P256_CURVE });
+			this.keypair = (0, crypto_1.generateKeyPairSync)(EC_KEYPAIR_TYPE, { namedCurve: P256_CURVE });
 		}
 		async sign(data) {
 			return {
-				signature: (0, crypto_1$4.sign)("sha256", data, this.keypair.privateKey),
+				signature: (0, crypto_1.sign)("sha256", data, this.keypair.privateKey),
 				key: {
 					$case: "publicKey",
 					publicKey: this.keypair.publicKey.export({
@@ -24720,8 +24626,7 @@ var require_ephemeral = /* @__PURE__ */ __commonJSMin(((exports) => {
 	};
 	exports.EphemeralSigner = EphemeralSigner;
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+sign@4.1.1_supports-color@7.2.0/node_modules/@sigstore/sign/dist/signer/fulcio/index.js
+// ../../node_modules/.pnpm/@sigstore+sign@4.1.1/node_modules/@sigstore/sign/dist/signer/fulcio/index.js
 var require_fulcio = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.FulcioSigner = exports.DEFAULT_FULCIO_URL = void 0;
@@ -24782,10 +24687,8 @@ var require_fulcio = /* @__PURE__ */ __commonJSMin(((exports) => {
 	};
 	exports.FulcioSigner = FulcioSigner;
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+sign@4.1.1_supports-color@7.2.0/node_modules/@sigstore/sign/dist/signer/index.js
+// ../../node_modules/.pnpm/@sigstore+sign@4.1.1/node_modules/@sigstore/sign/dist/signer/index.js
 var require_signer = /* @__PURE__ */ __commonJSMin(((exports) => {
-	/* istanbul ignore file */
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.FulcioSigner = exports.DEFAULT_FULCIO_URL = void 0;
 	var fulcio_1 = require_fulcio();
@@ -24802,8 +24705,7 @@ var require_signer = /* @__PURE__ */ __commonJSMin(((exports) => {
 		}
 	});
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+sign@4.1.1_supports-color@7.2.0/node_modules/@sigstore/sign/dist/external/rekor.js
+// ../../node_modules/.pnpm/@sigstore+sign@4.1.1/node_modules/@sigstore/sign/dist/external/rekor.js
 var require_rekor = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.Rekor = void 0;
@@ -24861,8 +24763,7 @@ var require_rekor = /* @__PURE__ */ __commonJSMin(((exports) => {
 		};
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+protobuf-specs@0.5.1/node_modules/@sigstore/protobuf-specs/dist/__generated__/rekor/v2/verifier.js
+// ../../node_modules/.pnpm/@sigstore+protobuf-specs@0.5.1/node_modules/@sigstore/protobuf-specs/dist/__generated__/rekor/v2/verifier.js
 var require_verifier$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.Signature = exports.Verifier = exports.PublicKey = void 0;
@@ -24922,8 +24823,7 @@ var require_verifier$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return value !== null && value !== void 0;
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+protobuf-specs@0.5.1/node_modules/@sigstore/protobuf-specs/dist/__generated__/rekor/v2/dsse.js
+// ../../node_modules/.pnpm/@sigstore+protobuf-specs@0.5.1/node_modules/@sigstore/protobuf-specs/dist/__generated__/rekor/v2/dsse.js
 var require_dsse$2 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.DSSELogEntryV002 = exports.DSSERequestV002 = void 0;
@@ -24962,8 +24862,7 @@ var require_dsse$2 = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return value !== null && value !== void 0;
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+protobuf-specs@0.5.1/node_modules/@sigstore/protobuf-specs/dist/__generated__/rekor/v2/hashedrekord.js
+// ../../node_modules/.pnpm/@sigstore+protobuf-specs@0.5.1/node_modules/@sigstore/protobuf-specs/dist/__generated__/rekor/v2/hashedrekord.js
 var require_hashedrekord$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.HashedRekordLogEntryV002 = exports.HashedRekordRequestV002 = void 0;
@@ -25007,8 +24906,7 @@ var require_hashedrekord$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return value !== null && value !== void 0;
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+protobuf-specs@0.5.1/node_modules/@sigstore/protobuf-specs/dist/__generated__/rekor/v2/entry.js
+// ../../node_modules/.pnpm/@sigstore+protobuf-specs@0.5.1/node_modules/@sigstore/protobuf-specs/dist/__generated__/rekor/v2/entry.js
 var require_entry$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.CreateEntryRequest = exports.Spec = exports.Entry = void 0;
@@ -25068,10 +24966,9 @@ var require_entry$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return value !== null && value !== void 0;
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+protobuf-specs@0.5.1/node_modules/@sigstore/protobuf-specs/dist/rekor/v2/index.js
-var require_v2 = /* @__PURE__ */ __commonJSMin(((exports) => {
-	var __createBinding = exports && exports.__createBinding || (Object.create ? (function(o, m, k, k2) {
+// ../../node_modules/.pnpm/@sigstore+protobuf-specs@0.5.1/node_modules/@sigstore/protobuf-specs/dist/rekor/v2/index.js
+var require_v2 = /* @__PURE__ */ __commonJSMin(((exports, module, this$21) => {
+	var __createBinding = this$21 && this$21.__createBinding || (Object.create ? (function(o, m, k, k2) {
 		if (k2 === void 0) k2 = k;
 		var desc = Object.getOwnPropertyDescriptor(m, k);
 		if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) desc = {
@@ -25085,8 +24982,8 @@ var require_v2 = /* @__PURE__ */ __commonJSMin(((exports) => {
 		if (k2 === void 0) k2 = k;
 		o[k2] = m[k];
 	}));
-	var __exportStar = exports && exports.__exportStar || function(m, exports$1) {
-		for (var p in m) if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports$1, p)) __createBinding(exports$1, m, p);
+	var __exportStar = this$21 && this$21.__exportStar || function(m, exports) {
+		for (var p in m) if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports, p)) __createBinding(exports, m, p);
 	};
 	Object.defineProperty(exports, "__esModule", { value: true });
 	__exportStar(require_dsse$2(), exports);
@@ -25094,8 +24991,7 @@ var require_v2 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	__exportStar(require_hashedrekord$1(), exports);
 	__exportStar(require_verifier$1(), exports);
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+sign@4.1.1_supports-color@7.2.0/node_modules/@sigstore/sign/dist/external/rekor-v2.js
+// ../../node_modules/.pnpm/@sigstore+sign@4.1.1/node_modules/@sigstore/sign/dist/external/rekor-v2.js
 var require_rekor_v2 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.RekorV2 = void 0;
@@ -25126,8 +25022,7 @@ var require_rekor_v2 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	};
 	exports.RekorV2 = RekorV2;
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+sign@4.1.1_supports-color@7.2.0/node_modules/@sigstore/sign/dist/witness/tlog/client.js
+// ../../node_modules/.pnpm/@sigstore+sign@4.1.1/node_modules/@sigstore/sign/dist/witness/tlog/client.js
 var require_client$2 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.TLogV2Client = exports.TLogClient = void 0;
@@ -25194,8 +25089,7 @@ var require_client$2 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	};
 	exports.TLogV2Client = TLogV2Client;
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+sign@4.1.1_supports-color@7.2.0/node_modules/@sigstore/sign/dist/witness/tlog/entry.js
+// ../../node_modules/.pnpm/@sigstore+sign@4.1.1/node_modules/@sigstore/sign/dist/witness/tlog/entry.js
 var require_entry = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.toProposedEntry = toProposedEntry;
@@ -25325,8 +25219,7 @@ var require_entry = /* @__PURE__ */ __commonJSMin(((exports) => {
 		} };
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+sign@4.1.1_supports-color@7.2.0/node_modules/@sigstore/sign/dist/witness/tlog/index.js
+// ../../node_modules/.pnpm/@sigstore+sign@4.1.1/node_modules/@sigstore/sign/dist/witness/tlog/index.js
 var require_tlog$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.RekorWitness = exports.DEFAULT_REKOR_URL = void 0;
@@ -25396,8 +25289,7 @@ var require_tlog$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 		};
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+sign@4.1.1_supports-color@7.2.0/node_modules/@sigstore/sign/dist/external/tsa.js
+// ../../node_modules/.pnpm/@sigstore+sign@4.1.1/node_modules/@sigstore/sign/dist/external/tsa.js
 var require_tsa$2 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.TimestampAuthority = void 0;
@@ -25420,8 +25312,7 @@ var require_tsa$2 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	};
 	exports.TimestampAuthority = TimestampAuthority;
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+sign@4.1.1_supports-color@7.2.0/node_modules/@sigstore/sign/dist/witness/tsa/client.js
+// ../../node_modules/.pnpm/@sigstore+sign@4.1.1/node_modules/@sigstore/sign/dist/witness/tsa/client.js
 var require_client$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.TSAClient = void 0;
@@ -25452,8 +25343,7 @@ var require_client$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	};
 	exports.TSAClient = TSAClient;
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+sign@4.1.1_supports-color@7.2.0/node_modules/@sigstore/sign/dist/witness/tsa/index.js
+// ../../node_modules/.pnpm/@sigstore+sign@4.1.1/node_modules/@sigstore/sign/dist/witness/tsa/index.js
 var require_tsa$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.TSAWitness = void 0;
@@ -25480,10 +25370,8 @@ var require_tsa$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 		}
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+sign@4.1.1_supports-color@7.2.0/node_modules/@sigstore/sign/dist/witness/index.js
+// ../../node_modules/.pnpm/@sigstore+sign@4.1.1/node_modules/@sigstore/sign/dist/witness/index.js
 var require_witness = /* @__PURE__ */ __commonJSMin(((exports) => {
-	/* istanbul ignore file */
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.TSAWitness = exports.RekorWitness = exports.DEFAULT_REKOR_URL = void 0;
 	var tlog_1 = require_tlog$1();
@@ -25507,8 +25395,7 @@ var require_witness = /* @__PURE__ */ __commonJSMin(((exports) => {
 		}
 	});
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+sign@4.1.1_supports-color@7.2.0/node_modules/@sigstore/sign/dist/config.js
+// ../../node_modules/.pnpm/@sigstore+sign@4.1.1/node_modules/@sigstore/sign/dist/config.js
 var require_config$2 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.bundleBuilderFromSigningConfig = bundleBuilderFromSigningConfig;
@@ -25607,10 +25494,9 @@ var require_config$2 = /* @__PURE__ */ __commonJSMin(((exports) => {
 		});
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+sign@4.1.1_supports-color@7.2.0/node_modules/@sigstore/sign/dist/identity/ci.js
-var require_ci = /* @__PURE__ */ __commonJSMin(((exports) => {
-	var __importDefault = exports && exports.__importDefault || function(mod) {
+// ../../node_modules/.pnpm/@sigstore+sign@4.1.1/node_modules/@sigstore/sign/dist/identity/ci.js
+var require_ci = /* @__PURE__ */ __commonJSMin(((exports, module, this$20) => {
+	var __importDefault = this$20 && this$20.__importDefault || function(mod) {
 		return mod && mod.__esModule ? mod : { "default": mod };
 	};
 	Object.defineProperty(exports, "__esModule", { value: true });
@@ -25658,8 +25544,7 @@ var require_ci = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return process.env.SIGSTORE_ID_TOKEN;
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+sign@4.1.1_supports-color@7.2.0/node_modules/@sigstore/sign/dist/identity/index.js
+// ../../node_modules/.pnpm/@sigstore+sign@4.1.1/node_modules/@sigstore/sign/dist/identity/index.js
 var require_identity = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.CIContextProvider = void 0;
@@ -25671,8 +25556,7 @@ var require_identity = /* @__PURE__ */ __commonJSMin(((exports) => {
 		}
 	});
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+sign@4.1.1_supports-color@7.2.0/node_modules/@sigstore/sign/dist/index.js
+// ../../node_modules/.pnpm/@sigstore+sign@4.1.1/node_modules/@sigstore/sign/dist/index.js
 var require_dist$5 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.TSAWitness = exports.RekorWitness = exports.DEFAULT_REKOR_URL = exports.FulcioSigner = exports.DEFAULT_FULCIO_URL = exports.CIContextProvider = exports.InternalError = exports.bundleBuilderFromSigningConfig = exports.MessageSignatureBundleBuilder = exports.DSSEBundleBuilder = void 0;
@@ -25743,39 +25627,37 @@ var require_dist$5 = /* @__PURE__ */ __commonJSMin(((exports) => {
 		}
 	});
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+tuf@4.0.2_supports-color@7.2.0/node_modules/@sigstore/tuf/dist/appdata.js
-var require_appdata = /* @__PURE__ */ __commonJSMin(((exports) => {
-	var __importDefault = exports && exports.__importDefault || function(mod) {
+// ../../node_modules/.pnpm/@sigstore+tuf@4.0.2/node_modules/@sigstore/tuf/dist/appdata.js
+var require_appdata = /* @__PURE__ */ __commonJSMin(((exports, module, this$19) => {
+	var __importDefault = this$19 && this$19.__importDefault || function(mod) {
 		return mod && mod.__esModule ? mod : { "default": mod };
 	};
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.appDataPath = appDataPath;
-	const os_1$1 = __importDefault(__require("os"));
-	const path_1$2 = __importDefault(__require("path"));
+	const os_1 = __importDefault((/* @__PURE__ */ __require())("os"));
+	const path_1 = __importDefault((/* @__PURE__ */ __require())("path"));
 	function appDataPath(name) {
-		const homedir = os_1$1.default.homedir();
+		const homedir = os_1.default.homedir();
 		switch (process.platform) {
 			/* istanbul ignore next */
 			case "darwin": {
-				const appSupport = path_1$2.default.join(homedir, "Library", "Application Support");
-				return path_1$2.default.join(appSupport, name);
+				const appSupport = path_1.default.join(homedir, "Library", "Application Support");
+				return path_1.default.join(appSupport, name);
 			}
 			/* istanbul ignore next */
 			case "win32": {
-				const localAppData = process.env.LOCALAPPDATA || path_1$2.default.join(homedir, "AppData", "Local");
-				return path_1$2.default.join(localAppData, name, "Data");
+				const localAppData = process.env.LOCALAPPDATA || path_1.default.join(homedir, "AppData", "Local");
+				return path_1.default.join(localAppData, name, "Data");
 			}
 			/* istanbul ignore next */
 			default: {
-				const localData = process.env.XDG_DATA_HOME || path_1$2.default.join(homedir, ".local", "share");
-				return path_1$2.default.join(localData, name);
+				const localData = process.env.XDG_DATA_HOME || path_1.default.join(homedir, ".local", "share");
+				return path_1.default.join(localData, name);
 			}
 		}
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@tufjs+models@4.1.0/node_modules/@tufjs/models/dist/error.js
+// ../../node_modules/.pnpm/@tufjs+models@4.1.0/node_modules/@tufjs/models/dist/error.js
 var require_error$3 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.UnsupportedAlgorithmError = exports.CryptoError = exports.LengthOrHashMismatchError = exports.UnsignedMetadataError = exports.RepositoryError = exports.ValueError = void 0;
@@ -25792,8 +25674,7 @@ var require_error$3 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	var UnsupportedAlgorithmError = class extends CryptoError {};
 	exports.UnsupportedAlgorithmError = UnsupportedAlgorithmError;
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@tufjs+models@4.1.0/node_modules/@tufjs/models/dist/utils/guard.js
+// ../../node_modules/.pnpm/@tufjs+models@4.1.0/node_modules/@tufjs/models/dist/utils/guard.js
 var require_guard = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.isDefined = isDefined;
@@ -25821,8 +25702,7 @@ var require_guard = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return typeof value === "object" && value !== null && Object.keys(value).every((k) => typeof k === "string") && Object.values(value).every((v) => typeof v === "object" && v !== null);
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@tufjs+canonical-json@2.0.0/node_modules/@tufjs/canonical-json/lib/index.js
+// ../../node_modules/.pnpm/@tufjs+canonical-json@2.0.0/node_modules/@tufjs/canonical-json/lib/index.js
 var require_lib = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const COMMA = ",";
 	const COLON = ":";
@@ -25864,26 +25744,24 @@ var require_lib = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	}
 	module.exports = { canonicalize };
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@tufjs+models@4.1.0/node_modules/@tufjs/models/dist/utils/verify.js
-var require_verify = /* @__PURE__ */ __commonJSMin(((exports) => {
-	var __importDefault = exports && exports.__importDefault || function(mod) {
+// ../../node_modules/.pnpm/@tufjs+models@4.1.0/node_modules/@tufjs/models/dist/utils/verify.js
+var require_verify = /* @__PURE__ */ __commonJSMin(((exports, module, this$18) => {
+	var __importDefault = this$18 && this$18.__importDefault || function(mod) {
 		return mod && mod.__esModule ? mod : { "default": mod };
 	};
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.verifySignature = void 0;
 	const canonical_json_1 = require_lib();
-	const crypto_1$3 = __importDefault(__require("crypto"));
+	const crypto_1 = __importDefault((/* @__PURE__ */ __require())("crypto"));
 	const verifySignature = (metaDataSignedData, key, signature) => {
 		const canonicalData = Buffer.from((0, canonical_json_1.canonicalize)(metaDataSignedData));
-		return crypto_1$3.default.verify(void 0, canonicalData, key, Buffer.from(signature, "hex"));
+		return crypto_1.default.verify(void 0, canonicalData, key, Buffer.from(signature, "hex"));
 	};
 	exports.verifySignature = verifySignature;
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@tufjs+models@4.1.0/node_modules/@tufjs/models/dist/utils/index.js
-var require_utils = /* @__PURE__ */ __commonJSMin(((exports) => {
-	var __createBinding = exports && exports.__createBinding || (Object.create ? (function(o, m, k, k2) {
+// ../../node_modules/.pnpm/@tufjs+models@4.1.0/node_modules/@tufjs/models/dist/utils/index.js
+var require_utils = /* @__PURE__ */ __commonJSMin(((exports, module, this$17) => {
+	var __createBinding = this$17 && this$17.__createBinding || (Object.create ? (function(o, m, k, k2) {
 		if (k2 === void 0) k2 = k;
 		var desc = Object.getOwnPropertyDescriptor(m, k);
 		if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) desc = {
@@ -25897,7 +25775,7 @@ var require_utils = /* @__PURE__ */ __commonJSMin(((exports) => {
 		if (k2 === void 0) k2 = k;
 		o[k2] = m[k];
 	}));
-	var __setModuleDefault = exports && exports.__setModuleDefault || (Object.create ? (function(o, v) {
+	var __setModuleDefault = this$17 && this$17.__setModuleDefault || (Object.create ? (function(o, v) {
 		Object.defineProperty(o, "default", {
 			enumerable: true,
 			value: v
@@ -25905,7 +25783,7 @@ var require_utils = /* @__PURE__ */ __commonJSMin(((exports) => {
 	}) : function(o, v) {
 		o["default"] = v;
 	});
-	var __importStar = exports && exports.__importStar || (function() {
+	var __importStar = this$17 && this$17.__importStar || (function() {
 		var ownKeys = function(o) {
 			ownKeys = Object.getOwnPropertyNames || function(o) {
 				var ar = [];
@@ -25929,16 +25807,15 @@ var require_utils = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.guard = __importStar(require_guard());
 	exports.crypto = __importStar(require_verify());
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@tufjs+models@4.1.0/node_modules/@tufjs/models/dist/base.js
-var require_base = /* @__PURE__ */ __commonJSMin(((exports) => {
-	var __importDefault = exports && exports.__importDefault || function(mod) {
+// ../../node_modules/.pnpm/@tufjs+models@4.1.0/node_modules/@tufjs/models/dist/base.js
+var require_base = /* @__PURE__ */ __commonJSMin(((exports, module, this$16) => {
+	var __importDefault = this$16 && this$16.__importDefault || function(mod) {
 		return mod && mod.__esModule ? mod : { "default": mod };
 	};
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.Signed = exports.MetadataKind = void 0;
 	exports.isMetadataKind = isMetadataKind;
-	const util_1$10 = __importDefault(__require("util"));
+	const util_1 = __importDefault((/* @__PURE__ */ __require())("util"));
 	const error_1 = require_error$3();
 	const utils_1 = require_utils();
 	const SPECIFICATION_VERSION = [
@@ -25972,7 +25849,7 @@ var require_base = /* @__PURE__ */ __commonJSMin(((exports) => {
 		}
 		equals(other) {
 			if (!(other instanceof Signed)) return false;
-			return this.specVersion === other.specVersion && this.expires === other.expires && this.version === other.version && util_1$10.default.isDeepStrictEqual(this.unrecognizedFields, other.unrecognizedFields);
+			return this.specVersion === other.specVersion && this.expires === other.expires && this.version === other.version && util_1.default.isDeepStrictEqual(this.unrecognizedFields, other.unrecognizedFields);
 		}
 		isExpired(referenceTime) {
 			if (!referenceTime) referenceTime = /* @__PURE__ */ new Date();
@@ -25998,16 +25875,15 @@ var require_base = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return !isNaN(Number(str));
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@tufjs+models@4.1.0/node_modules/@tufjs/models/dist/file.js
-var require_file = /* @__PURE__ */ __commonJSMin(((exports) => {
-	var __importDefault = exports && exports.__importDefault || function(mod) {
+// ../../node_modules/.pnpm/@tufjs+models@4.1.0/node_modules/@tufjs/models/dist/file.js
+var require_file = /* @__PURE__ */ __commonJSMin(((exports, module, this$15) => {
+	var __importDefault = this$15 && this$15.__importDefault || function(mod) {
 		return mod && mod.__esModule ? mod : { "default": mod };
 	};
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.TargetFile = exports.MetaFile = void 0;
-	const crypto_1$2 = __importDefault(__require("crypto"));
-	const util_1$9 = __importDefault(__require("util"));
+	const crypto_1 = __importDefault((/* @__PURE__ */ __require())("crypto"));
+	const util_1 = __importDefault((/* @__PURE__ */ __require())("util"));
 	const error_1 = require_error$3();
 	const utils_1 = require_utils();
 	exports.MetaFile = class MetaFile {
@@ -26025,7 +25901,7 @@ var require_file = /* @__PURE__ */ __commonJSMin(((exports) => {
 		}
 		equals(other) {
 			if (!(other instanceof MetaFile)) return false;
-			return this.version === other.version && this.length === other.length && util_1$9.default.isDeepStrictEqual(this.hashes, other.hashes) && util_1$9.default.isDeepStrictEqual(this.unrecognizedFields, other.unrecognizedFields);
+			return this.version === other.version && this.length === other.length && util_1.default.isDeepStrictEqual(this.hashes, other.hashes) && util_1.default.isDeepStrictEqual(this.unrecognizedFields, other.unrecognizedFields);
 		}
 		verify(data) {
 			if (this.length !== void 0) {
@@ -26034,7 +25910,7 @@ var require_file = /* @__PURE__ */ __commonJSMin(((exports) => {
 			if (this.hashes) Object.entries(this.hashes).forEach(([key, value]) => {
 				let hash;
 				try {
-					hash = crypto_1$2.default.createHash(key);
+					hash = crypto_1.default.createHash(key);
 				} catch (e) {
 					throw new error_1.LengthOrHashMismatchError(`Hash algorithm ${key} not supported`);
 				}
@@ -26083,13 +25959,13 @@ var require_file = /* @__PURE__ */ __commonJSMin(((exports) => {
 		}
 		equals(other) {
 			if (!(other instanceof TargetFile)) return false;
-			return this.length === other.length && this.path === other.path && util_1$9.default.isDeepStrictEqual(this.hashes, other.hashes) && util_1$9.default.isDeepStrictEqual(this.unrecognizedFields, other.unrecognizedFields);
+			return this.length === other.length && this.path === other.path && util_1.default.isDeepStrictEqual(this.hashes, other.hashes) && util_1.default.isDeepStrictEqual(this.unrecognizedFields, other.unrecognizedFields);
 		}
 		async verify(stream) {
 			let observedLength = 0;
 			const digests = Object.keys(this.hashes).reduce((acc, key) => {
 				try {
-					acc[key] = crypto_1$2.default.createHash(key);
+					acc[key] = crypto_1.default.createHash(key);
 				} catch (e) {
 					throw new error_1.LengthOrHashMismatchError(`Hash algorithm ${key} not supported`);
 				}
@@ -26131,8 +26007,7 @@ var require_file = /* @__PURE__ */ __commonJSMin(((exports) => {
 		if (length < 0) throw new error_1.ValueError("Length must be at least 0");
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@tufjs+models@4.1.0/node_modules/@tufjs/models/dist/utils/oid.js
+// ../../node_modules/.pnpm/@tufjs+models@4.1.0/node_modules/@tufjs/models/dist/utils/oid.js
 var require_oid = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.encodeOIDString = encodeOIDString;
@@ -26163,15 +26038,14 @@ var require_oid = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return bytes;
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@tufjs+models@4.1.0/node_modules/@tufjs/models/dist/utils/key.js
-var require_key$2 = /* @__PURE__ */ __commonJSMin(((exports) => {
-	var __importDefault = exports && exports.__importDefault || function(mod) {
+// ../../node_modules/.pnpm/@tufjs+models@4.1.0/node_modules/@tufjs/models/dist/utils/key.js
+var require_key$2 = /* @__PURE__ */ __commonJSMin(((exports, module, this$14) => {
+	var __importDefault = this$14 && this$14.__importDefault || function(mod) {
 		return mod && mod.__esModule ? mod : { "default": mod };
 	};
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.getPublicKey = getPublicKey;
-	const crypto_1$1 = __importDefault(__require("crypto"));
+	const crypto_1 = __importDefault((/* @__PURE__ */ __require())("crypto"));
 	const error_1 = require_error$3();
 	const oid_1 = require_oid();
 	const ASN1_TAG_SEQUENCE = 48;
@@ -26193,21 +26067,21 @@ var require_key$2 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	}
 	function getRSAPublicKey(keyInfo) {
 		if (!keyInfo.keyVal.startsWith(PEM_HEADER)) throw new error_1.CryptoError("Invalid key format");
-		const key = crypto_1$1.default.createPublicKey(keyInfo.keyVal);
+		const key = crypto_1.default.createPublicKey(keyInfo.keyVal);
 		switch (keyInfo.scheme) {
 			case "rsassa-pss-sha256": return {
 				key,
-				padding: crypto_1$1.default.constants.RSA_PKCS1_PSS_PADDING
+				padding: crypto_1.default.constants.RSA_PKCS1_PSS_PADDING
 			};
 			default: throw new error_1.UnsupportedAlgorithmError(`Unsupported RSA scheme: ${keyInfo.scheme}`);
 		}
 	}
 	function getED25519PublicKey(keyInfo) {
 		let key;
-		if (keyInfo.keyVal.startsWith(PEM_HEADER)) key = crypto_1$1.default.createPublicKey(keyInfo.keyVal);
+		if (keyInfo.keyVal.startsWith(PEM_HEADER)) key = crypto_1.default.createPublicKey(keyInfo.keyVal);
 		else {
 			if (!isHex(keyInfo.keyVal)) throw new error_1.CryptoError("Invalid key format");
-			key = crypto_1$1.default.createPublicKey({
+			key = crypto_1.default.createPublicKey({
 				key: ed25519.hexToDER(keyInfo.keyVal),
 				format: "der",
 				type: "spki"
@@ -26217,10 +26091,10 @@ var require_key$2 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	}
 	function getECDCSAPublicKey(keyInfo) {
 		let key;
-		if (keyInfo.keyVal.startsWith(PEM_HEADER)) key = crypto_1$1.default.createPublicKey(keyInfo.keyVal);
+		if (keyInfo.keyVal.startsWith(PEM_HEADER)) key = crypto_1.default.createPublicKey(keyInfo.keyVal);
 		else {
 			if (!isHex(keyInfo.keyVal)) throw new error_1.CryptoError("Invalid key format");
-			key = crypto_1$1.default.createPublicKey({
+			key = crypto_1.default.createPublicKey({
 				key: ecdsa.hexToDER(keyInfo.keyVal),
 				format: "der",
 				type: "spki"
@@ -26270,15 +26144,14 @@ var require_key$2 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	} };
 	const isHex = (key) => /^[0-9a-fA-F]+$/.test(key);
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@tufjs+models@4.1.0/node_modules/@tufjs/models/dist/key.js
-var require_key$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
-	var __importDefault = exports && exports.__importDefault || function(mod) {
+// ../../node_modules/.pnpm/@tufjs+models@4.1.0/node_modules/@tufjs/models/dist/key.js
+var require_key$1 = /* @__PURE__ */ __commonJSMin(((exports, module, this$13) => {
+	var __importDefault = this$13 && this$13.__importDefault || function(mod) {
 		return mod && mod.__esModule ? mod : { "default": mod };
 	};
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.Key = void 0;
-	const util_1$8 = __importDefault(__require("util"));
+	const util_1 = __importDefault((/* @__PURE__ */ __require())("util"));
 	const error_1 = require_error$3();
 	const utils_1 = require_utils();
 	const key_1 = require_key$2();
@@ -26315,7 +26188,7 @@ var require_key$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 		}
 		equals(other) {
 			if (!(other instanceof Key)) return false;
-			return this.keyID === other.keyID && this.keyType === other.keyType && this.scheme === other.scheme && util_1$8.default.isDeepStrictEqual(this.keyVal, other.keyVal) && util_1$8.default.isDeepStrictEqual(this.unrecognizedFields, other.unrecognizedFields);
+			return this.keyID === other.keyID && this.keyType === other.keyType && this.scheme === other.scheme && util_1.default.isDeepStrictEqual(this.keyVal, other.keyVal) && util_1.default.isDeepStrictEqual(this.unrecognizedFields, other.unrecognizedFields);
 		}
 		toJSON() {
 			return {
@@ -26340,17 +26213,16 @@ var require_key$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 		}
 	};
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@tufjs+models@4.1.0/node_modules/@tufjs/models/dist/role.js
-var require_role = /* @__PURE__ */ __commonJSMin(((exports) => {
-	var __importDefault = exports && exports.__importDefault || function(mod) {
+// ../../node_modules/.pnpm/@tufjs+models@4.1.0/node_modules/@tufjs/models/dist/role.js
+var require_role = /* @__PURE__ */ __commonJSMin(((exports, module, this$12) => {
+	var __importDefault = this$12 && this$12.__importDefault || function(mod) {
 		return mod && mod.__esModule ? mod : { "default": mod };
 	};
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.SuccinctRoles = exports.DelegatedRole = exports.Role = exports.TOP_LEVEL_ROLE_NAMES = void 0;
-	const crypto_1 = __importDefault(__require("crypto"));
+	const crypto_1 = __importDefault((/* @__PURE__ */ __require())("crypto"));
 	const minimatch_1 = require_commonjs$3();
-	const util_1$7 = __importDefault(__require("util"));
+	const util_1 = __importDefault((/* @__PURE__ */ __require())("util"));
 	const error_1 = require_error$3();
 	const utils_1 = require_utils();
 	exports.TOP_LEVEL_ROLE_NAMES = [
@@ -26379,7 +26251,7 @@ var require_role = /* @__PURE__ */ __commonJSMin(((exports) => {
 		}
 		equals(other) {
 			if (!(other instanceof Role)) return false;
-			return this.threshold === other.threshold && util_1$7.default.isDeepStrictEqual(this.keyIDs, other.keyIDs) && util_1$7.default.isDeepStrictEqual(this.unrecognizedFields, other.unrecognizedFields);
+			return this.threshold === other.threshold && util_1.default.isDeepStrictEqual(this.keyIDs, other.keyIDs) && util_1.default.isDeepStrictEqual(this.unrecognizedFields, other.unrecognizedFields);
 		}
 		toJSON() {
 			return {
@@ -26419,7 +26291,7 @@ var require_role = /* @__PURE__ */ __commonJSMin(((exports) => {
 		}
 		equals(other) {
 			if (!(other instanceof DelegatedRole)) return false;
-			return super.equals(other) && this.name === other.name && this.terminating === other.terminating && util_1$7.default.isDeepStrictEqual(this.paths, other.paths) && util_1$7.default.isDeepStrictEqual(this.pathHashPrefixes, other.pathHashPrefixes);
+			return super.equals(other) && this.name === other.name && this.terminating === other.terminating && util_1.default.isDeepStrictEqual(this.paths, other.paths) && util_1.default.isDeepStrictEqual(this.pathHashPrefixes, other.pathHashPrefixes);
 		}
 		isDelegatedPath(targetFilepath) {
 			if (this.paths) return this.paths.some((pathPattern) => isTargetInPathPattern(targetFilepath, pathPattern));
@@ -26545,15 +26417,14 @@ var require_role = /* @__PURE__ */ __commonJSMin(((exports) => {
 		}
 	};
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@tufjs+models@4.1.0/node_modules/@tufjs/models/dist/root.js
-var require_root = /* @__PURE__ */ __commonJSMin(((exports) => {
-	var __importDefault = exports && exports.__importDefault || function(mod) {
+// ../../node_modules/.pnpm/@tufjs+models@4.1.0/node_modules/@tufjs/models/dist/root.js
+var require_root = /* @__PURE__ */ __commonJSMin(((exports, module, this$11) => {
+	var __importDefault = this$11 && this$11.__importDefault || function(mod) {
 		return mod && mod.__esModule ? mod : { "default": mod };
 	};
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.Root = void 0;
-	const util_1$6 = __importDefault(__require("util"));
+	const util_1 = __importDefault((/* @__PURE__ */ __require())("util"));
 	const base_1 = require_base();
 	const error_1 = require_error$3();
 	const key_1 = require_key$1();
@@ -26588,7 +26459,7 @@ var require_root = /* @__PURE__ */ __commonJSMin(((exports) => {
 		}
 		equals(other) {
 			if (!(other instanceof Root)) return false;
-			return super.equals(other) && this.consistentSnapshot === other.consistentSnapshot && util_1$6.default.isDeepStrictEqual(this.keys, other.keys) && util_1$6.default.isDeepStrictEqual(this.roles, other.roles);
+			return super.equals(other) && this.consistentSnapshot === other.consistentSnapshot && util_1.default.isDeepStrictEqual(this.keys, other.keys) && util_1.default.isDeepStrictEqual(this.roles, other.roles);
 		}
 		toJSON() {
 			return {
@@ -26650,8 +26521,7 @@ var require_root = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return roles;
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@tufjs+models@4.1.0/node_modules/@tufjs/models/dist/signature.js
+// ../../node_modules/.pnpm/@tufjs+models@4.1.0/node_modules/@tufjs/models/dist/signature.js
 var require_signature = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.Signature = void 0;
@@ -26680,15 +26550,14 @@ var require_signature = /* @__PURE__ */ __commonJSMin(((exports) => {
 		}
 	};
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@tufjs+models@4.1.0/node_modules/@tufjs/models/dist/snapshot.js
-var require_snapshot = /* @__PURE__ */ __commonJSMin(((exports) => {
-	var __importDefault = exports && exports.__importDefault || function(mod) {
+// ../../node_modules/.pnpm/@tufjs+models@4.1.0/node_modules/@tufjs/models/dist/snapshot.js
+var require_snapshot = /* @__PURE__ */ __commonJSMin(((exports, module, this$10) => {
+	var __importDefault = this$10 && this$10.__importDefault || function(mod) {
 		return mod && mod.__esModule ? mod : { "default": mod };
 	};
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.Snapshot = void 0;
-	const util_1$5 = __importDefault(__require("util"));
+	const util_1 = __importDefault((/* @__PURE__ */ __require())("util"));
 	const base_1 = require_base();
 	const file_1 = require_file();
 	const utils_1 = require_utils();
@@ -26701,7 +26570,7 @@ var require_snapshot = /* @__PURE__ */ __commonJSMin(((exports) => {
 		}
 		equals(other) {
 			if (!(other instanceof Snapshot)) return false;
-			return super.equals(other) && util_1$5.default.isDeepStrictEqual(this.meta, other.meta);
+			return super.equals(other) && util_1.default.isDeepStrictEqual(this.meta, other.meta);
 		}
 		toJSON() {
 			return {
@@ -26741,15 +26610,14 @@ var require_snapshot = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return meta;
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@tufjs+models@4.1.0/node_modules/@tufjs/models/dist/delegations.js
-var require_delegations = /* @__PURE__ */ __commonJSMin(((exports) => {
-	var __importDefault = exports && exports.__importDefault || function(mod) {
+// ../../node_modules/.pnpm/@tufjs+models@4.1.0/node_modules/@tufjs/models/dist/delegations.js
+var require_delegations = /* @__PURE__ */ __commonJSMin(((exports, module, this$9) => {
+	var __importDefault = this$9 && this$9.__importDefault || function(mod) {
 		return mod && mod.__esModule ? mod : { "default": mod };
 	};
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.Delegations = void 0;
-	const util_1$4 = __importDefault(__require("util"));
+	const util_1 = __importDefault((/* @__PURE__ */ __require())("util"));
 	const error_1 = require_error$3();
 	const key_1 = require_key$1();
 	const role_1 = require_role();
@@ -26770,7 +26638,7 @@ var require_delegations = /* @__PURE__ */ __commonJSMin(((exports) => {
 		}
 		equals(other) {
 			if (!(other instanceof Delegations)) return false;
-			return util_1$4.default.isDeepStrictEqual(this.keys, other.keys) && util_1$4.default.isDeepStrictEqual(this.roles, other.roles) && util_1$4.default.isDeepStrictEqual(this.unrecognizedFields, other.unrecognizedFields) && util_1$4.default.isDeepStrictEqual(this.succinctRoles, other.succinctRoles);
+			return util_1.default.isDeepStrictEqual(this.keys, other.keys) && util_1.default.isDeepStrictEqual(this.roles, other.roles) && util_1.default.isDeepStrictEqual(this.unrecognizedFields, other.unrecognizedFields) && util_1.default.isDeepStrictEqual(this.succinctRoles, other.succinctRoles);
 		}
 		*rolesForTarget(targetPath) {
 			if (this.roles) {
@@ -26835,15 +26703,14 @@ var require_delegations = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return roleMap;
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@tufjs+models@4.1.0/node_modules/@tufjs/models/dist/targets.js
-var require_targets = /* @__PURE__ */ __commonJSMin(((exports) => {
-	var __importDefault = exports && exports.__importDefault || function(mod) {
+// ../../node_modules/.pnpm/@tufjs+models@4.1.0/node_modules/@tufjs/models/dist/targets.js
+var require_targets = /* @__PURE__ */ __commonJSMin(((exports, module, this$8) => {
+	var __importDefault = this$8 && this$8.__importDefault || function(mod) {
 		return mod && mod.__esModule ? mod : { "default": mod };
 	};
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.Targets = void 0;
-	const util_1$3 = __importDefault(__require("util"));
+	const util_1 = __importDefault((/* @__PURE__ */ __require())("util"));
 	const base_1 = require_base();
 	const delegations_1 = require_delegations();
 	const file_1 = require_file();
@@ -26862,7 +26729,7 @@ var require_targets = /* @__PURE__ */ __commonJSMin(((exports) => {
 		}
 		equals(other) {
 			if (!(other instanceof Targets)) return false;
-			return super.equals(other) && util_1$3.default.isDeepStrictEqual(this.targets, other.targets) && util_1$3.default.isDeepStrictEqual(this.delegations, other.delegations);
+			return super.equals(other) && util_1.default.isDeepStrictEqual(this.targets, other.targets) && util_1.default.isDeepStrictEqual(this.delegations, other.delegations);
 		}
 		toJSON() {
 			const json = {
@@ -26913,8 +26780,7 @@ var require_targets = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return delegations;
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@tufjs+models@4.1.0/node_modules/@tufjs/models/dist/timestamp.js
+// ../../node_modules/.pnpm/@tufjs+models@4.1.0/node_modules/@tufjs/models/dist/timestamp.js
 var require_timestamp$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.Timestamp = void 0;
@@ -26962,16 +26828,15 @@ var require_timestamp$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return snapshotMeta;
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@tufjs+models@4.1.0/node_modules/@tufjs/models/dist/metadata.js
-var require_metadata = /* @__PURE__ */ __commonJSMin(((exports) => {
-	var __importDefault = exports && exports.__importDefault || function(mod) {
+// ../../node_modules/.pnpm/@tufjs+models@4.1.0/node_modules/@tufjs/models/dist/metadata.js
+var require_metadata = /* @__PURE__ */ __commonJSMin(((exports, module, this$7) => {
+	var __importDefault = this$7 && this$7.__importDefault || function(mod) {
 		return mod && mod.__esModule ? mod : { "default": mod };
 	};
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.Metadata = void 0;
 	const canonical_json_1 = require_lib();
-	const util_1$2 = __importDefault(__require("util"));
+	const util_1 = __importDefault((/* @__PURE__ */ __require())("util"));
 	const base_1 = require_base();
 	const error_1 = require_error$3();
 	const root_1 = require_root();
@@ -27026,7 +26891,7 @@ var require_metadata = /* @__PURE__ */ __commonJSMin(((exports) => {
 		}
 		equals(other) {
 			if (!(other instanceof Metadata)) return false;
-			return this.signed.equals(other.signed) && util_1$2.default.isDeepStrictEqual(this.signatures, other.signatures) && util_1$2.default.isDeepStrictEqual(this.unrecognizedFields, other.unrecognizedFields);
+			return this.signed.equals(other.signed) && util_1.default.isDeepStrictEqual(this.signatures, other.signatures) && util_1.default.isDeepStrictEqual(this.unrecognizedFields, other.unrecognizedFields);
 		}
 		toJSON() {
 			return {
@@ -27068,8 +26933,7 @@ var require_metadata = /* @__PURE__ */ __commonJSMin(((exports) => {
 		}
 	};
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@tufjs+models@4.1.0/node_modules/@tufjs/models/dist/index.js
+// ../../node_modules/.pnpm/@tufjs+models@4.1.0/node_modules/@tufjs/models/dist/index.js
 var require_dist$4 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.Timestamp = exports.Targets = exports.Snapshot = exports.Signature = exports.Root = exports.Metadata = exports.Key = exports.TargetFile = exports.MetaFile = exports.ValueError = exports.MetadataKind = void 0;
@@ -27150,8 +27014,7 @@ var require_dist$4 = /* @__PURE__ */ __commonJSMin(((exports) => {
 		}
 	});
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/tuf-js@4.1.0_supports-color@7.2.0/node_modules/tuf-js/dist/error.js
+// ../../node_modules/.pnpm/tuf-js@4.1.0/node_modules/tuf-js/dist/error.js
 var require_error$2 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.DownloadHTTPError = exports.DownloadLengthMismatchError = exports.DownloadError = exports.ExpiredMetadataError = exports.EqualVersionError = exports.BadVersionError = exports.RepositoryError = exports.PersistError = exports.RuntimeError = exports.ValueError = void 0;
@@ -27182,22 +27045,21 @@ var require_error$2 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	};
 	exports.DownloadHTTPError = DownloadHTTPError;
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/tuf-js@4.1.0_supports-color@7.2.0/node_modules/tuf-js/dist/utils/tmpfile.js
-var require_tmpfile = /* @__PURE__ */ __commonJSMin(((exports) => {
-	var __importDefault = exports && exports.__importDefault || function(mod) {
+// ../../node_modules/.pnpm/tuf-js@4.1.0/node_modules/tuf-js/dist/utils/tmpfile.js
+var require_tmpfile = /* @__PURE__ */ __commonJSMin(((exports, module, this$6) => {
+	var __importDefault = this$6 && this$6.__importDefault || function(mod) {
 		return mod && mod.__esModule ? mod : { "default": mod };
 	};
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.withTempFile = void 0;
-	const promises_1 = __importDefault(__require("fs/promises"));
-	const os_1 = __importDefault(__require("os"));
-	const path_1$1 = __importDefault(__require("path"));
-	const withTempFile = async (handler) => withTempDir(async (dir) => handler(path_1$1.default.join(dir, "tempfile")));
+	const promises_1 = __importDefault((/* @__PURE__ */ __require())("fs/promises"));
+	const os_1 = __importDefault((/* @__PURE__ */ __require())("os"));
+	const path_1 = __importDefault((/* @__PURE__ */ __require())("path"));
+	const withTempFile = async (handler) => withTempDir(async (dir) => handler(path_1.default.join(dir, "tempfile")));
 	exports.withTempFile = withTempFile;
 	const withTempDir = async (handler) => {
 		const tmpDir = await promises_1.default.realpath(os_1.default.tmpdir());
-		const dir = await promises_1.default.mkdtemp(tmpDir + path_1$1.default.sep);
+		const dir = await promises_1.default.mkdtemp(tmpDir + path_1.default.sep);
 		try {
 			return await handler(dir);
 		} finally {
@@ -27209,18 +27071,17 @@ var require_tmpfile = /* @__PURE__ */ __commonJSMin(((exports) => {
 		}
 	};
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/tuf-js@4.1.0_supports-color@7.2.0/node_modules/tuf-js/dist/fetcher.js
-var require_fetcher = /* @__PURE__ */ __commonJSMin(((exports) => {
-	var __importDefault = exports && exports.__importDefault || function(mod) {
+// ../../node_modules/.pnpm/tuf-js@4.1.0/node_modules/tuf-js/dist/fetcher.js
+var require_fetcher = /* @__PURE__ */ __commonJSMin(((exports, module, this$5) => {
+	var __importDefault = this$5 && this$5.__importDefault || function(mod) {
 		return mod && mod.__esModule ? mod : { "default": mod };
 	};
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.DefaultFetcher = exports.BaseFetcher = void 0;
 	const debug_1 = __importDefault(require_src());
-	const fs_1$2 = __importDefault(__require("fs"));
+	const fs_1 = __importDefault((/* @__PURE__ */ __require())("fs"));
 	const make_fetch_happen_1 = __importDefault(require_lib$1());
-	const util_1$1 = __importDefault(__require("util"));
+	const util_1 = __importDefault((/* @__PURE__ */ __require())("util"));
 	const error_1 = require_error$2();
 	const tmpfile_1 = require_tmpfile();
 	const log = (0, debug_1.default)("tuf:fetch");
@@ -27230,7 +27091,7 @@ var require_fetcher = /* @__PURE__ */ __commonJSMin(((exports) => {
 			return (0, tmpfile_1.withTempFile)(async (tmpFile) => {
 				const reader = await this.fetch(url);
 				let numberOfBytesReceived = 0;
-				const fileStream = fs_1$2.default.createWriteStream(tmpFile);
+				const fileStream = fs_1.default.createWriteStream(tmpFile);
 				try {
 					for await (const chunk of reader) {
 						numberOfBytesReceived += chunk.length;
@@ -27238,14 +27099,14 @@ var require_fetcher = /* @__PURE__ */ __commonJSMin(((exports) => {
 						await writeBufferToStream(fileStream, chunk);
 					}
 				} finally {
-					await util_1$1.default.promisify(fileStream.close).bind(fileStream)();
+					await util_1.default.promisify(fileStream.close).bind(fileStream)();
 				}
 				return handler(tmpFile);
 			});
 		}
 		async downloadBytes(url, maxLength) {
 			return this.downloadFile(url, maxLength, async (file) => {
-				const stream = fs_1$2.default.createReadStream(file);
+				const stream = fs_1.default.createReadStream(file);
 				const chunks = [];
 				for await (const chunk of stream) chunks.push(chunk);
 				return Buffer.concat(chunks);
@@ -27284,8 +27145,7 @@ var require_fetcher = /* @__PURE__ */ __commonJSMin(((exports) => {
 		});
 	};
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/tuf-js@4.1.0_supports-color@7.2.0/node_modules/tuf-js/package.json
+// ../../node_modules/.pnpm/tuf-js@4.1.0/node_modules/tuf-js/package.json
 var require_package$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = {
 		"name": "tuf-js",
@@ -27325,8 +27185,7 @@ var require_package$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		"engines": { "node": "^20.17.0 || >=22.9.0" }
 	};
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/tuf-js@4.1.0_supports-color@7.2.0/node_modules/tuf-js/dist/config.js
+// ../../node_modules/.pnpm/tuf-js@4.1.0/node_modules/tuf-js/dist/config.js
 var require_config$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.defaultConfig = void 0;
@@ -27344,8 +27203,7 @@ var require_config$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 		userAgent: ""
 	};
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/tuf-js@4.1.0_supports-color@7.2.0/node_modules/tuf-js/dist/store.js
+// ../../node_modules/.pnpm/tuf-js@4.1.0/node_modules/tuf-js/dist/store.js
 var require_store = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.TrustedMetadataStore = void 0;
@@ -27459,12 +27317,11 @@ var require_store = /* @__PURE__ */ __commonJSMin(((exports) => {
 	};
 	exports.TrustedMetadataStore = TrustedMetadataStore;
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/tuf-js@4.1.0_supports-color@7.2.0/node_modules/tuf-js/dist/utils/url.js
+// ../../node_modules/.pnpm/tuf-js@4.1.0/node_modules/tuf-js/dist/utils/url.js
 var require_url = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.join = join;
-	const url_1 = __require("url");
+	const url_1 = (/* @__PURE__ */ __require())("url");
 	function join(base, path) {
 		return new url_1.URL(ensureTrailingSlash(base) + removeLeadingSlash(path)).toString();
 	}
@@ -27475,10 +27332,9 @@ var require_url = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return path.startsWith("/") ? path.slice(1) : path;
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/tuf-js@4.1.0_supports-color@7.2.0/node_modules/tuf-js/dist/updater.js
-var require_updater = /* @__PURE__ */ __commonJSMin(((exports) => {
-	var __createBinding = exports && exports.__createBinding || (Object.create ? (function(o, m, k, k2) {
+// ../../node_modules/.pnpm/tuf-js@4.1.0/node_modules/tuf-js/dist/updater.js
+var require_updater = /* @__PURE__ */ __commonJSMin(((exports, module, this$4) => {
+	var __createBinding = this$4 && this$4.__createBinding || (Object.create ? (function(o, m, k, k2) {
 		if (k2 === void 0) k2 = k;
 		var desc = Object.getOwnPropertyDescriptor(m, k);
 		if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) desc = {
@@ -27492,7 +27348,7 @@ var require_updater = /* @__PURE__ */ __commonJSMin(((exports) => {
 		if (k2 === void 0) k2 = k;
 		o[k2] = m[k];
 	}));
-	var __setModuleDefault = exports && exports.__setModuleDefault || (Object.create ? (function(o, v) {
+	var __setModuleDefault = this$4 && this$4.__setModuleDefault || (Object.create ? (function(o, v) {
 		Object.defineProperty(o, "default", {
 			enumerable: true,
 			value: v
@@ -27500,7 +27356,7 @@ var require_updater = /* @__PURE__ */ __commonJSMin(((exports) => {
 	}) : function(o, v) {
 		o["default"] = v;
 	});
-	var __importStar = exports && exports.__importStar || (function() {
+	var __importStar = this$4 && this$4.__importStar || (function() {
 		var ownKeys = function(o) {
 			ownKeys = Object.getOwnPropertyNames || function(o) {
 				var ar = [];
@@ -27519,15 +27375,15 @@ var require_updater = /* @__PURE__ */ __commonJSMin(((exports) => {
 			return result;
 		};
 	})();
-	var __importDefault = exports && exports.__importDefault || function(mod) {
+	var __importDefault = this$4 && this$4.__importDefault || function(mod) {
 		return mod && mod.__esModule ? mod : { "default": mod };
 	};
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.Updater = void 0;
 	const models_1 = require_dist$4();
 	const debug_1 = __importDefault(require_src());
-	const fs = __importStar(__require("fs"));
-	const path = __importStar(__require("path"));
+	const fs = __importStar((/* @__PURE__ */ __require())("fs"));
+	const path = __importStar((/* @__PURE__ */ __require())("path"));
 	const package_json_1 = require_package$1();
 	const config_1 = require_config$1();
 	const error_1 = require_error$2();
@@ -27743,8 +27599,7 @@ var require_updater = /* @__PURE__ */ __commonJSMin(((exports) => {
 	};
 	exports.Updater = Updater;
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/tuf-js@4.1.0_supports-color@7.2.0/node_modules/tuf-js/dist/index.js
+// ../../node_modules/.pnpm/tuf-js@4.1.0/node_modules/tuf-js/dist/index.js
 var require_dist$3 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.Updater = exports.BaseFetcher = exports.TargetFile = void 0;
@@ -27770,8 +27625,7 @@ var require_dist$3 = /* @__PURE__ */ __commonJSMin(((exports) => {
 		}
 	});
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+tuf@4.0.2_supports-color@7.2.0/node_modules/@sigstore/tuf/package.json
+// ../../node_modules/.pnpm/@sigstore+tuf@4.0.2/node_modules/@sigstore/tuf/package.json
 var require_package = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = {
 		"name": "@sigstore/tuf",
@@ -27806,8 +27660,7 @@ var require_package = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		"engines": { "node": "^20.17.0 || >=22.9.0" }
 	};
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+tuf@4.0.2_supports-color@7.2.0/node_modules/@sigstore/tuf/dist/error.js
+// ../../node_modules/.pnpm/@sigstore+tuf@4.0.2/node_modules/@sigstore/tuf/dist/error.js
 var require_error$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.TUFError = void 0;
@@ -27823,20 +27676,19 @@ var require_error$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	};
 	exports.TUFError = TUFError;
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+tuf@4.0.2_supports-color@7.2.0/node_modules/@sigstore/tuf/dist/target.js
-var require_target = /* @__PURE__ */ __commonJSMin(((exports) => {
-	var __importDefault = exports && exports.__importDefault || function(mod) {
+// ../../node_modules/.pnpm/@sigstore+tuf@4.0.2/node_modules/@sigstore/tuf/dist/target.js
+var require_target = /* @__PURE__ */ __commonJSMin(((exports, module, this$3) => {
+	var __importDefault = this$3 && this$3.__importDefault || function(mod) {
 		return mod && mod.__esModule ? mod : { "default": mod };
 	};
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.readTarget = readTarget;
-	const fs_1$1 = __importDefault(__require("fs"));
+	const fs_1 = __importDefault((/* @__PURE__ */ __require())("fs"));
 	const error_1 = require_error$1();
 	async function readTarget(tuf, targetPath) {
 		const path = await getTargetPath(tuf, targetPath);
 		return new Promise((resolve, reject) => {
-			fs_1$1.default.readFile(path, "utf-8", (err, data) => {
+			fs_1.default.readFile(path, "utf-8", (err, data) => {
 				if (err) reject(new error_1.TUFError({
 					code: "TUF_READ_TARGET_ERROR",
 					message: `error reading target ${path}`,
@@ -27874,8 +27726,7 @@ var require_target = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return path;
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+tuf@4.0.2_supports-color@7.2.0/node_modules/@sigstore/tuf/seeds.json
+// ../../node_modules/.pnpm/@sigstore+tuf@4.0.2/node_modules/@sigstore/tuf/seeds.json
 var require_seeds = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = { "https://tuf-repo-cdn.sigstore.dev": {
 		"root.json": "ewogInNpZ25hdHVyZXMiOiBbCiAgewogICAia2V5aWQiOiAiZTcxYTU0ZDU0MzgzNWJhODZhZGFkOTQ2MDM3OWM3NjQxZmI4NzI2ZDE2NGVhNzY2ODAxYTFjNTIyYWJhN2VhMiIsCiAgICJzaWciOiAiMzA0NjAyMjEwMGUwNGM5NzA2Mjk5YmU1ZDhjMmIxNGZiNTBiY2Q1YjljMjQxZjEwNTk3MTUzZGZlMjJmOTQzZWZlODk2YjUxNTAwMjIxMDBjZmQ3YjlmMDZhNTkwMDc4NGUzMTJkMDJiOGUzMzZlZGJiM2IyZmFiNjFhYzE0NTUwYjMxMTJiNGY5ZTMzZGY0IgogIH0sCiAgewogICAia2V5aWQiOiAiMjJmNGNhZWM2ZDhlNmY5NTU1YWY2NmIzZDRjM2NiMDZhM2JiMjNmZGM3ZTM5YzkxNmM2MWY0NjJlNmY1MmIwNiIsCiAgICJzaWciOiAiIgogIH0sCiAgewogICAia2V5aWQiOiAiNjE2NDM4MzgxMjViNDQwYjQwZGI2OTQyZjVjYjVhMzFjMGRjMDQzNjgzMTZlYjJhYWE1OGI5NTkwNGE1ODIyMiIsCiAgICJzaWciOiAiMzA0NTAyMjEwMGNjMzA4YWU3ZDM5MGZhNzgyZWUzMzc2ZGRmYWE5Mjk4MzUwMTZlODZkYWQ4MWY2OWUyZGU3ZWMxZTE3NDQzMmUwMjIwNWZiMTk5MDZhMzFjY2UxNDZjMjk2MjQ0NDNjMGQwYzJmMzNlZTgwZGFjMzlkNzIxMTRmOTM5NjA3Y2MyMjkzNyIKICB9LAogIHsKICAgImtleWlkIjogImE2ODdlNWJmNGZhYjgyYjBlZTU4ZDQ2ZTA1Yzk1MzUxNDVhMmM5YWZiNDU4ZjQzZDQyYjQ1Y2EwZmRjZTJhNzAiLAogICAic2lnIjogIjMwNDUwMjIwM2Y4YWZmN2EzMGUwNWE4YzNkOTA0YjY3MWFiMWE2ZTRlOGE2ZjUwOGI3Y2ZhMGM3ODBlNzI5NzZiZWU3YTIyNzAyMjEwMGY2NGM5Yjc2NTUyNmYzNGQ5ZWExNjMzOWNmMjM4ODkzZTFjMzM2OGI0ZjA5MTBhNjFhMWFmMjdkZGEwMWViYjkiCiAgfSwKICB7CiAgICJrZXlpZCI6ICIxODNlNjRmMzc2NzBkYzEzY2EwZDI4OTk1YTMwNTNmMzc0MDk1NGRkY2U0NDMyMWE0MWU0NjUzNGNmNDRlNjMyIiwKICAgInNpZyI6ICIzMDQ1MDIyMDIzNjNjYTI0OWFlZmE2ZDVmNjFjNDA4YTMyY2RkMDc5YjAzNGE3ODg4ZGRmMjEzNmRjNDUxNWVkNGE3Mjg0MTgwMjIxMDBiMDRlY2E0MmJjNTEwY2NiYmY1ZDMwNzgzYWFhOTM2YjFmMTM3Y2E3YTAxN2VlOWQ5MGQzNzEwNDMyZGEwNDI3IgogIH0KIF0sCiAic2lnbmVkIjogewogICJfdHlwZSI6ICJyb290IiwKICAiY29uc2lzdGVudF9zbmFwc2hvdCI6IHRydWUsCiAgImV4cGlyZXMiOiAiMjAyNi0wNi0yMlQxMzoyNzowMVoiLAogICJrZXlzIjogewogICAiMGM4NzQzMmMzYmYwOWZkOTkxODlmZGMzMmZhNWVhZWRmNGU0YTVmYWM3YmFiNzNmYTA0YTJlMGZjNjRhZjZmNSI6IHsKICAgICJrZXlpZF9oYXNoX2FsZ29yaXRobXMiOiBbCiAgICAgInNoYTI1NiIsCiAgICAgInNoYTUxMiIKICAgIF0sCiAgICAia2V5dHlwZSI6ICJlY2RzYSIsCiAgICAia2V5dmFsIjogewogICAgICJwdWJsaWMiOiAiLS0tLS1CRUdJTiBQVUJMSUMgS0VZLS0tLS1cbk1Ga3dFd1lIS29aSXpqMENBUVlJS29aSXpqMERBUWNEUWdBRVdSaUdyNStqKzNKNVNzSCtadHI1bkUySDJ3TzdcbkJWK25PM3M5M2dMY2ExOHFUT3pIWTFvV3lBR0R5a01Tc0dUVUJTdDlEK0FuMEtmS3NEMm1mU000MlE9PVxuLS0tLS1FTkQgUFVCTElDIEtFWS0tLS0tXG4iCiAgICB9LAogICAgInNjaGVtZSI6ICJlY2RzYS1zaGEyLW5pc3RwMjU2IiwKICAgICJ4LXR1Zi1vbi1jaS1vbmxpbmUtdXJpIjogImdjcGttczpwcm9qZWN0cy9zaWdzdG9yZS1yb290LXNpZ25pbmcvbG9jYXRpb25zL2dsb2JhbC9rZXlSaW5ncy9yb290L2NyeXB0b0tleXMvdGltZXN0YW1wL2NyeXB0b0tleVZlcnNpb25zLzEiCiAgIH0sCiAgICIxODNlNjRmMzc2NzBkYzEzY2EwZDI4OTk1YTMwNTNmMzc0MDk1NGRkY2U0NDMyMWE0MWU0NjUzNGNmNDRlNjMyIjogewogICAgImtleXR5cGUiOiAiZWNkc2EiLAogICAgImtleXZhbCI6IHsKICAgICAicHVibGljIjogIi0tLS0tQkVHSU4gUFVCTElDIEtFWS0tLS0tXG5NRmt3RXdZSEtvWkl6ajBDQVFZSUtvWkl6ajBEQVFjRFFnQUVNeHBQT0pDSVo1b3RHNDEwNmZHSnNlRVFpM1Y5XG5wa01ZUTR1eVY5VGoxTTdXSFhJeUxHK2prZnZ1RzBnbFExSlpiUlpaQlYzZ0FSNHNvamRHSElTZW93PT1cbi0tLS0tRU5EIFBVQkxJQyBLRVktLS0tLVxuIgogICAgfSwKICAgICJzY2hlbWUiOiAiZWNkc2Etc2hhMi1uaXN0cDI1NiIsCiAgICAieC10dWYtb24tY2kta2V5b3duZXIiOiAiQGxhbmNlIgogICB9LAogICAiMjJmNGNhZWM2ZDhlNmY5NTU1YWY2NmIzZDRjM2NiMDZhM2JiMjNmZGM3ZTM5YzkxNmM2MWY0NjJlNmY1MmIwNiI6IHsKICAgICJrZXlpZF9oYXNoX2FsZ29yaXRobXMiOiBbCiAgICAgInNoYTI1NiIsCiAgICAgInNoYTUxMiIKICAgIF0sCiAgICAia2V5dHlwZSI6ICJlY2RzYSIsCiAgICAia2V5dmFsIjogewogICAgICJwdWJsaWMiOiAiLS0tLS1CRUdJTiBQVUJMSUMgS0VZLS0tLS1cbk1Ga3dFd1lIS29aSXpqMENBUVlJS29aSXpqMERBUWNEUWdBRXpCelZPbUhDUG9qTVZMU0kzNjRXaWlWOE5QckRcbjZJZ1J4Vmxpc2t6L3YreTNKRVI1bWNWR2NPTmxpRGNXTUM1SjJsZkhtalBOUGhiNEg3eG04THpmU0E9PVxuLS0tLS1FTkQgUFVCTElDIEtFWS0tLS0tXG4iCiAgICB9LAogICAgInNjaGVtZSI6ICJlY2RzYS1zaGEyLW5pc3RwMjU2IiwKICAgICJ4LXR1Zi1vbi1jaS1rZXlvd25lciI6ICJAc2FudGlhZ290b3JyZXMiCiAgIH0sCiAgICI2MTY0MzgzODEyNWI0NDBiNDBkYjY5NDJmNWNiNWEzMWMwZGMwNDM2ODMxNmViMmFhYTU4Yjk1OTA0YTU4MjIyIjogewogICAgImtleWlkX2hhc2hfYWxnb3JpdGhtcyI6IFsKICAgICAic2hhMjU2IiwKICAgICAic2hhNTEyIgogICAgXSwKICAgICJrZXl0eXBlIjogImVjZHNhIiwKICAgICJrZXl2YWwiOiB7CiAgICAgInB1YmxpYyI6ICItLS0tLUJFR0lOIFBVQkxJQyBLRVktLS0tLVxuTUZrd0V3WUhLb1pJemowQ0FRWUlLb1pJemowREFRY0RRZ0FFaW5pa1NzQVFtWWtOZUg1ZVlxL0NuSXpMYWFjT1xueGxTYWF3UURPd3FLeS90Q3F4cTV4eFBTSmMyMUs0V0loczlHeU9rS2Z6dWVZM0dJTHpjTUpaNGNXdz09XG4tLS0tLUVORCBQVUJMSUMgS0VZLS0tLS1cbiIKICAgIH0sCiAgICAic2NoZW1lIjogImVjZHNhLXNoYTItbmlzdHAyNTYiLAogICAgIngtdHVmLW9uLWNpLWtleW93bmVyIjogIkBib2JjYWxsYXdheSIKICAgfSwKICAgImE2ODdlNWJmNGZhYjgyYjBlZTU4ZDQ2ZTA1Yzk1MzUxNDVhMmM5YWZiNDU4ZjQzZDQyYjQ1Y2EwZmRjZTJhNzAiOiB7CiAgICAia2V5aWRfaGFzaF9hbGdvcml0aG1zIjogWwogICAgICJzaGEyNTYiLAogICAgICJzaGE1MTIiCiAgICBdLAogICAgImtleXR5cGUiOiAiZWNkc2EiLAogICAgImtleXZhbCI6IHsKICAgICAicHVibGljIjogIi0tLS0tQkVHSU4gUFVCTElDIEtFWS0tLS0tXG5NRmt3RXdZSEtvWkl6ajBDQVFZSUtvWkl6ajBEQVFjRFFnQUUwZ2hyaDkyTHcxWXIzaWRHVjVXcUN0TURCOEN4XG4rRDhoZEM0dzJaTE5JcGxWUm9WR0xza1lhM2doZU15T2ppSjhrUGkxNWFRMi8vN1Arb2o3VXZKUEd3PT1cbi0tLS0tRU5EIFBVQkxJQyBLRVktLS0tLVxuIgogICAgfSwKICAgICJzY2hlbWUiOiAiZWNkc2Etc2hhMi1uaXN0cDI1NiIsCiAgICAieC10dWYtb24tY2kta2V5b3duZXIiOiAiQGpvc2h1YWdsIgogICB9LAogICAiZTcxYTU0ZDU0MzgzNWJhODZhZGFkOTQ2MDM3OWM3NjQxZmI4NzI2ZDE2NGVhNzY2ODAxYTFjNTIyYWJhN2VhMiI6IHsKICAgICJrZXlpZF9oYXNoX2FsZ29yaXRobXMiOiBbCiAgICAgInNoYTI1NiIsCiAgICAgInNoYTUxMiIKICAgIF0sCiAgICAia2V5dHlwZSI6ICJlY2RzYSIsCiAgICAia2V5dmFsIjogewogICAgICJwdWJsaWMiOiAiLS0tLS1CRUdJTiBQVUJMSUMgS0VZLS0tLS1cbk1Ga3dFd1lIS29aSXpqMENBUVlJS29aSXpqMERBUWNEUWdBRUVYc3ozU1pYRmI4ak1WNDJqNnBKbHlqYmpSOEtcbk4zQndvY2V4cTZMTUliNXFzV0tPUXZMTjE2TlVlZkxjNEhzd09vdW1Sc1ZWYWFqU3BRUzZmb2JrUnc9PVxuLS0tLS1FTkQgUFVCTElDIEtFWS0tLS0tXG4iCiAgICB9LAogICAgInNjaGVtZSI6ICJlY2RzYS1zaGEyLW5pc3RwMjU2IiwKICAgICJ4LXR1Zi1vbi1jaS1rZXlvd25lciI6ICJAbW5tNjc4IgogICB9CiAgfSwKICAicm9sZXMiOiB7CiAgICJyb290IjogewogICAgImtleWlkcyI6IFsKICAgICAiZTcxYTU0ZDU0MzgzNWJhODZhZGFkOTQ2MDM3OWM3NjQxZmI4NzI2ZDE2NGVhNzY2ODAxYTFjNTIyYWJhN2VhMiIsCiAgICAgIjIyZjRjYWVjNmQ4ZTZmOTU1NWFmNjZiM2Q0YzNjYjA2YTNiYjIzZmRjN2UzOWM5MTZjNjFmNDYyZTZmNTJiMDYiLAogICAgICI2MTY0MzgzODEyNWI0NDBiNDBkYjY5NDJmNWNiNWEzMWMwZGMwNDM2ODMxNmViMmFhYTU4Yjk1OTA0YTU4MjIyIiwKICAgICAiYTY4N2U1YmY0ZmFiODJiMGVlNThkNDZlMDVjOTUzNTE0NWEyYzlhZmI0NThmNDNkNDJiNDVjYTBmZGNlMmE3MCIsCiAgICAgIjE4M2U2NGYzNzY3MGRjMTNjYTBkMjg5OTVhMzA1M2YzNzQwOTU0ZGRjZTQ0MzIxYTQxZTQ2NTM0Y2Y0NGU2MzIiCiAgICBdLAogICAgInRocmVzaG9sZCI6IDMKICAgfSwKICAgInNuYXBzaG90IjogewogICAgImtleWlkcyI6IFsKICAgICAiMGM4NzQzMmMzYmYwOWZkOTkxODlmZGMzMmZhNWVhZWRmNGU0YTVmYWM3YmFiNzNmYTA0YTJlMGZjNjRhZjZmNSIKICAgIF0sCiAgICAidGhyZXNob2xkIjogMSwKICAgICJ4LXR1Zi1vbi1jaS1leHBpcnktcGVyaW9kIjogMzY1MCwKICAgICJ4LXR1Zi1vbi1jaS1zaWduaW5nLXBlcmlvZCI6IDM2NQogICB9LAogICAidGFyZ2V0cyI6IHsKICAgICJrZXlpZHMiOiBbCiAgICAgImU3MWE1NGQ1NDM4MzViYTg2YWRhZDk0NjAzNzljNzY0MWZiODcyNmQxNjRlYTc2NjgwMWExYzUyMmFiYTdlYTIiLAogICAgICIyMmY0Y2FlYzZkOGU2Zjk1NTVhZjY2YjNkNGMzY2IwNmEzYmIyM2ZkYzdlMzljOTE2YzYxZjQ2MmU2ZjUyYjA2IiwKICAgICAiNjE2NDM4MzgxMjViNDQwYjQwZGI2OTQyZjVjYjVhMzFjMGRjMDQzNjgzMTZlYjJhYWE1OGI5NTkwNGE1ODIyMiIsCiAgICAgImE2ODdlNWJmNGZhYjgyYjBlZTU4ZDQ2ZTA1Yzk1MzUxNDVhMmM5YWZiNDU4ZjQzZDQyYjQ1Y2EwZmRjZTJhNzAiLAogICAgICIxODNlNjRmMzc2NzBkYzEzY2EwZDI4OTk1YTMwNTNmMzc0MDk1NGRkY2U0NDMyMWE0MWU0NjUzNGNmNDRlNjMyIgogICAgXSwKICAgICJ0aHJlc2hvbGQiOiAzCiAgIH0sCiAgICJ0aW1lc3RhbXAiOiB7CiAgICAia2V5aWRzIjogWwogICAgICIwYzg3NDMyYzNiZjA5ZmQ5OTE4OWZkYzMyZmE1ZWFlZGY0ZTRhNWZhYzdiYWI3M2ZhMDRhMmUwZmM2NGFmNmY1IgogICAgXSwKICAgICJ0aHJlc2hvbGQiOiAxLAogICAgIngtdHVmLW9uLWNpLWV4cGlyeS1wZXJpb2QiOiA3LAogICAgIngtdHVmLW9uLWNpLXNpZ25pbmctcGVyaW9kIjogNgogICB9CiAgfSwKICAic3BlY192ZXJzaW9uIjogIjEuMCIsCiAgInZlcnNpb24iOiAxNCwKICAieC10dWYtb24tY2ktZXhwaXJ5LXBlcmlvZCI6IDE5NywKICAieC10dWYtb24tY2ktc2lnbmluZy1wZXJpb2QiOiA0NgogfQp9",
@@ -27885,16 +27736,15 @@ var require_seeds = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		}
 	} };
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+tuf@4.0.2_supports-color@7.2.0/node_modules/@sigstore/tuf/dist/client.js
-var require_client = /* @__PURE__ */ __commonJSMin(((exports) => {
-	var __importDefault = exports && exports.__importDefault || function(mod) {
+// ../../node_modules/.pnpm/@sigstore+tuf@4.0.2/node_modules/@sigstore/tuf/dist/client.js
+var require_client = /* @__PURE__ */ __commonJSMin(((exports, module, this$2) => {
+	var __importDefault = this$2 && this$2.__importDefault || function(mod) {
 		return mod && mod.__esModule ? mod : { "default": mod };
 	};
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.TUFClient = void 0;
-	const fs_1 = __importDefault(__require("fs"));
-	const path_1 = __importDefault(__require("path"));
+	const fs_1 = __importDefault((/* @__PURE__ */ __require())("fs"));
+	const path_1 = __importDefault((/* @__PURE__ */ __require())("path"));
 	const tuf_js_1 = require_dist$3();
 	const _1 = require_dist$2();
 	const package_json_1 = require_package();
@@ -27969,8 +27819,7 @@ var require_client = /* @__PURE__ */ __commonJSMin(((exports) => {
 		});
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+tuf@4.0.2_supports-color@7.2.0/node_modules/@sigstore/tuf/dist/index.js
+// ../../node_modules/.pnpm/@sigstore+tuf@4.0.2/node_modules/@sigstore/tuf/dist/index.js
 var require_dist$2 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.TUFError = exports.DEFAULT_MIRROR_URL = void 0;
@@ -27984,11 +27833,15 @@ var require_dist$2 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	const DEFAULT_RETRY = { retries: 2 };
 	const DEFAULT_TIMEOUT = 5e3;
 	const TRUSTED_ROOT_TARGET = "trusted_root.json";
-	async function getTrustedRoot(options = {}) {
+	async function getTrustedRoot(
+	/* istanbul ignore next */
+	options = {}) {
 		const trustedRoot = await createClient(options).getTarget(TRUSTED_ROOT_TARGET);
 		return protobuf_specs_1.TrustedRoot.fromJSON(JSON.parse(trustedRoot));
 	}
-	async function initTUF(options = {}) {
+	async function initTUF(
+	/* istanbul ignore next */
+	options = {}) {
 		const client = createClient(options);
 		return client.refresh().then(() => client);
 	}
@@ -28012,8 +27865,7 @@ var require_dist$2 = /* @__PURE__ */ __commonJSMin(((exports) => {
 		}
 	});
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+verify@3.1.1/node_modules/@sigstore/verify/dist/bundle/dsse.js
+// ../../node_modules/.pnpm/@sigstore+verify@3.1.1/node_modules/@sigstore/verify/dist/bundle/dsse.js
 var require_dsse$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.DSSESignatureContent = void 0;
@@ -28041,8 +27893,7 @@ var require_dsse$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	};
 	exports.DSSESignatureContent = DSSESignatureContent;
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+verify@3.1.1/node_modules/@sigstore/verify/dist/bundle/message.js
+// ../../node_modules/.pnpm/@sigstore+verify@3.1.1/node_modules/@sigstore/verify/dist/bundle/message.js
 var require_message = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.MessageSignatureContent = void 0;
@@ -28080,8 +27931,7 @@ var require_message = /* @__PURE__ */ __commonJSMin(((exports) => {
 	};
 	exports.MessageSignatureContent = MessageSignatureContent;
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+verify@3.1.1/node_modules/@sigstore/verify/dist/bundle/index.js
+// ../../node_modules/.pnpm/@sigstore+verify@3.1.1/node_modules/@sigstore/verify/dist/bundle/index.js
 var require_bundle = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.toSignedEntity = toSignedEntity;
@@ -28130,8 +27980,7 @@ var require_bundle = /* @__PURE__ */ __commonJSMin(((exports) => {
 		}
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+verify@3.1.1/node_modules/@sigstore/verify/dist/error.js
+// ../../node_modules/.pnpm/@sigstore+verify@3.1.1/node_modules/@sigstore/verify/dist/error.js
 var require_error = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.PolicyError = exports.VerificationError = void 0;
@@ -28150,8 +27999,7 @@ var require_error = /* @__PURE__ */ __commonJSMin(((exports) => {
 	var PolicyError = class extends BaseError {};
 	exports.PolicyError = PolicyError;
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+verify@3.1.1/node_modules/@sigstore/verify/dist/trust/filter.js
+// ../../node_modules/.pnpm/@sigstore+verify@3.1.1/node_modules/@sigstore/verify/dist/trust/filter.js
 var require_filter = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.filterCertAuthorities = filterCertAuthorities;
@@ -28168,8 +28016,7 @@ var require_filter = /* @__PURE__ */ __commonJSMin(((exports) => {
 		});
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+verify@3.1.1/node_modules/@sigstore/verify/dist/trust/index.js
+// ../../node_modules/.pnpm/@sigstore+verify@3.1.1/node_modules/@sigstore/verify/dist/trust/index.js
 var require_trust = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.filterTLogAuthorities = exports.filterCertAuthorities = void 0;
@@ -28245,8 +28092,7 @@ var require_trust = /* @__PURE__ */ __commonJSMin(((exports) => {
 		};
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+verify@3.1.1/node_modules/@sigstore/verify/dist/key/certificate.js
+// ../../node_modules/.pnpm/@sigstore+verify@3.1.1/node_modules/@sigstore/verify/dist/key/certificate.js
 var require_certificate = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.CertificateChainVerifier = void 0;
@@ -28383,8 +28229,7 @@ var require_certificate = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return certs;
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+verify@3.1.1/node_modules/@sigstore/verify/dist/key/sct.js
+// ../../node_modules/.pnpm/@sigstore+verify@3.1.1/node_modules/@sigstore/verify/dist/key/sct.js
 var require_sct = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.verifySCTs = verifySCTs;
@@ -28423,8 +28268,7 @@ var require_sct = /* @__PURE__ */ __commonJSMin(((exports) => {
 		});
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+verify@3.1.1/node_modules/@sigstore/verify/dist/key/index.js
+// ../../node_modules/.pnpm/@sigstore+verify@3.1.1/node_modules/@sigstore/verify/dist/key/index.js
 var require_key = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.verifyPublicKey = verifyPublicKey;
@@ -28478,8 +28322,7 @@ var require_key = /* @__PURE__ */ __commonJSMin(((exports) => {
 		};
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+verify@3.1.1/node_modules/@sigstore/verify/dist/policy.js
+// ../../node_modules/.pnpm/@sigstore+verify@3.1.1/node_modules/@sigstore/verify/dist/policy.js
 var require_policy = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.verifySubjectAlternativeName = verifySubjectAlternativeName;
@@ -28515,8 +28358,7 @@ var require_policy = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return a.length === b.length && a.every((v, i) => v === b[i]);
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+verify@3.1.1/node_modules/@sigstore/verify/dist/timestamp/tsa.js
+// ../../node_modules/.pnpm/@sigstore+verify@3.1.1/node_modules/@sigstore/verify/dist/timestamp/tsa.js
 var require_tsa = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.verifyRFC3161Timestamp = verifyRFC3161Timestamp;
@@ -28565,8 +28407,7 @@ var require_tsa = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return timestampAuthorities.filter((ca) => ca.certChain.length > 0 && core_1.crypto.bufferEqual(ca.certChain[0].serialNumber, criteria.serialNumber) && core_1.crypto.bufferEqual(ca.certChain[0].issuer, criteria.issuer));
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+verify@3.1.1/node_modules/@sigstore/verify/dist/timestamp/index.js
+// ../../node_modules/.pnpm/@sigstore+verify@3.1.1/node_modules/@sigstore/verify/dist/timestamp/index.js
 var require_timestamp = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.getTSATimestamp = getTSATimestamp;
@@ -28589,8 +28430,7 @@ var require_timestamp = /* @__PURE__ */ __commonJSMin(((exports) => {
 		};
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+verify@3.1.1/node_modules/@sigstore/verify/dist/tlog/dsse.js
+// ../../node_modules/.pnpm/@sigstore+verify@3.1.1/node_modules/@sigstore/verify/dist/tlog/dsse.js
 var require_dsse = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.DSSE_API_VERSION_V1 = void 0;
@@ -28654,8 +28494,7 @@ var require_dsse = /* @__PURE__ */ __commonJSMin(((exports) => {
 		});
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+verify@3.1.1/node_modules/@sigstore/verify/dist/tlog/hashedrekord.js
+// ../../node_modules/.pnpm/@sigstore+verify@3.1.1/node_modules/@sigstore/verify/dist/tlog/hashedrekord.js
 var require_hashedrekord = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.HASHEDREKORD_API_VERSION_V1 = void 0;
@@ -28711,8 +28550,7 @@ var require_hashedrekord = /* @__PURE__ */ __commonJSMin(((exports) => {
 		});
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+verify@3.1.1/node_modules/@sigstore/verify/dist/tlog/intoto.js
+// ../../node_modules/.pnpm/@sigstore+verify@3.1.1/node_modules/@sigstore/verify/dist/tlog/intoto.js
 var require_intoto = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.verifyIntotoTLogBody = verifyIntotoTLogBody;
@@ -28746,8 +28584,7 @@ var require_intoto = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return Buffer.from(str, "base64").toString("utf-8");
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+verify@3.1.1/node_modules/@sigstore/verify/dist/tlog/checkpoint.js
+// ../../node_modules/.pnpm/@sigstore+verify@3.1.1/node_modules/@sigstore/verify/dist/tlog/checkpoint.js
 var require_checkpoint = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.LogCheckpoint = void 0;
@@ -28835,8 +28672,7 @@ var require_checkpoint = /* @__PURE__ */ __commonJSMin(((exports) => {
 	};
 	exports.LogCheckpoint = LogCheckpoint;
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+verify@3.1.1/node_modules/@sigstore/verify/dist/tlog/merkle.js
+// ../../node_modules/.pnpm/@sigstore+verify@3.1.1/node_modules/@sigstore/verify/dist/tlog/merkle.js
 var require_merkle = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.verifyMerkleInclusion = verifyMerkleInclusion;
@@ -28898,8 +28734,7 @@ var require_merkle = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return core_1.crypto.digest("sha256", RFC6962_LEAF_HASH_PREFIX, leaf);
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+verify@3.1.1/node_modules/@sigstore/verify/dist/tlog/set.js
+// ../../node_modules/.pnpm/@sigstore+verify@3.1.1/node_modules/@sigstore/verify/dist/tlog/set.js
 var require_set = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.verifyTLogSET = verifyTLogSET;
@@ -28930,8 +28765,7 @@ var require_set = /* @__PURE__ */ __commonJSMin(((exports) => {
 		};
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+verify@3.1.1/node_modules/@sigstore/verify/dist/tlog/index.js
+// ../../node_modules/.pnpm/@sigstore+verify@3.1.1/node_modules/@sigstore/verify/dist/tlog/index.js
 var require_tlog = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.verifyTLogBody = verifyTLogBody;
@@ -28993,12 +28827,11 @@ var require_tlog = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return entry.inclusionProof !== void 0;
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+verify@3.1.1/node_modules/@sigstore/verify/dist/verifier.js
+// ../../node_modules/.pnpm/@sigstore+verify@3.1.1/node_modules/@sigstore/verify/dist/verifier.js
 var require_verifier = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.Verifier = void 0;
-	const util_1 = __require("util");
+	const util_1 = (/* @__PURE__ */ __require())("util");
 	const error_1 = require_error();
 	const key_1 = require_key();
 	const policy_1 = require_policy();
@@ -29098,12 +28931,10 @@ var require_verifier = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return false;
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@sigstore+verify@3.1.1/node_modules/@sigstore/verify/dist/index.js
+// ../../node_modules/.pnpm/@sigstore+verify@3.1.1/node_modules/@sigstore/verify/dist/index.js
 var require_dist$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.Verifier = exports.toTrustMaterial = exports.VerificationError = exports.PolicyError = exports.toSignedEntity = void 0;
-	/* istanbul ignore file */
 	var bundle_1 = require_bundle();
 	Object.defineProperty(exports, "toSignedEntity", {
 		enumerable: true,
@@ -29139,8 +28970,7 @@ var require_dist$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 		}
 	});
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/sigstore@4.1.1_supports-color@7.2.0/node_modules/sigstore/dist/config.js
+// ../../node_modules/.pnpm/sigstore@4.1.1/node_modules/sigstore/dist/config.js
 var require_config = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.DEFAULT_TIMEOUT = exports.DEFAULT_RETRY = void 0;
@@ -29227,10 +29057,9 @@ var require_config = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return options.tsaServerURL !== void 0;
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/sigstore@4.1.1_supports-color@7.2.0/node_modules/sigstore/dist/sigstore.js
-var require_sigstore = /* @__PURE__ */ __commonJSMin(((exports) => {
-	var __createBinding = exports && exports.__createBinding || (Object.create ? (function(o, m, k, k2) {
+// ../../node_modules/.pnpm/sigstore@4.1.1/node_modules/sigstore/dist/sigstore.js
+var require_sigstore = /* @__PURE__ */ __commonJSMin(((exports, module, this$1) => {
+	var __createBinding = this$1 && this$1.__createBinding || (Object.create ? (function(o, m, k, k2) {
 		if (k2 === void 0) k2 = k;
 		var desc = Object.getOwnPropertyDescriptor(m, k);
 		if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) desc = {
@@ -29244,7 +29073,7 @@ var require_sigstore = /* @__PURE__ */ __commonJSMin(((exports) => {
 		if (k2 === void 0) k2 = k;
 		o[k2] = m[k];
 	}));
-	var __setModuleDefault = exports && exports.__setModuleDefault || (Object.create ? (function(o, v) {
+	var __setModuleDefault = this$1 && this$1.__setModuleDefault || (Object.create ? (function(o, v) {
 		Object.defineProperty(o, "default", {
 			enumerable: true,
 			value: v
@@ -29252,7 +29081,7 @@ var require_sigstore = /* @__PURE__ */ __commonJSMin(((exports) => {
 	}) : function(o, v) {
 		o["default"] = v;
 	});
-	var __importStar = exports && exports.__importStar || (function() {
+	var __importStar = this$1 && this$1.__importStar || (function() {
 		var ownKeys = function(o) {
 			ownKeys = Object.getOwnPropertyNames || function(o) {
 				var ar = [];
@@ -29280,11 +29109,15 @@ var require_sigstore = /* @__PURE__ */ __commonJSMin(((exports) => {
 	const tuf = __importStar(require_dist$2());
 	const verify_1 = require_dist$1();
 	const config = __importStar(require_config());
-	async function sign(payload, options = {}) {
+	async function sign(payload, 
+	/* istanbul ignore next */
+	options = {}) {
 		const bundle = await config.createBundleBuilder("messageSignature", options).create({ data: payload });
 		return (0, bundle_1.bundleToJSON)(bundle);
 	}
-	async function attest(payload, payloadType, options = {}) {
+	async function attest(payload, payloadType, 
+	/* istanbul ignore next */
+	options = {}) {
 		const bundle = await config.createBundleBuilder("dsseEnvelope", options).create({
 			data: payload,
 			type: payloadType
@@ -29297,7 +29130,9 @@ var require_sigstore = /* @__PURE__ */ __commonJSMin(((exports) => {
 		else options = dataOrOptions;
 		return (await createVerifier(options)).verify(bundle, data);
 	}
-	async function createVerifier(options = {}) {
+	async function createVerifier(
+	/* istanbul ignore next */
+	options = {}) {
 		const trustedRoot = await tuf.getTrustedRoot({
 			mirrorURL: options.tufMirrorURL,
 			rootPath: options.tufRootPath,
@@ -29321,8 +29156,7 @@ var require_sigstore = /* @__PURE__ */ __commonJSMin(((exports) => {
 		} };
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/sigstore@4.1.1_supports-color@7.2.0/node_modules/sigstore/dist/index.js
+// ../../node_modules/.pnpm/sigstore@4.1.1/node_modules/sigstore/dist/index.js
 var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.verify = exports.sign = exports.createVerifier = exports.attest = exports.VerificationError = exports.PolicyError = exports.TUFError = exports.InternalError = exports.DEFAULT_REKOR_URL = exports.DEFAULT_FULCIO_URL = exports.ValidationError = void 0;
@@ -29398,8 +29232,7 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 		}
 	});
 }));
-//#endregion
 export default require_dist();
 export {};
 
-//# sourceMappingURL=dist-DxuflSb-.js.map
+//# sourceMappingURL=dist-0c767355.js.map

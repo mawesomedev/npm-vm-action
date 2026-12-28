@@ -1,4 +1,4 @@
-//#region src/errors.ts
+// src/errors.ts
 /** Exit codes of `npm-vm` itself and of the shim before npm starts (spec section 10). */
 const EXIT = {
 	ok: 0,
@@ -24,8 +24,7 @@ var NpmVmError = class extends Error {
 function isNpmVmError(error) {
 	return error instanceof NpmVmError;
 }
-//#endregion
-//#region src/messages.ts
+// src/messages.ts
 /** Message builders for spec section 12; every message names the cause and one fix. */
 /** Every URL in `text` with its user info replaced, so a registry token never reaches a terminal (spec SEC-10). */
 function redactUrls(text) {
@@ -75,7 +74,6 @@ function changedMessage(file, what) {
 function restartMessage() {
 	return "Restart open terminals and IDEs so they pick up the new PATH.";
 }
-//#endregion
 Object.defineProperty(exports, "EXIT", {
 	enumerable: true,
 	get: function() {

@@ -1,5 +1,5 @@
-const require_rolldown_runtime = require("./rolldown-runtime-BGT596CS.cjs");
-//#region ../../node_modules/.pnpm/p-map@7.0.4/node_modules/p-map/index.js
+import { __esmMin } from "./rolldown-runtime-7ecf9146.js";
+// ../../node_modules/.pnpm/p-map@7.0.4/node_modules/p-map/index.js
 async function pMap(iterable, mapper, { concurrency = Number.POSITIVE_INFINITY, stopOnError = true, signal } = {}) {
 	return new Promise((resolve_, reject_) => {
 		if (iterable[Symbol.iterator] === void 0 && iterable[Symbol.asyncIterator] === void 0) throw new TypeError(`Expected \`input\` to be either an \`Iterable\` or \`AsyncIterable\`, got (${typeof iterable})`);
@@ -98,8 +98,9 @@ async function pMap(iterable, mapper, { concurrency = Number.POSITIVE_INFINITY, 
 	});
 }
 var pMapSkip;
-//#endregion
-require_rolldown_runtime.__esmMin((() => {
+__esmMin((() => {
 	pMapSkip = Symbol("skip");
 }))();
-exports.default = pMap;
+export { pMap as default };
+
+//# sourceMappingURL=p-map-8095e478.js.map

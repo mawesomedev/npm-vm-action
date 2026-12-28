@@ -1,11 +1,11 @@
-const require_rolldown_runtime = require("./rolldown-runtime-BGT596CS.cjs");
-const require_proc = require("./proc-hB8N9WjN.cjs");
-const require_lease = require("./lease-HBD4CmBx.cjs");
-const require_atomic = require("./atomic-C3shKdH9.cjs");
-let node_path = require("node:path");
+const require_rolldown_runtime = require("./rolldown-runtime-15335311.cjs");
 let node_fs = require("node:fs");
+let node_path = require("node:path");
+const require_atomic = require("./atomic-8b895d4d.cjs");
+const require_lease = require("./lease-ff3a55d9.cjs");
 let node_crypto = require("node:crypto");
-//#region src/state/meta.ts
+const require_proc = require("./proc-ca81acc0.cjs");
+// src/state/meta.ts
 function sha256(content) {
 	return (0, node_crypto.createHash)("sha256").update(content).digest("hex");
 }
@@ -76,17 +76,10 @@ function metaMatches(path, meta) {
 	const now = captureMeta(path);
 	return now.type === meta.type && now.sha256 === meta.sha256 && now.symlinkTarget === meta.symlinkTarget;
 }
-//#endregion
-//#region src/state/journal.ts
+// src/state/journal.ts
 var journal_exports = /* @__PURE__ */ require_rolldown_runtime.__exportAll({
 	hasJournals: () => hasJournals,
-	journalPath: () => journalPath,
-	listJournals: () => listJournals,
-	mutateFile: () => mutateFile,
-	readJournal: () => readJournal,
-	recoverDeadJournals: () => recoverDeadJournals,
-	recoverForeignJournal: () => recoverForeignJournal,
-	recoverJournal: () => recoverJournal
+	recoverDeadJournals: () => recoverDeadJournals
 });
 function journalPath(journalDir, id) {
 	return (0, node_path.join)(journalDir, `${id}.json`);
@@ -225,7 +218,6 @@ function recoverForeignJournal(journalDir, id, confirmedMachineId) {
 	recoverJournal(journalDir, journal, report);
 	return report;
 }
-//#endregion
 Object.defineProperty(exports, "MISSING", {
 	enumerable: true,
 	get: function() {

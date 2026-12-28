@@ -1,1404 +1,12 @@
-const require_rolldown_runtime = require("./rolldown-runtime-BGT596CS.cjs");
-//#region ../../node_modules/.pnpm/semver@7.8.5/node_modules/semver/internal/constants.js
-var require_constants = /* @__PURE__ */ require_rolldown_runtime.__commonJSMin(((exports, module) => {
-	module.exports = {
-		MAX_LENGTH: 256,
-		MAX_SAFE_COMPONENT_LENGTH: 16,
-		MAX_SAFE_BUILD_LENGTH: 250,
-		MAX_SAFE_INTEGER: Number.MAX_SAFE_INTEGER || 
-		/* istanbul ignore next */ 9007199254740991,
-		RELEASE_TYPES: [
-			"major",
-			"premajor",
-			"minor",
-			"preminor",
-			"patch",
-			"prepatch",
-			"prerelease"
-		],
-		SEMVER_SPEC_VERSION: "2.0.0",
-		FLAG_INCLUDE_PRERELEASE: 1,
-		FLAG_LOOSE: 2
-	};
-}));
-//#endregion
-//#region ../../node_modules/.pnpm/semver@7.8.5/node_modules/semver/internal/debug.js
-var require_debug = /* @__PURE__ */ require_rolldown_runtime.__commonJSMin(((exports, module) => {
-	module.exports = typeof process === "object" && process.env && process.env.NODE_DEBUG && /\bsemver\b/i.test(process.env.NODE_DEBUG) ? (...args) => console.error("SEMVER", ...args) : () => {};
-}));
-//#endregion
-//#region ../../node_modules/.pnpm/semver@7.8.5/node_modules/semver/internal/re.js
-var require_re = /* @__PURE__ */ require_rolldown_runtime.__commonJSMin(((exports, module) => {
-	const { MAX_SAFE_COMPONENT_LENGTH, MAX_SAFE_BUILD_LENGTH, MAX_LENGTH } = require_constants();
-	const debug = require_debug();
-	exports = module.exports = {};
-	const re = exports.re = [];
-	const safeRe = exports.safeRe = [];
-	const src = exports.src = [];
-	const safeSrc = exports.safeSrc = [];
-	const t = exports.t = {};
-	let R = 0;
-	const LETTERDASHNUMBER = "[a-zA-Z0-9-]";
-	const safeRegexReplacements = [
-		["\\s", 1],
-		["\\d", MAX_LENGTH],
-		[LETTERDASHNUMBER, MAX_SAFE_BUILD_LENGTH]
-	];
-	const makeSafeRegex = (value) => {
-		for (const [token, max] of safeRegexReplacements) value = value.split(`${token}*`).join(`${token}{0,${max}}`).split(`${token}+`).join(`${token}{1,${max}}`);
-		return value;
-	};
-	const createToken = (name, value, isGlobal) => {
-		const safe = makeSafeRegex(value);
-		const index = R++;
-		debug(name, index, value);
-		t[name] = index;
-		src[index] = value;
-		safeSrc[index] = safe;
-		re[index] = new RegExp(value, isGlobal ? "g" : void 0);
-		safeRe[index] = new RegExp(safe, isGlobal ? "g" : void 0);
-	};
-	createToken("NUMERICIDENTIFIER", "0|[1-9]\\d*");
-	createToken("NUMERICIDENTIFIERLOOSE", "\\d+");
-	createToken("NONNUMERICIDENTIFIER", `\\d*[a-zA-Z-]${LETTERDASHNUMBER}*`);
-	createToken("MAINVERSION", `(${src[t.NUMERICIDENTIFIER]})\\.(${src[t.NUMERICIDENTIFIER]})\\.(${src[t.NUMERICIDENTIFIER]})`);
-	createToken("MAINVERSIONLOOSE", `(${src[t.NUMERICIDENTIFIERLOOSE]})\\.(${src[t.NUMERICIDENTIFIERLOOSE]})\\.(${src[t.NUMERICIDENTIFIERLOOSE]})`);
-	createToken("PRERELEASEIDENTIFIER", `(?:${src[t.NONNUMERICIDENTIFIER]}|${src[t.NUMERICIDENTIFIER]})`);
-	createToken("PRERELEASEIDENTIFIERLOOSE", `(?:${src[t.NONNUMERICIDENTIFIER]}|${src[t.NUMERICIDENTIFIERLOOSE]})`);
-	createToken("PRERELEASE", `(?:-(${src[t.PRERELEASEIDENTIFIER]}(?:\\.${src[t.PRERELEASEIDENTIFIER]})*))`);
-	createToken("PRERELEASELOOSE", `(?:-?(${src[t.PRERELEASEIDENTIFIERLOOSE]}(?:\\.${src[t.PRERELEASEIDENTIFIERLOOSE]})*))`);
-	createToken("BUILDIDENTIFIER", `${LETTERDASHNUMBER}+`);
-	createToken("BUILD", `(?:\\+(${src[t.BUILDIDENTIFIER]}(?:\\.${src[t.BUILDIDENTIFIER]})*))`);
-	createToken("FULLPLAIN", `v?${src[t.MAINVERSION]}${src[t.PRERELEASE]}?${src[t.BUILD]}?`);
-	createToken("FULL", `^${src[t.FULLPLAIN]}$`);
-	createToken("LOOSEPLAIN", `[v=\\s]*${src[t.MAINVERSIONLOOSE]}${src[t.PRERELEASELOOSE]}?${src[t.BUILD]}?`);
-	createToken("LOOSE", `^${src[t.LOOSEPLAIN]}$`);
-	createToken("GTLT", "((?:<|>)?=?)");
-	createToken("XRANGEIDENTIFIERLOOSE", `${src[t.NUMERICIDENTIFIERLOOSE]}|x|X|\\*`);
-	createToken("XRANGEIDENTIFIER", `${src[t.NUMERICIDENTIFIER]}|x|X|\\*`);
-	createToken("XRANGEPLAIN", `[v=\\s]*(${src[t.XRANGEIDENTIFIER]})(?:\\.(${src[t.XRANGEIDENTIFIER]})(?:\\.(${src[t.XRANGEIDENTIFIER]})(?:${src[t.PRERELEASE]})?${src[t.BUILD]}?)?)?`);
-	createToken("XRANGEPLAINLOOSE", `[v=\\s]*(${src[t.XRANGEIDENTIFIERLOOSE]})(?:\\.(${src[t.XRANGEIDENTIFIERLOOSE]})(?:\\.(${src[t.XRANGEIDENTIFIERLOOSE]})(?:${src[t.PRERELEASELOOSE]})?${src[t.BUILD]}?)?)?`);
-	createToken("XRANGE", `^${src[t.GTLT]}\\s*${src[t.XRANGEPLAIN]}$`);
-	createToken("XRANGELOOSE", `^${src[t.GTLT]}\\s*${src[t.XRANGEPLAINLOOSE]}$`);
-	createToken("COERCEPLAIN", `(^|[^\\d])(\\d{1,${MAX_SAFE_COMPONENT_LENGTH}})(?:\\.(\\d{1,${MAX_SAFE_COMPONENT_LENGTH}}))?(?:\\.(\\d{1,${MAX_SAFE_COMPONENT_LENGTH}}))?`);
-	createToken("COERCE", `${src[t.COERCEPLAIN]}(?:$|[^\\d])`);
-	createToken("COERCEFULL", src[t.COERCEPLAIN] + `(?:${src[t.PRERELEASE]})?(?:${src[t.BUILD]})?(?:$|[^\\d])`);
-	createToken("COERCERTL", src[t.COERCE], true);
-	createToken("COERCERTLFULL", src[t.COERCEFULL], true);
-	createToken("LONETILDE", "(?:~>?)");
-	createToken("TILDETRIM", `(\\s*)${src[t.LONETILDE]}\\s+`, true);
-	exports.tildeTrimReplace = "$1~";
-	createToken("TILDE", `^${src[t.LONETILDE]}${src[t.XRANGEPLAIN]}$`);
-	createToken("TILDELOOSE", `^${src[t.LONETILDE]}${src[t.XRANGEPLAINLOOSE]}$`);
-	createToken("LONECARET", "(?:\\^)");
-	createToken("CARETTRIM", `(\\s*)${src[t.LONECARET]}\\s+`, true);
-	exports.caretTrimReplace = "$1^";
-	createToken("CARET", `^${src[t.LONECARET]}${src[t.XRANGEPLAIN]}$`);
-	createToken("CARETLOOSE", `^${src[t.LONECARET]}${src[t.XRANGEPLAINLOOSE]}$`);
-	createToken("COMPARATORLOOSE", `^${src[t.GTLT]}\\s*(${src[t.LOOSEPLAIN]})$|^$`);
-	createToken("COMPARATOR", `^${src[t.GTLT]}\\s*(${src[t.FULLPLAIN]})$|^$`);
-	createToken("COMPARATORTRIM", `(\\s*)${src[t.GTLT]}\\s*(${src[t.LOOSEPLAIN]}|${src[t.XRANGEPLAIN]})`, true);
-	exports.comparatorTrimReplace = "$1$2$3";
-	createToken("HYPHENRANGE", `^\\s*(${src[t.XRANGEPLAIN]})\\s+-\\s+(${src[t.XRANGEPLAIN]})\\s*$`);
-	createToken("HYPHENRANGELOOSE", `^\\s*(${src[t.XRANGEPLAINLOOSE]})\\s+-\\s+(${src[t.XRANGEPLAINLOOSE]})\\s*$`);
-	createToken("STAR", "(<|>)?=?\\s*\\*");
-	createToken("GTE0", "^\\s*>=\\s*0\\.0\\.0\\s*$");
-	createToken("GTE0PRE", "^\\s*>=\\s*0\\.0\\.0-0\\s*$");
-}));
-//#endregion
-//#region ../../node_modules/.pnpm/semver@7.8.5/node_modules/semver/internal/parse-options.js
-var require_parse_options = /* @__PURE__ */ require_rolldown_runtime.__commonJSMin(((exports, module) => {
-	const looseOption = Object.freeze({ loose: true });
-	const emptyOpts = Object.freeze({});
-	const parseOptions = (options) => {
-		if (!options) return emptyOpts;
-		if (typeof options !== "object") return looseOption;
-		return options;
-	};
-	module.exports = parseOptions;
-}));
-//#endregion
-//#region ../../node_modules/.pnpm/semver@7.8.5/node_modules/semver/internal/identifiers.js
-var require_identifiers = /* @__PURE__ */ require_rolldown_runtime.__commonJSMin(((exports, module) => {
-	const numeric = /^[0-9]+$/;
-	const compareIdentifiers = (a, b) => {
-		if (typeof a === "number" && typeof b === "number") return a === b ? 0 : a < b ? -1 : 1;
-		const anum = numeric.test(a);
-		const bnum = numeric.test(b);
-		if (anum && bnum) {
-			a = +a;
-			b = +b;
-		}
-		return a === b ? 0 : anum && !bnum ? -1 : bnum && !anum ? 1 : a < b ? -1 : 1;
-	};
-	const rcompareIdentifiers = (a, b) => compareIdentifiers(b, a);
-	module.exports = {
-		compareIdentifiers,
-		rcompareIdentifiers
-	};
-}));
-//#endregion
-//#region ../../node_modules/.pnpm/semver@7.8.5/node_modules/semver/classes/semver.js
-var require_semver$1 = /* @__PURE__ */ require_rolldown_runtime.__commonJSMin(((exports, module) => {
-	const debug = require_debug();
-	const { MAX_LENGTH, MAX_SAFE_INTEGER } = require_constants();
-	const { safeRe: re, t } = require_re();
-	const parseOptions = require_parse_options();
-	const { compareIdentifiers } = require_identifiers();
-	const isPrereleaseIdentifier = (prerelease, identifier) => {
-		const identifiers = identifier.split(".");
-		if (identifiers.length > prerelease.length) return false;
-		for (let i = 0; i < identifiers.length; i++) if (compareIdentifiers(prerelease[i], identifiers[i]) !== 0) return false;
-		return true;
-	};
-	module.exports = class SemVer {
-		constructor(version, options) {
-			options = parseOptions(options);
-			if (version instanceof SemVer) {
-				if (version.loose === !!options.loose && version.includePrerelease === !!options.includePrerelease) return version;
-				else version = version.version;
-			} else if (typeof version !== "string") throw new TypeError(`Invalid version. Must be a string. Got type "${typeof version}".`);
-			if (version.length > MAX_LENGTH) throw new TypeError(`version is longer than ${MAX_LENGTH} characters`);
-			debug("SemVer", version, options);
-			this.options = options;
-			this.loose = !!options.loose;
-			this.includePrerelease = !!options.includePrerelease;
-			const m = version.trim().match(options.loose ? re[t.LOOSE] : re[t.FULL]);
-			if (!m) throw new TypeError(`Invalid Version: ${version}`);
-			this.raw = version;
-			this.major = +m[1];
-			this.minor = +m[2];
-			this.patch = +m[3];
-			if (this.major > MAX_SAFE_INTEGER || this.major < 0) throw new TypeError("Invalid major version");
-			if (this.minor > MAX_SAFE_INTEGER || this.minor < 0) throw new TypeError("Invalid minor version");
-			if (this.patch > MAX_SAFE_INTEGER || this.patch < 0) throw new TypeError("Invalid patch version");
-			if (!m[4]) this.prerelease = [];
-			else this.prerelease = m[4].split(".").map((id) => {
-				if (/^[0-9]+$/.test(id)) {
-					const num = +id;
-					if (num >= 0 && num < MAX_SAFE_INTEGER) return num;
-				}
-				return id;
-			});
-			this.build = m[5] ? m[5].split(".") : [];
-			this.format();
-		}
-		format() {
-			this.version = `${this.major}.${this.minor}.${this.patch}`;
-			if (this.prerelease.length) this.version += `-${this.prerelease.join(".")}`;
-			return this.version;
-		}
-		toString() {
-			return this.version;
-		}
-		compare(other) {
-			debug("SemVer.compare", this.version, this.options, other);
-			if (!(other instanceof SemVer)) {
-				if (typeof other === "string" && other === this.version) return 0;
-				other = new SemVer(other, this.options);
-			}
-			if (other.version === this.version) return 0;
-			return this.compareMain(other) || this.comparePre(other);
-		}
-		compareMain(other) {
-			if (!(other instanceof SemVer)) other = new SemVer(other, this.options);
-			if (this.major < other.major) return -1;
-			if (this.major > other.major) return 1;
-			if (this.minor < other.minor) return -1;
-			if (this.minor > other.minor) return 1;
-			if (this.patch < other.patch) return -1;
-			if (this.patch > other.patch) return 1;
-			return 0;
-		}
-		comparePre(other) {
-			if (!(other instanceof SemVer)) other = new SemVer(other, this.options);
-			if (this.prerelease.length && !other.prerelease.length) return -1;
-			else if (!this.prerelease.length && other.prerelease.length) return 1;
-			else if (!this.prerelease.length && !other.prerelease.length) return 0;
-			let i = 0;
-			do {
-				const a = this.prerelease[i];
-				const b = other.prerelease[i];
-				debug("prerelease compare", i, a, b);
-				if (a === void 0 && b === void 0) return 0;
-				else if (b === void 0) return 1;
-				else if (a === void 0) return -1;
-				else if (a === b) continue;
-				else return compareIdentifiers(a, b);
-			} while (++i);
-		}
-		compareBuild(other) {
-			if (!(other instanceof SemVer)) other = new SemVer(other, this.options);
-			let i = 0;
-			do {
-				const a = this.build[i];
-				const b = other.build[i];
-				debug("build compare", i, a, b);
-				if (a === void 0 && b === void 0) return 0;
-				else if (b === void 0) return 1;
-				else if (a === void 0) return -1;
-				else if (a === b) continue;
-				else return compareIdentifiers(a, b);
-			} while (++i);
-		}
-		inc(release, identifier, identifierBase) {
-			if (release.startsWith("pre")) {
-				if (!identifier && identifierBase === false) throw new Error("invalid increment argument: identifier is empty");
-				if (identifier) {
-					const match = `-${identifier}`.match(this.options.loose ? re[t.PRERELEASELOOSE] : re[t.PRERELEASE]);
-					if (!match || match[1] !== identifier) throw new Error(`invalid identifier: ${identifier}`);
-				}
-			}
-			switch (release) {
-				case "premajor":
-					this.prerelease.length = 0;
-					this.patch = 0;
-					this.minor = 0;
-					this.major++;
-					this.inc("pre", identifier, identifierBase);
-					break;
-				case "preminor":
-					this.prerelease.length = 0;
-					this.patch = 0;
-					this.minor++;
-					this.inc("pre", identifier, identifierBase);
-					break;
-				case "prepatch":
-					this.prerelease.length = 0;
-					this.inc("patch", identifier, identifierBase);
-					this.inc("pre", identifier, identifierBase);
-					break;
-				case "prerelease":
-					if (this.prerelease.length === 0) this.inc("patch", identifier, identifierBase);
-					this.inc("pre", identifier, identifierBase);
-					break;
-				case "release":
-					if (this.prerelease.length === 0) throw new Error(`version ${this.raw} is not a prerelease`);
-					this.prerelease.length = 0;
-					break;
-				case "major":
-					if (this.minor !== 0 || this.patch !== 0 || this.prerelease.length === 0) this.major++;
-					this.minor = 0;
-					this.patch = 0;
-					this.prerelease = [];
-					break;
-				case "minor":
-					if (this.patch !== 0 || this.prerelease.length === 0) this.minor++;
-					this.patch = 0;
-					this.prerelease = [];
-					break;
-				case "patch":
-					if (this.prerelease.length === 0) this.patch++;
-					this.prerelease = [];
-					break;
-				case "pre": {
-					const base = Number(identifierBase) ? 1 : 0;
-					if (this.prerelease.length === 0) this.prerelease = [base];
-					else {
-						let i = this.prerelease.length;
-						while (--i >= 0) if (typeof this.prerelease[i] === "number") {
-							this.prerelease[i]++;
-							i = -2;
-						}
-						if (i === -1) {
-							if (identifier === this.prerelease.join(".") && identifierBase === false) throw new Error("invalid increment argument: identifier already exists");
-							this.prerelease.push(base);
-						}
-					}
-					if (identifier) {
-						let prerelease = [identifier, base];
-						if (identifierBase === false) prerelease = [identifier];
-						if (isPrereleaseIdentifier(this.prerelease, identifier)) {
-							const prereleaseBase = this.prerelease[identifier.split(".").length];
-							if (isNaN(prereleaseBase)) this.prerelease = prerelease;
-						} else this.prerelease = prerelease;
-					}
-					break;
-				}
-				default: throw new Error(`invalid increment argument: ${release}`);
-			}
-			this.raw = this.format();
-			if (this.build.length) this.raw += `+${this.build.join(".")}`;
-			return this;
-		}
-	};
-}));
-//#endregion
-//#region ../../node_modules/.pnpm/semver@7.8.5/node_modules/semver/functions/parse.js
-var require_parse = /* @__PURE__ */ require_rolldown_runtime.__commonJSMin(((exports, module) => {
-	const SemVer = require_semver$1();
-	const parse = (version, options, throwErrors = false) => {
-		if (version instanceof SemVer) return version;
-		try {
-			return new SemVer(version, options);
-		} catch (er) {
-			if (!throwErrors) return null;
-			throw er;
-		}
-	};
-	module.exports = parse;
-}));
-//#endregion
-//#region ../../node_modules/.pnpm/semver@7.8.5/node_modules/semver/functions/valid.js
-var require_valid$1 = /* @__PURE__ */ require_rolldown_runtime.__commonJSMin(((exports, module) => {
-	const parse = require_parse();
-	const valid = (version, options) => {
-		const v = parse(version, options);
-		return v ? v.version : null;
-	};
-	module.exports = valid;
-}));
-//#endregion
-//#region ../../node_modules/.pnpm/semver@7.8.5/node_modules/semver/functions/clean.js
-var require_clean = /* @__PURE__ */ require_rolldown_runtime.__commonJSMin(((exports, module) => {
-	const parse = require_parse();
-	const clean = (version, options) => {
-		const s = parse(version.trim().replace(/^[=v]+/, ""), options);
-		return s ? s.version : null;
-	};
-	module.exports = clean;
-}));
-//#endregion
-//#region ../../node_modules/.pnpm/semver@7.8.5/node_modules/semver/functions/inc.js
-var require_inc = /* @__PURE__ */ require_rolldown_runtime.__commonJSMin(((exports, module) => {
-	const SemVer = require_semver$1();
-	const inc = (version, release, options, identifier, identifierBase) => {
-		if (typeof options === "string") {
-			identifierBase = identifier;
-			identifier = options;
-			options = void 0;
-		}
-		try {
-			return new SemVer(version instanceof SemVer ? version.version : version, options).inc(release, identifier, identifierBase).version;
-		} catch (er) {
-			return null;
-		}
-	};
-	module.exports = inc;
-}));
-//#endregion
-//#region ../../node_modules/.pnpm/semver@7.8.5/node_modules/semver/functions/diff.js
-var require_diff = /* @__PURE__ */ require_rolldown_runtime.__commonJSMin(((exports, module) => {
-	const parse = require_parse();
-	const diff = (version1, version2) => {
-		const v1 = parse(version1, null, true);
-		const v2 = parse(version2, null, true);
-		const comparison = v1.compare(v2);
-		if (comparison === 0) return null;
-		const v1Higher = comparison > 0;
-		const highVersion = v1Higher ? v1 : v2;
-		const lowVersion = v1Higher ? v2 : v1;
-		const highHasPre = !!highVersion.prerelease.length;
-		if (!!lowVersion.prerelease.length && !highHasPre) {
-			if (!lowVersion.patch && !lowVersion.minor) return "major";
-			if (lowVersion.compareMain(highVersion) === 0) {
-				if (lowVersion.minor && !lowVersion.patch) return "minor";
-				return "patch";
-			}
-		}
-		const prefix = highHasPre ? "pre" : "";
-		if (v1.major !== v2.major) return prefix + "major";
-		if (v1.minor !== v2.minor) return prefix + "minor";
-		if (v1.patch !== v2.patch) return prefix + "patch";
-		return "prerelease";
-	};
-	module.exports = diff;
-}));
-//#endregion
-//#region ../../node_modules/.pnpm/semver@7.8.5/node_modules/semver/functions/major.js
-var require_major = /* @__PURE__ */ require_rolldown_runtime.__commonJSMin(((exports, module) => {
-	const SemVer = require_semver$1();
-	const major = (a, loose) => new SemVer(a, loose).major;
-	module.exports = major;
-}));
-//#endregion
-//#region ../../node_modules/.pnpm/semver@7.8.5/node_modules/semver/functions/minor.js
-var require_minor = /* @__PURE__ */ require_rolldown_runtime.__commonJSMin(((exports, module) => {
-	const SemVer = require_semver$1();
-	const minor = (a, loose) => new SemVer(a, loose).minor;
-	module.exports = minor;
-}));
-//#endregion
-//#region ../../node_modules/.pnpm/semver@7.8.5/node_modules/semver/functions/patch.js
-var require_patch = /* @__PURE__ */ require_rolldown_runtime.__commonJSMin(((exports, module) => {
-	const SemVer = require_semver$1();
-	const patch = (a, loose) => new SemVer(a, loose).patch;
-	module.exports = patch;
-}));
-//#endregion
-//#region ../../node_modules/.pnpm/semver@7.8.5/node_modules/semver/functions/prerelease.js
-var require_prerelease = /* @__PURE__ */ require_rolldown_runtime.__commonJSMin(((exports, module) => {
-	const parse = require_parse();
-	const prerelease = (version, options) => {
-		const parsed = parse(version, options);
-		return parsed && parsed.prerelease.length ? parsed.prerelease : null;
-	};
-	module.exports = prerelease;
-}));
-//#endregion
-//#region ../../node_modules/.pnpm/semver@7.8.5/node_modules/semver/functions/compare.js
-var require_compare = /* @__PURE__ */ require_rolldown_runtime.__commonJSMin(((exports, module) => {
-	const SemVer = require_semver$1();
-	const compare = (a, b, loose) => new SemVer(a, loose).compare(new SemVer(b, loose));
-	module.exports = compare;
-}));
-//#endregion
-//#region ../../node_modules/.pnpm/semver@7.8.5/node_modules/semver/functions/rcompare.js
-var require_rcompare = /* @__PURE__ */ require_rolldown_runtime.__commonJSMin(((exports, module) => {
-	const compare = require_compare();
-	const rcompare = (a, b, loose) => compare(b, a, loose);
-	module.exports = rcompare;
-}));
-//#endregion
-//#region ../../node_modules/.pnpm/semver@7.8.5/node_modules/semver/functions/compare-loose.js
-var require_compare_loose = /* @__PURE__ */ require_rolldown_runtime.__commonJSMin(((exports, module) => {
-	const compare = require_compare();
-	const compareLoose = (a, b) => compare(a, b, true);
-	module.exports = compareLoose;
-}));
-//#endregion
-//#region ../../node_modules/.pnpm/semver@7.8.5/node_modules/semver/functions/compare-build.js
-var require_compare_build = /* @__PURE__ */ require_rolldown_runtime.__commonJSMin(((exports, module) => {
-	const SemVer = require_semver$1();
-	const compareBuild = (a, b, loose) => {
-		const versionA = new SemVer(a, loose);
-		const versionB = new SemVer(b, loose);
-		return versionA.compare(versionB) || versionA.compareBuild(versionB);
-	};
-	module.exports = compareBuild;
-}));
-//#endregion
-//#region ../../node_modules/.pnpm/semver@7.8.5/node_modules/semver/functions/sort.js
-var require_sort = /* @__PURE__ */ require_rolldown_runtime.__commonJSMin(((exports, module) => {
-	const compareBuild = require_compare_build();
-	const sort = (list, loose) => list.sort((a, b) => compareBuild(a, b, loose));
-	module.exports = sort;
-}));
-//#endregion
-//#region ../../node_modules/.pnpm/semver@7.8.5/node_modules/semver/functions/rsort.js
-var require_rsort = /* @__PURE__ */ require_rolldown_runtime.__commonJSMin(((exports, module) => {
-	const compareBuild = require_compare_build();
-	const rsort = (list, loose) => list.sort((a, b) => compareBuild(b, a, loose));
-	module.exports = rsort;
-}));
-//#endregion
-//#region ../../node_modules/.pnpm/semver@7.8.5/node_modules/semver/functions/gt.js
-var require_gt = /* @__PURE__ */ require_rolldown_runtime.__commonJSMin(((exports, module) => {
-	const compare = require_compare();
-	const gt = (a, b, loose) => compare(a, b, loose) > 0;
-	module.exports = gt;
-}));
-//#endregion
-//#region ../../node_modules/.pnpm/semver@7.8.5/node_modules/semver/functions/lt.js
-var require_lt = /* @__PURE__ */ require_rolldown_runtime.__commonJSMin(((exports, module) => {
-	const compare = require_compare();
-	const lt = (a, b, loose) => compare(a, b, loose) < 0;
-	module.exports = lt;
-}));
-//#endregion
-//#region ../../node_modules/.pnpm/semver@7.8.5/node_modules/semver/functions/eq.js
-var require_eq = /* @__PURE__ */ require_rolldown_runtime.__commonJSMin(((exports, module) => {
-	const compare = require_compare();
-	const eq = (a, b, loose) => compare(a, b, loose) === 0;
-	module.exports = eq;
-}));
-//#endregion
-//#region ../../node_modules/.pnpm/semver@7.8.5/node_modules/semver/functions/neq.js
-var require_neq = /* @__PURE__ */ require_rolldown_runtime.__commonJSMin(((exports, module) => {
-	const compare = require_compare();
-	const neq = (a, b, loose) => compare(a, b, loose) !== 0;
-	module.exports = neq;
-}));
-//#endregion
-//#region ../../node_modules/.pnpm/semver@7.8.5/node_modules/semver/functions/gte.js
-var require_gte = /* @__PURE__ */ require_rolldown_runtime.__commonJSMin(((exports, module) => {
-	const compare = require_compare();
-	const gte = (a, b, loose) => compare(a, b, loose) >= 0;
-	module.exports = gte;
-}));
-//#endregion
-//#region ../../node_modules/.pnpm/semver@7.8.5/node_modules/semver/functions/lte.js
-var require_lte = /* @__PURE__ */ require_rolldown_runtime.__commonJSMin(((exports, module) => {
-	const compare = require_compare();
-	const lte = (a, b, loose) => compare(a, b, loose) <= 0;
-	module.exports = lte;
-}));
-//#endregion
-//#region ../../node_modules/.pnpm/semver@7.8.5/node_modules/semver/functions/cmp.js
-var require_cmp = /* @__PURE__ */ require_rolldown_runtime.__commonJSMin(((exports, module) => {
-	const eq = require_eq();
-	const neq = require_neq();
-	const gt = require_gt();
-	const gte = require_gte();
-	const lt = require_lt();
-	const lte = require_lte();
-	const cmp = (a, op, b, loose) => {
-		switch (op) {
-			case "===":
-				if (typeof a === "object") a = a.version;
-				if (typeof b === "object") b = b.version;
-				return a === b;
-			case "!==":
-				if (typeof a === "object") a = a.version;
-				if (typeof b === "object") b = b.version;
-				return a !== b;
-			case "":
-			case "=":
-			case "==": return eq(a, b, loose);
-			case "!=": return neq(a, b, loose);
-			case ">": return gt(a, b, loose);
-			case ">=": return gte(a, b, loose);
-			case "<": return lt(a, b, loose);
-			case "<=": return lte(a, b, loose);
-			default: throw new TypeError(`Invalid operator: ${op}`);
-		}
-	};
-	module.exports = cmp;
-}));
-//#endregion
-//#region ../../node_modules/.pnpm/semver@7.8.5/node_modules/semver/functions/coerce.js
-var require_coerce = /* @__PURE__ */ require_rolldown_runtime.__commonJSMin(((exports, module) => {
-	const SemVer = require_semver$1();
-	const parse = require_parse();
-	const { safeRe: re, t } = require_re();
-	const coerce = (version, options) => {
-		if (version instanceof SemVer) return version;
-		if (typeof version === "number") version = String(version);
-		if (typeof version !== "string") return null;
-		options = options || {};
-		let match = null;
-		if (!options.rtl) match = version.match(options.includePrerelease ? re[t.COERCEFULL] : re[t.COERCE]);
-		else {
-			const coerceRtlRegex = options.includePrerelease ? re[t.COERCERTLFULL] : re[t.COERCERTL];
-			let next;
-			while ((next = coerceRtlRegex.exec(version)) && (!match || match.index + match[0].length !== version.length)) {
-				if (!match || next.index + next[0].length !== match.index + match[0].length) match = next;
-				coerceRtlRegex.lastIndex = next.index + next[1].length + next[2].length;
-			}
-			coerceRtlRegex.lastIndex = -1;
-		}
-		if (match === null) return null;
-		const major = match[2];
-		const minor = match[3] || "0";
-		const patch = match[4] || "0";
-		const prerelease = options.includePrerelease && match[5] ? `-${match[5]}` : "";
-		const build = options.includePrerelease && match[6] ? `+${match[6]}` : "";
-		return parse(`${major}.${minor}.${patch}${prerelease}${build}`, options);
-	};
-	module.exports = coerce;
-}));
-//#endregion
-//#region ../../node_modules/.pnpm/semver@7.8.5/node_modules/semver/functions/truncate.js
-var require_truncate = /* @__PURE__ */ require_rolldown_runtime.__commonJSMin(((exports, module) => {
-	const parse = require_parse();
-	const constants = require_constants();
-	const SemVer = require_semver$1();
-	const truncate = (version, truncation, options) => {
-		if (!constants.RELEASE_TYPES.includes(truncation)) return null;
-		const clonedVersion = cloneInputVersion(version, options);
-		return clonedVersion && doTruncation(clonedVersion, truncation);
-	};
-	const cloneInputVersion = (version, options) => {
-		const versionStringToParse = version instanceof SemVer ? version.version : version;
-		return parse(versionStringToParse, options);
-	};
-	const doTruncation = (version, truncation) => {
-		if (isPrerelease(truncation)) return version.version;
-		version.prerelease = [];
-		switch (truncation) {
-			case "major":
-				version.minor = 0;
-				version.patch = 0;
-				break;
-			case "minor": version.patch = 0;
-		}
-		return version.format();
-	};
-	const isPrerelease = (type) => {
-		return type.startsWith("pre");
-	};
-	module.exports = truncate;
-}));
-//#endregion
-//#region ../../node_modules/.pnpm/semver@7.8.5/node_modules/semver/internal/lrucache.js
-var require_lrucache = /* @__PURE__ */ require_rolldown_runtime.__commonJSMin(((exports, module) => {
-	var LRUCache = class {
-		constructor() {
-			this.max = 1e3;
-			this.map = /* @__PURE__ */ new Map();
-		}
-		get(key) {
-			const value = this.map.get(key);
-			if (value === void 0) return;
-			else {
-				this.map.delete(key);
-				this.map.set(key, value);
-				return value;
-			}
-		}
-		delete(key) {
-			return this.map.delete(key);
-		}
-		set(key, value) {
-			if (!this.delete(key) && value !== void 0) {
-				if (this.map.size >= this.max) {
-					const firstKey = this.map.keys().next().value;
-					this.delete(firstKey);
-				}
-				this.map.set(key, value);
-			}
-			return this;
-		}
-	};
-	module.exports = LRUCache;
-}));
-//#endregion
-//#region ../../node_modules/.pnpm/semver@7.8.5/node_modules/semver/classes/range.js
-var require_range = /* @__PURE__ */ require_rolldown_runtime.__commonJSMin(((exports, module) => {
-	const SPACE_CHARACTERS = /\s+/g;
-	module.exports = class Range {
-		constructor(range, options) {
-			options = parseOptions(options);
-			if (range instanceof Range) {
-				if (range.loose === !!options.loose && range.includePrerelease === !!options.includePrerelease) return range;
-				else return new Range(range.raw, options);
-			}
-			if (range instanceof Comparator) {
-				this.raw = range.value;
-				this.set = [[range]];
-				this.formatted = void 0;
-				return this;
-			}
-			this.options = options;
-			this.loose = !!options.loose;
-			this.includePrerelease = !!options.includePrerelease;
-			this.raw = range.trim().replace(SPACE_CHARACTERS, " ");
-			this.set = this.raw.split("||").map((r) => this.parseRange(r.trim())).filter((c) => c.length);
-			if (!this.set.length) throw new TypeError(`Invalid SemVer Range: ${this.raw}`);
-			if (this.set.length > 1) {
-				const first = this.set[0];
-				this.set = this.set.filter((c) => !isNullSet(c[0]));
-				if (this.set.length === 0) this.set = [first];
-				else if (this.set.length > 1) {
-					for (const c of this.set) if (c.length === 1 && isAny(c[0])) {
-						this.set = [c];
-						break;
-					}
-				}
-			}
-			this.formatted = void 0;
-		}
-		get range() {
-			if (this.formatted === void 0) {
-				this.formatted = "";
-				for (let i = 0; i < this.set.length; i++) {
-					if (i > 0) this.formatted += "||";
-					const comps = this.set[i];
-					for (let k = 0; k < comps.length; k++) {
-						if (k > 0) this.formatted += " ";
-						this.formatted += comps[k].toString().trim();
-					}
-				}
-			}
-			return this.formatted;
-		}
-		format() {
-			return this.range;
-		}
-		toString() {
-			return this.range;
-		}
-		parseRange(range) {
-			range = range.replace(BUILDSTRIPRE, "");
-			const memoKey = ((this.options.includePrerelease && FLAG_INCLUDE_PRERELEASE) | (this.options.loose && FLAG_LOOSE)) + ":" + range;
-			const cached = cache.get(memoKey);
-			if (cached) return cached;
-			const loose = this.options.loose;
-			const hr = loose ? re[t.HYPHENRANGELOOSE] : re[t.HYPHENRANGE];
-			range = range.replace(hr, hyphenReplace(this.options.includePrerelease));
-			debug("hyphen replace", range);
-			range = range.replace(re[t.COMPARATORTRIM], comparatorTrimReplace);
-			debug("comparator trim", range);
-			range = range.replace(re[t.TILDETRIM], tildeTrimReplace);
-			debug("tilde trim", range);
-			range = range.replace(re[t.CARETTRIM], caretTrimReplace);
-			debug("caret trim", range);
-			let rangeList = range.split(" ").map((comp) => parseComparator(comp, this.options)).join(" ").split(/\s+/).map((comp) => replaceGTE0(comp, this.options));
-			if (loose) rangeList = rangeList.filter((comp) => {
-				debug("loose invalid filter", comp, this.options);
-				return !!comp.match(re[t.COMPARATORLOOSE]);
-			});
-			debug("range list", rangeList);
-			const rangeMap = /* @__PURE__ */ new Map();
-			const comparators = rangeList.map((comp) => new Comparator(comp, this.options));
-			for (const comp of comparators) {
-				if (isNullSet(comp)) return [comp];
-				rangeMap.set(comp.value, comp);
-			}
-			if (rangeMap.size > 1 && rangeMap.has("")) rangeMap.delete("");
-			const result = [...rangeMap.values()];
-			cache.set(memoKey, result);
-			return result;
-		}
-		intersects(range, options) {
-			if (!(range instanceof Range)) throw new TypeError("a Range is required");
-			return this.set.some((thisComparators) => {
-				return isSatisfiable(thisComparators, options) && range.set.some((rangeComparators) => {
-					return isSatisfiable(rangeComparators, options) && thisComparators.every((thisComparator) => {
-						return rangeComparators.every((rangeComparator) => {
-							return thisComparator.intersects(rangeComparator, options);
-						});
-					});
-				});
-			});
-		}
-		test(version) {
-			if (!version) return false;
-			if (typeof version === "string") try {
-				version = new SemVer(version, this.options);
-			} catch (er) {
-				return false;
-			}
-			for (let i = 0; i < this.set.length; i++) if (testSet(this.set[i], version, this.options)) return true;
-			return false;
-		}
-	};
-	const cache = new (require_lrucache())();
-	const parseOptions = require_parse_options();
-	const Comparator = require_comparator();
-	const debug = require_debug();
-	const SemVer = require_semver$1();
-	const { safeRe: re, src, t, comparatorTrimReplace, tildeTrimReplace, caretTrimReplace } = require_re();
-	const { FLAG_INCLUDE_PRERELEASE, FLAG_LOOSE } = require_constants();
-	const BUILDSTRIPRE = new RegExp(src[t.BUILD], "g");
-	const isNullSet = (c) => c.value === "<0.0.0-0";
-	const isAny = (c) => c.value === "";
-	const isSatisfiable = (comparators, options) => {
-		let result = true;
-		const remainingComparators = comparators.slice();
-		let testComparator = remainingComparators.pop();
-		while (result && remainingComparators.length) {
-			result = remainingComparators.every((otherComparator) => {
-				return testComparator.intersects(otherComparator, options);
-			});
-			testComparator = remainingComparators.pop();
-		}
-		return result;
-	};
-	const parseComparator = (comp, options) => {
-		comp = comp.replace(re[t.BUILD], "");
-		debug("comp", comp, options);
-		comp = replaceCarets(comp, options);
-		debug("caret", comp);
-		comp = replaceTildes(comp, options);
-		debug("tildes", comp);
-		comp = replaceXRanges(comp, options);
-		debug("xrange", comp);
-		comp = replaceStars(comp, options);
-		debug("stars", comp);
-		return comp;
-	};
-	const isX = (id) => !id || id.toLowerCase() === "x" || id === "*";
-	const invalidXRangeOrder = (M, m, p) => isX(M) && !isX(m) || isX(m) && p && !isX(p);
-	const replaceTildes = (comp, options) => {
-		return comp.trim().split(/\s+/).map((c) => replaceTilde(c, options)).join(" ");
-	};
-	const replaceTilde = (comp, options) => {
-		const r = options.loose ? re[t.TILDELOOSE] : re[t.TILDE];
-		const z = options.includePrerelease ? "-0" : "";
-		return comp.replace(r, (_, M, m, p, pr) => {
-			debug("tilde", comp, _, M, m, p, pr);
-			let ret;
-			if (isX(M)) ret = "";
-			else if (isX(m)) ret = `>=${M}.0.0${z} <${+M + 1}.0.0-0`;
-			else if (isX(p)) ret = `>=${M}.${m}.0${z} <${M}.${+m + 1}.0-0`;
-			else if (pr) {
-				debug("replaceTilde pr", pr);
-				ret = `>=${M}.${m}.${p}-${pr} <${M}.${+m + 1}.0-0`;
-			} else ret = `>=${M}.${m}.${p} <${M}.${+m + 1}.0-0`;
-			debug("tilde return", ret);
-			return ret;
-		});
-	};
-	const replaceCarets = (comp, options) => {
-		return comp.trim().split(/\s+/).map((c) => replaceCaret(c, options)).join(" ");
-	};
-	const replaceCaret = (comp, options) => {
-		debug("caret", comp, options);
-		const r = options.loose ? re[t.CARETLOOSE] : re[t.CARET];
-		const z = options.includePrerelease ? "-0" : "";
-		return comp.replace(r, (_, M, m, p, pr) => {
-			debug("caret", comp, _, M, m, p, pr);
-			let ret;
-			if (isX(M)) ret = "";
-			else if (isX(m)) ret = `>=${M}.0.0${z} <${+M + 1}.0.0-0`;
-			else if (isX(p)) {
-				if (M === "0") ret = `>=${M}.${m}.0${z} <${M}.${+m + 1}.0-0`;
-				else ret = `>=${M}.${m}.0${z} <${+M + 1}.0.0-0`;
-			} else if (pr) {
-				debug("replaceCaret pr", pr);
-				if (M === "0") {
-					if (m === "0") ret = `>=${M}.${m}.${p}-${pr} <${M}.${m}.${+p + 1}-0`;
-					else ret = `>=${M}.${m}.${p}-${pr} <${M}.${+m + 1}.0-0`;
-				} else ret = `>=${M}.${m}.${p}-${pr} <${+M + 1}.0.0-0`;
-			} else {
-				debug("no pr");
-				if (M === "0") {
-					if (m === "0") ret = `>=${M}.${m}.${p} <${M}.${m}.${+p + 1}-0`;
-					else ret = `>=${M}.${m}.${p} <${M}.${+m + 1}.0-0`;
-				} else ret = `>=${M}.${m}.${p} <${+M + 1}.0.0-0`;
-			}
-			debug("caret return", ret);
-			return ret;
-		});
-	};
-	const replaceXRanges = (comp, options) => {
-		debug("replaceXRanges", comp, options);
-		return comp.split(/\s+/).map((c) => replaceXRange(c, options)).join(" ");
-	};
-	const replaceXRange = (comp, options) => {
-		comp = comp.trim();
-		const r = options.loose ? re[t.XRANGELOOSE] : re[t.XRANGE];
-		return comp.replace(r, (ret, gtlt, M, m, p, pr) => {
-			debug("xRange", comp, ret, gtlt, M, m, p, pr);
-			if (invalidXRangeOrder(M, m, p)) return comp;
-			const xM = isX(M);
-			const xm = xM || isX(m);
-			const xp = xm || isX(p);
-			const anyX = xp;
-			if (gtlt === "=" && anyX) gtlt = "";
-			pr = options.includePrerelease ? "-0" : "";
-			if (xM) {
-				if (gtlt === ">" || gtlt === "<") ret = "<0.0.0-0";
-				else ret = "*";
-			} else if (gtlt && anyX) {
-				if (xm) m = 0;
-				p = 0;
-				if (gtlt === ">") {
-					gtlt = ">=";
-					if (xm) {
-						M = +M + 1;
-						m = 0;
-						p = 0;
-					} else {
-						m = +m + 1;
-						p = 0;
-					}
-				} else if (gtlt === "<=") {
-					gtlt = "<";
-					if (xm) M = +M + 1;
-					else m = +m + 1;
-				}
-				if (gtlt === "<") pr = "-0";
-				ret = `${gtlt + M}.${m}.${p}${pr}`;
-			} else if (xm) ret = `>=${M}.0.0${pr} <${+M + 1}.0.0-0`;
-			else if (xp) ret = `>=${M}.${m}.0${pr} <${M}.${+m + 1}.0-0`;
-			debug("xRange return", ret);
-			return ret;
-		});
-	};
-	const replaceStars = (comp, options) => {
-		debug("replaceStars", comp, options);
-		return comp.trim().replace(re[t.STAR], "");
-	};
-	const replaceGTE0 = (comp, options) => {
-		debug("replaceGTE0", comp, options);
-		return comp.trim().replace(re[options.includePrerelease ? t.GTE0PRE : t.GTE0], "");
-	};
-	const hyphenReplace = (incPr) => ($0, from, fM, fm, fp, fpr, fb, to, tM, tm, tp, tpr) => {
-		if (isX(fM)) from = "";
-		else if (isX(fm)) from = `>=${fM}.0.0${incPr ? "-0" : ""}`;
-		else if (isX(fp)) from = `>=${fM}.${fm}.0${incPr ? "-0" : ""}`;
-		else if (fpr) from = `>=${from}`;
-		else from = `>=${from}${incPr ? "-0" : ""}`;
-		if (isX(tM)) to = "";
-		else if (isX(tm)) to = `<${+tM + 1}.0.0-0`;
-		else if (isX(tp)) to = `<${tM}.${+tm + 1}.0-0`;
-		else if (tpr) to = `<=${tM}.${tm}.${tp}-${tpr}`;
-		else if (incPr) to = `<${tM}.${tm}.${+tp + 1}-0`;
-		else to = `<=${to}`;
-		return `${from} ${to}`.trim();
-	};
-	const testSet = (set, version, options) => {
-		for (let i = 0; i < set.length; i++) if (!set[i].test(version)) return false;
-		if (version.prerelease.length && !options.includePrerelease) {
-			for (let i = 0; i < set.length; i++) {
-				debug(set[i].semver);
-				if (set[i].semver === Comparator.ANY) continue;
-				if (set[i].semver.prerelease.length > 0) {
-					const allowed = set[i].semver;
-					if (allowed.major === version.major && allowed.minor === version.minor && allowed.patch === version.patch) return true;
-				}
-			}
-			return false;
-		}
-		return true;
-	};
-}));
-//#endregion
-//#region ../../node_modules/.pnpm/semver@7.8.5/node_modules/semver/classes/comparator.js
-var require_comparator = /* @__PURE__ */ require_rolldown_runtime.__commonJSMin(((exports, module) => {
-	const ANY = Symbol("SemVer ANY");
-	module.exports = class Comparator {
-		static get ANY() {
-			return ANY;
-		}
-		constructor(comp, options) {
-			options = parseOptions(options);
-			if (comp instanceof Comparator) {
-				if (comp.loose === !!options.loose) return comp;
-				else comp = comp.value;
-			}
-			comp = comp.trim().split(/\s+/).join(" ");
-			debug("comparator", comp, options);
-			this.options = options;
-			this.loose = !!options.loose;
-			this.parse(comp);
-			if (this.semver === ANY) this.value = "";
-			else this.value = this.operator + this.semver.version;
-			debug("comp", this);
-		}
-		parse(comp) {
-			const r = this.options.loose ? re[t.COMPARATORLOOSE] : re[t.COMPARATOR];
-			const m = comp.match(r);
-			if (!m) throw new TypeError(`Invalid comparator: ${comp}`);
-			this.operator = m[1] !== void 0 ? m[1] : "";
-			if (this.operator === "=") this.operator = "";
-			if (!m[2]) this.semver = ANY;
-			else this.semver = new SemVer(m[2], this.options.loose);
-		}
-		toString() {
-			return this.value;
-		}
-		test(version) {
-			debug("Comparator.test", version, this.options.loose);
-			if (this.semver === ANY || version === ANY) return true;
-			if (typeof version === "string") try {
-				version = new SemVer(version, this.options);
-			} catch (er) {
-				return false;
-			}
-			return cmp(version, this.operator, this.semver, this.options);
-		}
-		intersects(comp, options) {
-			if (!(comp instanceof Comparator)) throw new TypeError("a Comparator is required");
-			if (this.operator === "") {
-				if (this.value === "") return true;
-				return new Range(comp.value, options).test(this.value);
-			} else if (comp.operator === "") {
-				if (comp.value === "") return true;
-				return new Range(this.value, options).test(comp.semver);
-			}
-			options = parseOptions(options);
-			if (options.includePrerelease && (this.value === "<0.0.0-0" || comp.value === "<0.0.0-0")) return false;
-			if (!options.includePrerelease && (this.value.startsWith("<0.0.0") || comp.value.startsWith("<0.0.0"))) return false;
-			if (this.operator.startsWith(">") && comp.operator.startsWith(">")) return true;
-			if (this.operator.startsWith("<") && comp.operator.startsWith("<")) return true;
-			if (this.semver.version === comp.semver.version && this.operator.includes("=") && comp.operator.includes("=")) return true;
-			if (cmp(this.semver, "<", comp.semver, options) && this.operator.startsWith(">") && comp.operator.startsWith("<")) return true;
-			if (cmp(this.semver, ">", comp.semver, options) && this.operator.startsWith("<") && comp.operator.startsWith(">")) return true;
-			return false;
-		}
-	};
-	const parseOptions = require_parse_options();
-	const { safeRe: re, t } = require_re();
-	const cmp = require_cmp();
-	const debug = require_debug();
-	const SemVer = require_semver$1();
-	const Range = require_range();
-}));
-//#endregion
-//#region ../../node_modules/.pnpm/semver@7.8.5/node_modules/semver/functions/satisfies.js
-var require_satisfies = /* @__PURE__ */ require_rolldown_runtime.__commonJSMin(((exports, module) => {
-	const Range = require_range();
-	const satisfies = (version, range, options) => {
-		try {
-			range = new Range(range, options);
-		} catch (er) {
-			return false;
-		}
-		return range.test(version);
-	};
-	module.exports = satisfies;
-}));
-//#endregion
-//#region ../../node_modules/.pnpm/semver@7.8.5/node_modules/semver/ranges/to-comparators.js
-var require_to_comparators = /* @__PURE__ */ require_rolldown_runtime.__commonJSMin(((exports, module) => {
-	const Range = require_range();
-	const toComparators = (range, options) => new Range(range, options).set.map((comp) => comp.map((c) => c.value).join(" ").trim().split(" "));
-	module.exports = toComparators;
-}));
-//#endregion
-//#region ../../node_modules/.pnpm/semver@7.8.5/node_modules/semver/ranges/max-satisfying.js
-var require_max_satisfying = /* @__PURE__ */ require_rolldown_runtime.__commonJSMin(((exports, module) => {
-	const SemVer = require_semver$1();
-	const Range = require_range();
-	const maxSatisfying = (versions, range, options) => {
-		let max = null;
-		let maxSV = null;
-		let rangeObj = null;
-		try {
-			rangeObj = new Range(range, options);
-		} catch (er) {
-			return null;
-		}
-		versions.forEach((v) => {
-			if (rangeObj.test(v)) {
-				if (!max || maxSV.compare(v) === -1) {
-					max = v;
-					maxSV = new SemVer(max, options);
-				}
-			}
-		});
-		return max;
-	};
-	module.exports = maxSatisfying;
-}));
-//#endregion
-//#region ../../node_modules/.pnpm/semver@7.8.5/node_modules/semver/ranges/min-satisfying.js
-var require_min_satisfying = /* @__PURE__ */ require_rolldown_runtime.__commonJSMin(((exports, module) => {
-	const SemVer = require_semver$1();
-	const Range = require_range();
-	const minSatisfying = (versions, range, options) => {
-		let min = null;
-		let minSV = null;
-		let rangeObj = null;
-		try {
-			rangeObj = new Range(range, options);
-		} catch (er) {
-			return null;
-		}
-		versions.forEach((v) => {
-			if (rangeObj.test(v)) {
-				if (!min || minSV.compare(v) === 1) {
-					min = v;
-					minSV = new SemVer(min, options);
-				}
-			}
-		});
-		return min;
-	};
-	module.exports = minSatisfying;
-}));
-//#endregion
-//#region ../../node_modules/.pnpm/semver@7.8.5/node_modules/semver/ranges/min-version.js
-var require_min_version = /* @__PURE__ */ require_rolldown_runtime.__commonJSMin(((exports, module) => {
-	const SemVer = require_semver$1();
-	const Range = require_range();
-	const gt = require_gt();
-	const minVersion = (range, loose) => {
-		range = new Range(range, loose);
-		let minver = new SemVer("0.0.0");
-		if (range.test(minver)) return minver;
-		minver = new SemVer("0.0.0-0");
-		if (range.test(minver)) return minver;
-		minver = null;
-		for (let i = 0; i < range.set.length; ++i) {
-			const comparators = range.set[i];
-			let setMin = null;
-			comparators.forEach((comparator) => {
-				const compver = new SemVer(comparator.semver.version);
-				switch (comparator.operator) {
-					case ">":
-						if (compver.prerelease.length === 0) compver.patch++;
-						else compver.prerelease.push(0);
-						compver.raw = compver.format();
-					case "":
-					case ">=":
-						if (!setMin || gt(compver, setMin)) setMin = compver;
-						break;
-					case "<":
-					case "<=": break;
-					/* istanbul ignore next */
-					default: throw new Error(`Unexpected operation: ${comparator.operator}`);
-				}
-			});
-			if (setMin && (!minver || gt(minver, setMin))) minver = setMin;
-		}
-		if (minver && range.test(minver)) return minver;
-		return null;
-	};
-	module.exports = minVersion;
-}));
-//#endregion
-//#region ../../node_modules/.pnpm/semver@7.8.5/node_modules/semver/ranges/valid.js
-var require_valid = /* @__PURE__ */ require_rolldown_runtime.__commonJSMin(((exports, module) => {
-	const Range = require_range();
-	const validRange = (range, options) => {
-		try {
-			return new Range(range, options).range || "*";
-		} catch (er) {
-			return null;
-		}
-	};
-	module.exports = validRange;
-}));
-//#endregion
-//#region ../../node_modules/.pnpm/semver@7.8.5/node_modules/semver/ranges/outside.js
-var require_outside = /* @__PURE__ */ require_rolldown_runtime.__commonJSMin(((exports, module) => {
-	const SemVer = require_semver$1();
-	const Comparator = require_comparator();
-	const { ANY } = Comparator;
-	const Range = require_range();
-	const satisfies = require_satisfies();
-	const gt = require_gt();
-	const lt = require_lt();
-	const lte = require_lte();
-	const gte = require_gte();
-	const outside = (version, range, hilo, options) => {
-		version = new SemVer(version, options);
-		range = new Range(range, options);
-		let gtfn, ltefn, ltfn, comp, ecomp;
-		switch (hilo) {
-			case ">":
-				gtfn = gt;
-				ltefn = lte;
-				ltfn = lt;
-				comp = ">";
-				ecomp = ">=";
-				break;
-			case "<":
-				gtfn = lt;
-				ltefn = gte;
-				ltfn = gt;
-				comp = "<";
-				ecomp = "<=";
-				break;
-			default: throw new TypeError("Must provide a hilo val of \"<\" or \">\"");
-		}
-		if (satisfies(version, range, options)) return false;
-		for (let i = 0; i < range.set.length; ++i) {
-			const comparators = range.set[i];
-			let high = null;
-			let low = null;
-			comparators.forEach((comparator) => {
-				if (comparator.semver === ANY) comparator = new Comparator(">=0.0.0");
-				high = high || comparator;
-				low = low || comparator;
-				if (gtfn(comparator.semver, high.semver, options)) high = comparator;
-				else if (ltfn(comparator.semver, low.semver, options)) low = comparator;
-			});
-			if (high.operator === comp || high.operator === ecomp) return false;
-			if ((!low.operator || low.operator === comp) && ltefn(version, low.semver)) return false;
-			else if (low.operator === ecomp && ltfn(version, low.semver)) return false;
-		}
-		return true;
-	};
-	module.exports = outside;
-}));
-//#endregion
-//#region ../../node_modules/.pnpm/semver@7.8.5/node_modules/semver/ranges/gtr.js
-var require_gtr = /* @__PURE__ */ require_rolldown_runtime.__commonJSMin(((exports, module) => {
-	const outside = require_outside();
-	const gtr = (version, range, options) => outside(version, range, ">", options);
-	module.exports = gtr;
-}));
-//#endregion
-//#region ../../node_modules/.pnpm/semver@7.8.5/node_modules/semver/ranges/ltr.js
-var require_ltr = /* @__PURE__ */ require_rolldown_runtime.__commonJSMin(((exports, module) => {
-	const outside = require_outside();
-	const ltr = (version, range, options) => outside(version, range, "<", options);
-	module.exports = ltr;
-}));
-//#endregion
-//#region ../../node_modules/.pnpm/semver@7.8.5/node_modules/semver/ranges/intersects.js
-var require_intersects = /* @__PURE__ */ require_rolldown_runtime.__commonJSMin(((exports, module) => {
-	const Range = require_range();
-	const intersects = (r1, r2, options) => {
-		r1 = new Range(r1, options);
-		r2 = new Range(r2, options);
-		return r1.intersects(r2, options);
-	};
-	module.exports = intersects;
-}));
-//#endregion
-//#region ../../node_modules/.pnpm/semver@7.8.5/node_modules/semver/ranges/simplify.js
-var require_simplify = /* @__PURE__ */ require_rolldown_runtime.__commonJSMin(((exports, module) => {
-	const satisfies = require_satisfies();
-	const compare = require_compare();
-	module.exports = (versions, range, options) => {
-		const set = [];
-		let first = null;
-		let prev = null;
-		const v = versions.sort((a, b) => compare(a, b, options));
-		for (const version of v) if (satisfies(version, range, options)) {
-			prev = version;
-			if (!first) first = version;
-		} else {
-			if (prev) set.push([first, prev]);
-			prev = null;
-			first = null;
-		}
-		if (first) set.push([first, null]);
-		const ranges = [];
-		for (const [min, max] of set) if (min === max) ranges.push(min);
-		else if (!max && min === v[0]) ranges.push("*");
-		else if (!max) ranges.push(`>=${min}`);
-		else if (min === v[0]) ranges.push(`<=${max}`);
-		else ranges.push(`${min} - ${max}`);
-		const simplified = ranges.join(" || ");
-		const original = typeof range.raw === "string" ? range.raw : String(range);
-		return simplified.length < original.length ? simplified : range;
-	};
-}));
-//#endregion
-//#region ../../node_modules/.pnpm/semver@7.8.5/node_modules/semver/ranges/subset.js
-var require_subset = /* @__PURE__ */ require_rolldown_runtime.__commonJSMin(((exports, module) => {
-	const Range = require_range();
-	const Comparator = require_comparator();
-	const { ANY } = Comparator;
-	const satisfies = require_satisfies();
-	const compare = require_compare();
-	const subset = (sub, dom, options = {}) => {
-		if (sub === dom) return true;
-		sub = new Range(sub, options);
-		dom = new Range(dom, options);
-		let sawNonNull = false;
-		OUTER: for (const simpleSub of sub.set) {
-			for (const simpleDom of dom.set) {
-				const isSub = simpleSubset(simpleSub, simpleDom, options);
-				sawNonNull = sawNonNull || isSub !== null;
-				if (isSub) continue OUTER;
-			}
-			if (sawNonNull) return false;
-		}
-		return true;
-	};
-	const minimumVersionWithPreRelease = [new Comparator(">=0.0.0-0")];
-	const minimumVersion = [new Comparator(">=0.0.0")];
-	const simpleSubset = (sub, dom, options) => {
-		if (sub === dom) return true;
-		if (sub.length === 1 && sub[0].semver === ANY) {
-			if (dom.length === 1 && dom[0].semver === ANY) return true;
-			else if (options.includePrerelease) sub = minimumVersionWithPreRelease;
-			else sub = minimumVersion;
-		}
-		if (dom.length === 1 && dom[0].semver === ANY) {
-			if (options.includePrerelease) return true;
-			else dom = minimumVersion;
-		}
-		const eqSet = /* @__PURE__ */ new Set();
-		let gt, lt;
-		for (const c of sub) if (c.operator === ">" || c.operator === ">=") gt = higherGT(gt, c, options);
-		else if (c.operator === "<" || c.operator === "<=") lt = lowerLT(lt, c, options);
-		else eqSet.add(c.semver);
-		if (eqSet.size > 1) return null;
-		let gtltComp;
-		if (gt && lt) {
-			gtltComp = compare(gt.semver, lt.semver, options);
-			if (gtltComp > 0) return null;
-			else if (gtltComp === 0 && (gt.operator !== ">=" || lt.operator !== "<=")) return null;
-		}
-		for (const eq of eqSet) {
-			if (gt && !satisfies(eq, String(gt), options)) return null;
-			if (lt && !satisfies(eq, String(lt), options)) return null;
-			for (const c of dom) if (!satisfies(eq, String(c), options)) return false;
-			return true;
-		}
-		let higher, lower;
-		let hasDomLT, hasDomGT;
-		let needDomLTPre = lt && !options.includePrerelease && lt.semver.prerelease.length ? lt.semver : false;
-		let needDomGTPre = gt && !options.includePrerelease && gt.semver.prerelease.length ? gt.semver : false;
-		if (needDomLTPre && needDomLTPre.prerelease.length === 1 && lt.operator === "<" && needDomLTPre.prerelease[0] === 0) needDomLTPre = false;
-		for (const c of dom) {
-			hasDomGT = hasDomGT || c.operator === ">" || c.operator === ">=";
-			hasDomLT = hasDomLT || c.operator === "<" || c.operator === "<=";
-			if (gt) {
-				if (needDomGTPre) {
-					if (c.semver.prerelease && c.semver.prerelease.length && c.semver.major === needDomGTPre.major && c.semver.minor === needDomGTPre.minor && c.semver.patch === needDomGTPre.patch) needDomGTPre = false;
-				}
-				if (c.operator === ">" || c.operator === ">=") {
-					higher = higherGT(gt, c, options);
-					if (higher === c && higher !== gt) return false;
-				} else if (gt.operator === ">=" && !c.test(gt.semver)) return false;
-			}
-			if (lt) {
-				if (needDomLTPre) {
-					if (c.semver.prerelease && c.semver.prerelease.length && c.semver.major === needDomLTPre.major && c.semver.minor === needDomLTPre.minor && c.semver.patch === needDomLTPre.patch) needDomLTPre = false;
-				}
-				if (c.operator === "<" || c.operator === "<=") {
-					lower = lowerLT(lt, c, options);
-					if (lower === c && lower !== lt) return false;
-				} else if (lt.operator === "<=" && !c.test(lt.semver)) return false;
-			}
-			if (!c.operator && (lt || gt) && gtltComp !== 0) return false;
-		}
-		if (gt && hasDomLT && !lt && gtltComp !== 0) return false;
-		if (lt && hasDomGT && !gt && gtltComp !== 0) return false;
-		if (needDomGTPre || needDomLTPre) return false;
-		return true;
-	};
-	const higherGT = (a, b, options) => {
-		if (!a) return b;
-		const comp = compare(a.semver, b.semver, options);
-		return comp > 0 ? a : comp < 0 ? b : b.operator === ">" && a.operator === ">=" ? b : a;
-	};
-	const lowerLT = (a, b, options) => {
-		if (!a) return b;
-		const comp = compare(a.semver, b.semver, options);
-		return comp < 0 ? a : comp > 0 ? b : b.operator === "<" && a.operator === "<=" ? b : a;
-	};
-	module.exports = subset;
-}));
-//#endregion
-//#region ../../node_modules/.pnpm/semver@7.8.5/node_modules/semver/index.js
-var require_semver = /* @__PURE__ */ require_rolldown_runtime.__commonJSMin(((exports, module) => {
-	const internalRe = require_re();
-	const constants = require_constants();
-	const SemVer = require_semver$1();
-	const identifiers = require_identifiers();
-	module.exports = {
-		parse: require_parse(),
-		valid: require_valid$1(),
-		clean: require_clean(),
-		inc: require_inc(),
-		diff: require_diff(),
-		major: require_major(),
-		minor: require_minor(),
-		patch: require_patch(),
-		prerelease: require_prerelease(),
-		compare: require_compare(),
-		rcompare: require_rcompare(),
-		compareLoose: require_compare_loose(),
-		compareBuild: require_compare_build(),
-		sort: require_sort(),
-		rsort: require_rsort(),
-		gt: require_gt(),
-		lt: require_lt(),
-		eq: require_eq(),
-		neq: require_neq(),
-		gte: require_gte(),
-		lte: require_lte(),
-		cmp: require_cmp(),
-		coerce: require_coerce(),
-		truncate: require_truncate(),
-		Comparator: require_comparator(),
-		Range: require_range(),
-		satisfies: require_satisfies(),
-		toComparators: require_to_comparators(),
-		maxSatisfying: require_max_satisfying(),
-		minSatisfying: require_min_satisfying(),
-		minVersion: require_min_version(),
-		validRange: require_valid(),
-		outside: require_outside(),
-		gtr: require_gtr(),
-		ltr: require_ltr(),
-		intersects: require_intersects(),
-		simplifyRange: require_simplify(),
-		subset: require_subset(),
-		SemVer,
-		re: internalRe.re,
-		src: internalRe.src,
-		tokens: internalRe.t,
-		SEMVER_SPEC_VERSION: constants.SEMVER_SPEC_VERSION,
-		RELEASE_TYPES: constants.RELEASE_TYPES,
-		compareIdentifiers: identifiers.compareIdentifiers,
-		rcompareIdentifiers: identifiers.rcompareIdentifiers
-	};
-}));
-//#endregion
-//#region ../../node_modules/.pnpm/proc-log@6.1.0/node_modules/proc-log/lib/index.js
-var require_lib$1 = /* @__PURE__ */ require_rolldown_runtime.__commonJSMin(((exports, module) => {
+import { __commonJSMin } from "./rolldown-runtime-7ecf9146.js";
+import { createRequire as __createRequire } from "node:module";
+function __require() {
+	const require = __createRequire(import.meta.url);
+	__require = () => require;
+	return require;
+}
+// ../../node_modules/.pnpm/proc-log@6.1.0/node_modules/proc-log/lib/index.js
+var require_lib$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = {
 		META: Symbol("proc-log.meta"),
 		output: {
@@ -1547,75 +155,56 @@ var require_lib$1 = /* @__PURE__ */ require_rolldown_runtime.__commonJSMin(((exp
 		}
 	};
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/lru-cache@11.5.2/node_modules/lru-cache/dist/commonjs/node/index.min.js
-var require_index_min$1 = /* @__PURE__ */ require_rolldown_runtime.__commonJSMin(((exports) => {
-	var j = (u, t) => () => (t || u((t = { exports: {} }).exports, t), t.exports);
-	var I = j((O) => {
-		"use strict";
-		Object.defineProperty(O, "__esModule", { value: !0 });
-		O.tracing = O.metrics = void 0;
-		var U = require("node:diagnostics_channel");
-		O.metrics = (0, U.channel)("lru-cache:metrics");
-		O.tracing = (0, U.tracingChannel)("lru-cache");
-	});
-	var P = j((R) => {
-		"use strict";
-		Object.defineProperty(R, "__esModule", { value: !0 });
-		R.defaultPerf = void 0;
-		R.defaultPerf = typeof performance == "object" && performance && typeof performance.now == "function" ? performance : Date;
-	});
-	Object.defineProperty(exports, "__esModule", { value: !0 });
-	exports.LRUCache = void 0;
-	var g = I();
-	var N = P();
-	var C = () => g.metrics.hasSubscribers || g.tracing.hasSubscribers;
-	var k = /* @__PURE__ */ new Set();
-	var G = typeof process == "object" && process ? process : {};
-	var V = (u, t, e, i) => {
-		typeof G.emitWarning == "function" ? G.emitWarning(u, t, e, i) : console.error(`[${e}] ${t}: ${u}`);
-	};
-	var q = (u) => !k.has(u);
-	var T = (u) => !!u && u === Math.floor(u) && u > 0 && isFinite(u);
-	var H = (u) => T(u) ? u <= Math.pow(2, 8) ? Uint8Array : u <= Math.pow(2, 16) ? Uint16Array : u <= Math.pow(2, 32) ? Uint32Array : u <= Number.MAX_SAFE_INTEGER ? W : null : null;
-	var W = class extends Array {
-		constructor(t) {
-			super(t), this.fill(0);
+// ../../node_modules/.pnpm/lru-cache@11.6.6/node_modules/lru-cache/dist/commonjs/node/index.min.js
+var require_index_min$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
+	var e = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e = null), t.exports), t = /* @__PURE__ */ e(((e) => {
+		Object.defineProperty(e, "__esModule", { value: !0 }), e.tracing = e.metrics = void 0;
+		let t = (/* @__PURE__ */ __require())("node:diagnostics_channel");
+		e.metrics = (0, t.channel)(`lru-cache:metrics`), e.tracing = (0, t.tracingChannel)(`lru-cache`);
+	})), n = /* @__PURE__ */ e(((e) => {
+		Object.defineProperty(e, "__esModule", { value: !0 }), e.defaultPerf = void 0, e.defaultPerf = typeof performance == `object` && performance && typeof performance.now == `function` ? performance : Date;
+	}));
+	Object.defineProperty(exports, "__esModule", { value: !0 }), exports.LRUCache = void 0;
+	const r = t(), i = n(), a = () => r.metrics.hasSubscribers || r.tracing.hasSubscribers, o = Object.freeze({}), s = /* @__PURE__ */ new Set(), c = typeof process == `object` && process ? process : {}, l = (e, t, n, r) => {
+		typeof c.emitWarning == `function` ? c.emitWarning(e, t, n, r) : console.error(`[${n}] ${t}: ${e}`);
+	}, u = (e) => !s.has(e), d = (e) => !!e && e === Math.floor(e) && e > 0 && isFinite(e), f = (e) => d(e) ? e <= 256 ? Uint8Array : e <= 2 ** 16 ? Uint16Array : e <= 2 ** 32 ? Uint32Array : e <= 2 ** 53 - 1 ? p : null : null;
+	var p = class extends Array {
+		constructor(e) {
+			super(e), this.fill(0);
 		}
-	};
-	var L = class u {
+	}, m = class e {
 		heap;
 		length;
-		static #o = !1;
+		static #e = !1;
 		static create(t) {
-			let e = H(t);
-			if (!e) return [];
-			u.#o = !0;
-			let i = new u(t, e);
-			return u.#o = !1, i;
+			let n = f(t);
+			if (!n) return [];
+			e.#e = !0;
+			let r = new e(t, n);
+			return e.#e = !1, r;
 		}
-		constructor(t, e) {
-			if (!u.#o) throw new TypeError("instantiate Stack using Stack.create(n)");
-			this.heap = new e(t), this.length = 0;
+		constructor(t, n) {
+			if (!e.#e) throw TypeError(`instantiate Stack using Stack.create(n)`);
+			this.heap = new n(t), this.length = 0;
 		}
-		push(t) {
-			this.heap[this.length++] = t;
+		push(e) {
+			this.heap[this.length++] = e;
 		}
 		pop() {
 			return this.heap[--this.length];
 		}
 	};
-	exports.LRUCache = class u {
+	exports.LRUCache = class e {
+		#e;
+		#t;
+		#n;
+		#r;
+		#i;
+		#a;
 		#o;
-		#c;
-		#m;
-		#W;
-		#S;
-		#x;
-		#j;
-		#w;
+		#s;
 		get perf() {
-			return this.#w;
+			return this.#s;
 		}
 		ttl;
 		ttlResolution;
@@ -1632,591 +221,675 @@ var require_index_min$1 = /* @__PURE__ */ require_rolldown_runtime.__commonJSMin
 		allowStaleOnFetchAbort;
 		allowStaleOnFetchRejection;
 		ignoreFetchAbort;
+		staleFetchTimeout;
 		backgroundFetchSize;
-		#n;
-		#b;
-		#s;
-		#i;
-		#t;
-		#l;
+		#c;
+		#l = 0;
 		#u;
-		#a;
-		#h;
-		#_;
-		#r;
-		#y;
-		#F;
 		#d;
-		#g;
-		#T;
-		#U;
 		#f;
-		#R;
-		static unsafeExposeInternals(t) {
+		#p;
+		#m;
+		#h;
+		#g;
+		#_;
+		#v;
+		#y;
+		#b;
+		#x;
+		#S;
+		#C;
+		#w;
+		#T;
+		#E;
+		#D;
+		static unsafeExposeInternals(e) {
 			return {
-				starts: t.#F,
-				ttls: t.#d,
-				autopurgeTimers: t.#g,
-				sizes: t.#y,
-				keyMap: t.#s,
-				keyList: t.#i,
-				valList: t.#t,
-				next: t.#l,
-				prev: t.#u,
+				starts: e.#x,
+				ttls: e.#S,
+				autopurgeTimers: e.#C,
+				sizes: e.#b,
+				keyMap: e.#d,
+				keyList: e.#f,
+				valList: e.#p,
+				next: e.#m,
+				prev: e.#h,
 				get head() {
-					return t.#a;
+					return e.#g;
 				},
 				get tail() {
-					return t.#h;
+					return e.#_;
 				},
-				free: t.#_,
-				isBackgroundFetch: (e) => t.#e(e),
-				backgroundFetch: (e, i, s, n) => t.#G(e, i, s, n),
-				moveToTail: (e) => t.#M(e),
-				indexes: (e) => t.#A(e),
-				rindexes: (e) => t.#z(e),
-				isStale: (e) => t.#p(e)
+				free: e.#v,
+				isBackgroundFetch: (t) => e.#G(t),
+				backgroundFetch: (t, n, r, i) => e.#W(t, n, r, i),
+				moveToTail: (t) => e.#Z(t),
+				indexes: (t) => e.#L(t),
+				rindexes: (t) => e.#R(t),
+				isStale: (t) => e.#M(t)
 			};
 		}
 		get max() {
-			return this.#o;
+			return this.#e;
 		}
 		get maxSize() {
-			return this.#c;
+			return this.#t;
 		}
 		get calculatedSize() {
-			return this.#b;
+			return this.#u;
 		}
 		get size() {
-			return this.#n;
+			return this.#c;
 		}
 		get fetchMethod() {
-			return this.#x;
+			return this.#a;
 		}
 		get memoMethod() {
-			return this.#j;
+			return this.#o;
 		}
 		get dispose() {
-			return this.#m;
+			return this.#n;
 		}
 		get onInsert() {
-			return this.#W;
+			return this.#r;
 		}
 		get disposeAfter() {
-			return this.#S;
+			return this.#i;
 		}
 		constructor(t) {
-			let { max: e = 0, ttl: i, ttlResolution: s = 1, ttlAutopurge: n, updateAgeOnGet: o, updateAgeOnHas: l, allowStale: h, dispose: r, onInsert: c, disposeAfter: w, noDisposeOnSet: y, noUpdateTTL: d, maxSize: p = 0, maxEntrySize: f = 0, sizeCalculation: _, fetchMethod: a, memoMethod: S, noDeleteOnFetchRejection: F, noDeleteOnStaleGet: b, allowStaleOnFetchRejection: m, allowStaleOnFetchAbort: A, ignoreFetchAbort: z, backgroundFetchSize: x = 1, perf: v } = t;
-			if (this.backgroundFetchSize = x, v !== void 0 && typeof v?.now != "function") throw new TypeError("perf option must have a now() method if specified");
-			if (this.#w = v ?? N.defaultPerf, e !== 0 && !T(e)) throw new TypeError("max option must be a nonnegative integer");
-			let E = e ? H(e) : Array;
-			if (!E) throw new Error("invalid max value: " + e);
-			if (this.#o = e, this.#c = p, this.maxEntrySize = f || this.#c, this.sizeCalculation = _, this.sizeCalculation) {
-				if (!this.#c && !this.maxEntrySize) throw new TypeError("cannot set sizeCalculation without setting maxSize or maxEntrySize");
-				if (typeof this.sizeCalculation != "function") throw new TypeError("sizeCalculation set to non-function");
+			let { max: n = 0, ttl: r = 0, ttlResolution: a = 1, ttlAutopurge: o, updateAgeOnGet: c, updateAgeOnHas: p, allowStale: h, dispose: g, onInsert: _, disposeAfter: v, noDisposeOnSet: y, noUpdateTTL: b, maxSize: x = 0, maxEntrySize: S = 0, sizeCalculation: C, fetchMethod: w, memoMethod: T, noDeleteOnFetchRejection: E, noDeleteOnStaleGet: D, allowStaleOnFetchRejection: O, allowStaleOnFetchAbort: k, ignoreFetchAbort: A, staleFetchTimeout: j = 0, backgroundFetchSize: M = 1, perf: N } = t;
+			if (M !== 0 && !d(M)) throw TypeError(`backgroundFetchSize must be a nonnegative integer`);
+			if (this.backgroundFetchSize = M, N !== void 0 && typeof N?.now != `function`) throw TypeError(`perf option must have a now() method if specified`);
+			if (this.#s = N ?? i.defaultPerf, n !== 0 && !d(n)) throw TypeError(`max option must be a nonnegative integer`);
+			let P = n ? f(n) : Array;
+			if (!P) throw Error(`invalid max value: ` + n);
+			if (this.#e = n, this.#t = x, this.maxEntrySize = S === 0 ? this.#t : S, this.sizeCalculation = C, this.sizeCalculation) {
+				if (!this.#t && !this.maxEntrySize) throw TypeError(`cannot set sizeCalculation without setting maxSize or maxEntrySize`);
+				if (typeof this.sizeCalculation != `function`) throw TypeError(`sizeCalculation set to non-function`);
 			}
-			if (S !== void 0 && typeof S != "function") throw new TypeError("memoMethod must be a function if defined");
-			if (this.#j = S, a !== void 0 && typeof a != "function") throw new TypeError("fetchMethod must be a function if specified");
-			if (this.#x = a, this.#U = !!a, this.#s = /* @__PURE__ */ new Map(), this.#i = Array.from({ length: e }).fill(void 0), this.#t = Array.from({ length: e }).fill(void 0), this.#l = new E(e), this.#u = new E(e), this.#a = 0, this.#h = 0, this.#_ = L.create(e), this.#n = 0, this.#b = 0, typeof r == "function" && (this.#m = r), typeof c == "function" && (this.#W = c), typeof w == "function" ? (this.#S = w, this.#r = []) : (this.#S = void 0, this.#r = void 0), this.#T = !!this.#m, this.#R = !!this.#W, this.#f = !!this.#S, this.noDisposeOnSet = !!y, this.noUpdateTTL = !!d, this.noDeleteOnFetchRejection = !!F, this.allowStaleOnFetchRejection = !!m, this.allowStaleOnFetchAbort = !!A, this.ignoreFetchAbort = !!z, this.maxEntrySize !== 0) {
-				if (this.#c !== 0 && !T(this.#c)) throw new TypeError("maxSize must be a positive integer if specified");
-				if (!T(this.maxEntrySize)) throw new TypeError("maxEntrySize must be a positive integer if specified");
-				this.#X();
+			if (T !== void 0 && typeof T != `function`) throw TypeError(`memoMethod must be a function if defined`);
+			if (this.#o = T, w !== void 0 && typeof w != `function`) throw TypeError(`fetchMethod must be a function if specified`);
+			this.#a = w, this.#T = !!w, this.#d = /* @__PURE__ */ new Map();
+			let F = [];
+			if (F.length = n, F.fill(void 0), this.#f = F, this.#p = F.slice(), this.#m = new P(n), this.#h = new P(n), this.#g = 0, this.#_ = 0, this.#v = m.create(n), this.#c = 0, this.#u = 0, typeof g == `function` && (this.#n = g), typeof _ == `function` && (this.#r = _), typeof v == `function` ? (this.#i = v, this.#y = []) : (this.#i = void 0, this.#y = void 0), this.#w = !!this.#n, this.#D = !!this.#r, this.#E = !!this.#i, this.noDisposeOnSet = !!y, this.noUpdateTTL = !!b, this.noDeleteOnFetchRejection = !!E, this.allowStaleOnFetchRejection = !!O, this.allowStaleOnFetchAbort = !!k, this.ignoreFetchAbort = !!A, this.staleFetchTimeout = j, j !== 0 && !d(j)) throw TypeError(`staleFetchTimeout must be a positive integer if specified`);
+			if (this.maxEntrySize !== 0) {
+				if (this.#t !== 0 && !d(this.#t)) throw TypeError(`maxSize must be a positive integer if specified`);
+				if (!d(this.maxEntrySize)) throw TypeError(`maxEntrySize must be a positive integer if specified`);
+				if (this.#t !== 0 && this.maxEntrySize > this.#t) throw TypeError(`maxEntrySize cannot be larger than maxSize`);
+				this.#N();
 			}
-			if (this.allowStale = !!h, this.noDeleteOnStaleGet = !!b, this.updateAgeOnGet = !!o, this.updateAgeOnHas = !!l, this.ttlResolution = T(s) || s === 0 ? s : 1, this.ttlAutopurge = !!n, this.ttl = i || 0, this.ttl) {
-				if (!T(this.ttl)) throw new TypeError("ttl must be a positive integer if specified");
-				this.#k();
+			if (this.allowStale = !!h, this.noDeleteOnStaleGet = !!D, this.updateAgeOnGet = !!c, this.updateAgeOnHas = !!p, this.ttlResolution = d(a) || a === 0 ? a : 1, this.ttlAutopurge = !!o, this.ttl = r, r !== 0) {
+				if (!d(r)) throw TypeError(`ttl must be a positive integer if specified`);
+				this.#O();
 			}
-			if (this.#o === 0 && this.ttl === 0 && this.#c === 0) throw new TypeError("At least one of max, maxSize, or ttl is required");
-			if (!this.ttlAutopurge && !this.#o && !this.#c) {
-				let D = "LRU_CACHE_UNBOUNDED";
-				q(D) && (k.add(D), V("TTL caching without ttlAutopurge, max, or maxSize can result in unbounded memory consumption.", "UnboundedCacheWarning", D, u));
+			if (this.#e === 0 && this.ttl === 0 && this.#t === 0) throw TypeError(`At least one of max, maxSize, or ttl is required`);
+			if (!this.ttlAutopurge && !this.#e && !this.#t) {
+				let t = `LRU_CACHE_UNBOUNDED`;
+				u(t) && (s.add(t), l(`TTL caching without ttlAutopurge, max, or maxSize can result in unbounded memory consumption.`, `UnboundedCacheWarning`, t, e));
 			}
 		}
-		getRemainingTTL(t) {
-			return this.#s.has(t) ? 1 / 0 : 0;
+		getRemainingTTL(e) {
+			return this.#d.has(e) ? 1 / 0 : 0;
 		}
-		#k() {
-			let t = new W(this.#o), e = new W(this.#o);
-			this.#d = t, this.#F = e;
-			let i = this.ttlAutopurge ? Array.from({ length: this.#o }) : void 0;
-			this.#g = i, this.#H = (h, r, c = this.#w.now()) => {
-				e[h] = r !== 0 ? c : 0, t[h] = r, s(h, r);
-			}, this.#D = (h) => {
-				e[h] = t[h] !== 0 ? this.#w.now() : 0, s(h, t[h]);
+		#O() {
+			let e = new p(this.#e), t = new p(this.#e);
+			this.#S = e, this.#x = t;
+			let n = this.ttlAutopurge ? Array.from({ length: this.#e }) : void 0;
+			this.#C = n, this.#j = (n, i, a = this.#s.now()) => {
+				t[n] = i === 0 ? 0 : a, e[n] = i, r(n, i);
+			}, this.#k = (n) => {
+				t[n] = e[n] === 0 ? 0 : this.#s.now(), r(n, e[n]);
 			};
-			let s = this.ttlAutopurge ? (h, r) => {
-				if (i?.[h] && (clearTimeout(i[h]), i[h] = void 0), r && r !== 0 && i) {
-					let c = setTimeout(() => {
-						this.#p(h) ? (this.#v(this.#i[h], "expire"), i[h] = void 0) : s(h, l(h));
-					}, r + 1);
-					c.unref && c.unref(), i[h] = c;
+			let r = this.ttlAutopurge ? (e, t) => {
+				if (n?.[e] && (clearTimeout(n[e]), n[e] = void 0), t && t !== 0 && n) {
+					let i = Math.min(t + 1, 2 ** 31 - 1), a = setTimeout(() => {
+						this.#M(e) ? (this.#Q(e), n[e] = void 0) : r(e, o(e) || 1);
+					}, i);
+					a.unref && a.unref(), n[e] = a;
 				}
 			} : () => {};
-			this.#E = (h, r) => {
-				if (t[r]) {
-					let c = t[r], w = e[r];
-					if (!c || !w) return;
-					h.ttl = c, h.start = w, h.now = n || o();
-					h.remainingTTL = c - (h.now - w);
+			this.#A = (n, r) => {
+				if (e[r]) {
+					let o = e[r], s = t[r];
+					n.ttl = o, n.start = s, n.now = i || a(), n.remainingTTL = o - (n.now - s);
 				}
 			};
-			let n = 0, o = () => {
-				let h = this.#w.now();
+			let i = 0, a = () => {
+				let e = this.#s.now();
 				if (this.ttlResolution > 0) {
-					n = h;
-					let r = setTimeout(() => n = 0, this.ttlResolution);
-					r.unref && r.unref();
+					i = e;
+					let t = setTimeout(() => i = 0, this.ttlResolution);
+					t.unref && t.unref();
 				}
-				return h;
+				return e;
 			};
-			this.getRemainingTTL = (h) => {
-				let r = this.#s.get(h);
-				return r === void 0 ? 0 : l(r);
+			this.getRemainingTTL = (e) => {
+				let t = this.#d.get(e);
+				return t === void 0 ? 0 : o(t);
 			};
-			let l = (h) => {
-				let r = t[h], c = e[h];
-				if (!r || !c) return 1 / 0;
-				return r - ((n || o()) - c);
+			let o = (n) => {
+				let r = e[n];
+				if (!r) return 1 / 0;
+				let o = t[n];
+				return r - ((i || a()) - o);
 			};
-			this.#p = (h) => {
-				let r = e[h], c = t[h];
-				return !!c && !!r && (n || o()) - r > c;
+			this.#M = (n) => {
+				let r = t[n], o = e[n];
+				return !!o && (i || a()) - r > o;
 			};
 		}
-		#D = () => {};
-		#E = () => {};
-		#H = () => {};
-		#p = () => !1;
-		#X() {
-			let t = new W(this.#o);
-			this.#b = 0, this.#y = t, this.#C = (e) => {
-				this.#b -= t[e], t[e] = 0;
-			}, this.#N = (e, i, s, n) => {
-				if (!T(s)) {
-					if (this.#e(i)) return this.backgroundFetchSize;
-					if (n) {
-						if (typeof n != "function") throw new TypeError("sizeCalculation must be a function");
-						if (s = n(i, e), !T(s)) throw new TypeError("sizeCalculation return invalid (expect positive integer)");
-					} else throw new TypeError("invalid size value (must be positive integer). When maxSize or maxEntrySize is used, sizeCalculation or size must be set.");
+		#k = () => {};
+		#A = () => {};
+		#j = () => {};
+		#M = () => !1;
+		#N() {
+			let e = new p(this.#e);
+			this.#u = 0, this.#b = e, this.#P = (t) => {
+				this.#u -= e[t], e[t] = 0;
+			}, this.#I = (e, t, n, r) => {
+				if (!d(n)) {
+					if (this.#G(t)) return this.backgroundFetchSize;
+					if (r) {
+						if (typeof r != `function`) throw TypeError(`sizeCalculation must be a function`);
+						if (n = r(t, e), !d(n)) throw TypeError(`sizeCalculation return invalid (expect positive integer)`);
+					} else throw TypeError(`invalid size value (must be positive integer). When maxSize or maxEntrySize is used, sizeCalculation or size must be set.`);
 				}
-				return s;
-			}, this.#I = (e, i, s) => {
-				if (t[e] = i, this.#c) {
-					let n = this.#c - t[e];
-					for (; this.#b > n;) this.#P(!0);
+				return n;
+			}, this.#F = (t, n, r) => {
+				if (e[t] = n, this.#t) {
+					let n = this.#t - e[t];
+					for (; this.#u > n;) this.#V(!0);
 				}
-				this.#b += t[e], s && (s.entrySize = i, s.totalCalculatedSize = this.#b);
+				this.#u += e[t], r && (r.entrySize = n, r.totalCalculatedSize = this.#u);
 			};
 		}
-		#C = (t) => {};
-		#I = (t, e, i) => {};
-		#N = (t, e, i, s) => {
-			if (i || s) throw new TypeError("cannot set size without setting maxSize or maxEntrySize on cache");
+		#P = (e) => {};
+		#F = (e, t, n) => {};
+		#I = (e, t, n, r) => {
+			if (n || r) throw TypeError(`cannot set size without setting maxSize or maxEntrySize on cache`);
 			return 0;
 		};
-		*#A({ allowStale: t = this.allowStale } = {}) {
-			if (this.#n) for (let e = this.#h; this.#V(e) && ((t || !this.#p(e)) && (yield e), e !== this.#a);) e = this.#u[e];
+		*#L({ allowStale: e = this.allowStale, once: t = !0 } = {}) {
+			if (this.#c) {
+				let n = this.#l, r = [], i;
+				for (let a = this.#_; this.#z(a);) {
+					let o = !1;
+					if (t && (i === void 0 && n !== this.#l && (i = new Set(r)), i === void 0 ? r.push(a) : i.has(a) ? o = !0 : i.add(a)), o || !e && this.#M(a) || (yield a), a === this.#g) break;
+					a = this.#h[a];
+				}
+			}
 		}
-		*#z({ allowStale: t = this.allowStale } = {}) {
-			if (this.#n) for (let e = this.#a; this.#V(e) && ((t || !this.#p(e)) && (yield e), e !== this.#h);) e = this.#l[e];
+		*#R({ allowStale: e = this.allowStale, once: t = !0 } = {}) {
+			if (this.#c) {
+				let n = this.#l, r = [], i;
+				for (let a = this.#g; this.#z(a);) {
+					let o = !1;
+					t && (i === void 0 && n !== this.#l && (i = new Set(r)), i === void 0 ? r.push(a) : i.has(a) ? o = !0 : i.add(a));
+					let s = a === this.#_;
+					if (o || !e && this.#M(a) || (yield a), a !== this.#_) a = this.#m[a];
+					else if (s || !t) break;
+					else a = this.#g;
+				}
+			}
 		}
-		#V(t) {
-			return t !== void 0 && this.#s.get(this.#i[t]) === t;
+		#z(e) {
+			return e !== void 0 && this.#d.get(this.#f[e]) === e;
 		}
 		*entries() {
-			for (let t of this.#A()) this.#t[t] !== void 0 && this.#i[t] !== void 0 && !this.#e(this.#t[t]) && (yield [this.#i[t], this.#t[t]]);
+			for (let e of this.#L()) this.#p[e] !== void 0 && this.#f[e] !== void 0 && !this.#G(this.#p[e]) && (yield [this.#f[e], this.#p[e]]);
 		}
 		*rentries() {
-			for (let t of this.#z()) this.#t[t] !== void 0 && this.#i[t] !== void 0 && !this.#e(this.#t[t]) && (yield [this.#i[t], this.#t[t]]);
+			for (let e of this.#R()) this.#p[e] !== void 0 && this.#f[e] !== void 0 && !this.#G(this.#p[e]) && (yield [this.#f[e], this.#p[e]]);
 		}
 		*keys() {
-			for (let t of this.#A()) {
-				let e = this.#i[t];
-				e !== void 0 && !this.#e(this.#t[t]) && (yield e);
+			for (let e of this.#L()) {
+				let t = this.#f[e];
+				t !== void 0 && !this.#G(this.#p[e]) && (yield t);
 			}
 		}
 		*rkeys() {
-			for (let t of this.#z()) {
-				let e = this.#i[t];
-				e !== void 0 && !this.#e(this.#t[t]) && (yield e);
+			for (let e of this.#R()) {
+				let t = this.#f[e];
+				t !== void 0 && !this.#G(this.#p[e]) && (yield t);
 			}
 		}
 		*values() {
-			for (let t of this.#A()) this.#t[t] !== void 0 && !this.#e(this.#t[t]) && (yield this.#t[t]);
+			for (let e of this.#L()) this.#p[e] !== void 0 && !this.#G(this.#p[e]) && (yield this.#p[e]);
 		}
 		*rvalues() {
-			for (let t of this.#z()) this.#t[t] !== void 0 && !this.#e(this.#t[t]) && (yield this.#t[t]);
+			for (let e of this.#R()) this.#p[e] !== void 0 && !this.#G(this.#p[e]) && (yield this.#p[e]);
 		}
 		[Symbol.iterator]() {
 			return this.entries();
 		}
-		[Symbol.toStringTag] = "LRUCache";
-		find(t, e = {}) {
-			for (let i of this.#A()) {
-				let s = this.#t[i], n = this.#e(s) ? s.__staleWhileFetching : s;
-				if (n !== void 0 && t(n, this.#i[i], this)) return this.#L(this.#i[i], e);
+		[Symbol.toStringTag] = `LRUCache`;
+		find(e, t = {}) {
+			for (let n of this.#L()) {
+				let r = this.#p[n], i = this.#G(r) ? r.__staleWhileFetching : r;
+				if (i !== void 0 && e(i, this.#f[n], this)) return this.#Y(this.#f[n], t);
 			}
 		}
-		forEach(t, e = this) {
-			for (let i of this.#A()) {
-				let s = this.#t[i], n = this.#e(s) ? s.__staleWhileFetching : s;
-				n !== void 0 && t.call(e, n, this.#i[i], this);
+		forEach(e, t = this) {
+			if (!this.#c) return;
+			let n = this.allowStale, r = this.#l, i = [], a;
+			for (let o = this.#_; this.#z(o);) {
+				let s = !1;
+				if (a === void 0 && r !== this.#l && (a = new Set(i)), a === void 0 ? i.push(o) : a.has(o) ? s = !0 : a.add(o), !s && (n || !this.#M(o))) {
+					let n = this.#p[o], r = this.#G(n) ? n.__staleWhileFetching : n;
+					r !== void 0 && e.call(t, r, this.#f[o], this);
+				}
+				if (o === this.#g) break;
+				o = this.#h[o];
 			}
 		}
-		rforEach(t, e = this) {
-			for (let i of this.#z()) {
-				let s = this.#t[i], n = this.#e(s) ? s.__staleWhileFetching : s;
-				n !== void 0 && t.call(e, n, this.#i[i], this);
+		rforEach(e, t = this) {
+			if (!this.#c) return;
+			let n = this.allowStale, r = this.#l, i = [], a;
+			for (let o = this.#g; this.#z(o);) {
+				let s = !1;
+				a === void 0 && r !== this.#l && (a = new Set(i)), a === void 0 ? i.push(o) : a.has(o) ? s = !0 : a.add(o);
+				let c = o === this.#_;
+				if (!s && (n || !this.#M(o))) {
+					let n = this.#p[o], r = this.#G(n) ? n.__staleWhileFetching : n;
+					r !== void 0 && e.call(t, r, this.#f[o], this);
+				}
+				if (o !== this.#_) o = this.#m[o];
+				else if (c) break;
+				else o = this.#g;
 			}
 		}
 		purgeStale() {
-			let t = !1;
-			for (let e of this.#z({ allowStale: !0 })) this.#p(e) && (this.#v(this.#i[e], "expire"), t = !0);
-			return t;
+			let e = !1;
+			for (let t of this.#R({
+				allowStale: !0,
+				once: !1
+			})) this.#M(t) && (this.#Q(t), e = !0);
+			return e;
 		}
-		info(t) {
-			let e = this.#s.get(t);
-			if (e === void 0) return;
-			let i = this.#t[e], s = this.#e(i) ? i.__staleWhileFetching : i;
-			if (s === void 0) return;
-			let n = { value: s };
-			if (this.#d && this.#F) {
-				let o = this.#d[e], l = this.#F[e];
-				if (o && l) n.ttl = o - (this.#w.now() - l), n.start = Date.now();
+		info(e) {
+			let t = this.#d.get(e);
+			if (t === void 0) return;
+			let n = this.#p[t], r = this.#G(n) ? n.__staleWhileFetching : n;
+			if (r === void 0) return;
+			let i = { value: r };
+			if (this.#S && this.#x) {
+				let e = this.#S[t];
+				if (e) {
+					let n = this.#x[t];
+					i.ttl = e - (this.#s.now() - n), i.start = Date.now();
+				}
 			}
-			return this.#y && (n.size = this.#y[e]), n;
+			return this.#b && (i.size = this.#b[t]), i;
 		}
 		dump() {
-			let t = [];
-			for (let e of this.#A({ allowStale: !0 })) {
-				let i = this.#i[e], s = this.#t[e], n = this.#e(s) ? s.__staleWhileFetching : s;
-				if (n === void 0 || i === void 0) continue;
-				let o = { value: n };
-				if (this.#d && this.#F) {
-					o.ttl = this.#d[e];
-					let l = this.#w.now() - this.#F[e];
-					o.start = Math.floor(Date.now() - l);
+			let e = [];
+			for (let t of this.#L({ allowStale: !0 })) {
+				let n = this.#f[t], r = this.#p[t], i = this.#G(r) ? r.__staleWhileFetching : r;
+				if (i === void 0 || n === void 0) continue;
+				let a = { value: i };
+				if (this.#S && this.#x) {
+					a.ttl = this.#S[t];
+					let e = this.#s.now() - this.#x[t];
+					a.start = Math.floor(Date.now() - e);
 				}
-				this.#y && (o.size = this.#y[e]), t.unshift([i, o]);
+				this.#b && (a.size = this.#b[t]), e.unshift([n, a]);
 			}
-			return t;
+			return e;
 		}
-		load(t) {
+		load(e) {
 			this.clear();
-			for (let [e, i] of t) {
-				if (i.start) {
-					let s = Date.now() - i.start;
-					i.start = this.#w.now() - s;
+			for (let [t, n] of e) {
+				let e = { ...n };
+				if (e.start) {
+					let t = Date.now() - e.start;
+					e.start = this.#s.now() - t;
 				}
-				this.#O(e, i.value, i);
+				this.#B(t, n.value, e);
 			}
 		}
-		set(t, e, i = {}) {
-			let { status: s = g.metrics.hasSubscribers ? {} : void 0 } = i;
-			i.status = s, s && (s.op = "set", s.key = t, e !== void 0 && (s.value = e), s.cache = this);
-			let n = this.#O(t, e, i);
-			return s && g.metrics.hasSubscribers && g.metrics.publish(s), n;
+		set(e, t, n = o) {
+			let { status: i = r.metrics.hasSubscribers ? {} : void 0 } = n;
+			i && (i.op = `set`, i.key = e, t !== void 0 && (i.value = t), i.cache = this);
+			let a = this.#B(e, t, n, void 0, i);
+			return i && r.metrics.hasSubscribers && r.metrics.publish(i), a;
 		}
-		#O(t, e, i, s) {
-			let { ttl: n = this.ttl, start: o, noDisposeOnSet: l = this.noDisposeOnSet, sizeCalculation: h = this.sizeCalculation, status: r } = i, c = this.#e(e);
-			if (e === void 0) return r && (r.set = "deleted"), this.delete(t), this;
-			let { noUpdateTTL: w = this.noUpdateTTL } = i;
-			r && !c && (r.value = e);
-			let y = this.#N(t, e, i.size || 0, h, r);
-			if (this.maxEntrySize && y > this.maxEntrySize) return this.#v(t, "set"), r && (r.set = "miss", r.maxEntrySizeExceeded = !0), this;
-			let d = this.#n === 0 ? void 0 : this.#s.get(t);
-			if (d === void 0) d = this.#n === 0 ? this.#h : this.#_.length !== 0 ? this.#_.pop() : this.#n === this.#o ? this.#P(!1) : this.#n, this.#i[d] = t, this.#t[d] = e, this.#s.set(t, d), this.#l[this.#h] = d, this.#u[d] = this.#h, this.#h = d, this.#n++, this.#I(d, y, r), r && (r.set = "add"), w = !1, this.#R && !c && this.#W?.(e, t, "add");
+		#B(e, t, n, r, i = n.status) {
+			let { ttl: a = this.ttl, start: o, noDisposeOnSet: s = this.noDisposeOnSet, sizeCalculation: c = this.sizeCalculation } = n, l = this.#G(t);
+			if (t === void 0) return i && (i.set = `deleted`), this.delete(e), this;
+			let { noUpdateTTL: u = this.noUpdateTTL } = n;
+			i && !l && (i.value = t);
+			let d = this.#I(e, t, n.size || 0, c, i);
+			if (this.maxEntrySize && d > this.maxEntrySize) return this.#$(e, `set`), i && (i.set = `miss`, i.maxEntrySizeExceeded = !0), this;
+			let f = this.#c === 0 ? void 0 : this.#d.get(e);
+			if (f === void 0) f = this.#c === 0 ? this.#_ : this.#v.length === 0 ? this.#c === this.#e ? this.#V(!1) : this.#c : this.#v.pop(), this.#f[f] = e, this.#p[f] = t, this.#d.set(e, f), this.#m[this.#_] = f, this.#h[f] = this.#_, this.#_ = f, this.#c++, this.#F(f, d, i), i && (i.set = `add`), u = !1, this.#D && !l && this.#r?.(t, e, `add`);
 			else {
-				this.#M(d);
-				let p = this.#t[d];
-				if (e !== p) {
-					if (!l) if (this.#e(p)) {
-						p !== s && p.__abortController.abort(/* @__PURE__ */ new Error("replaced"));
-						let { __staleWhileFetching: f } = p;
-						f !== void 0 && f !== e && (this.#T && this.#m?.(f, t, "set"), this.#f && this.#r?.push([
-							f,
-							t,
-							"set"
-						]));
-					} else this.#T && this.#m?.(p, t, "set"), this.#f && this.#r?.push([
-						p,
-						t,
-						"set"
-					]);
-					if (this.#C(d), this.#I(d, y, r), this.#t[d] = e, !c) {
-						let f = p && this.#e(p) ? p.__staleWhileFetching : p, _ = f === void 0 ? "add" : e !== f ? "replace" : "update";
-						r && (r.set = _, f !== void 0 && (r.oldValue = f)), this.#R && this.onInsert?.(e, t, _);
+				this.#Z(f);
+				let n = this.#p[f];
+				if (t !== n) {
+					if (this.#G(n)) {
+						if (n !== r && n.__abortController.abort(/* @__PURE__ */ Error(`replaced`)), n.__staleWhileFetching === void 0 && (u = !1), !s) {
+							let { __staleWhileFetching: r } = n;
+							r !== void 0 && r !== t && (this.#w && this.#n?.(r, e, `set`), this.#E && this.#y?.push([
+								r,
+								e,
+								`set`
+							]));
+						}
+					} else s || (this.#w && this.#n?.(n, e, `set`), this.#E && this.#y?.push([
+						n,
+						e,
+						`set`
+					]));
+					if (this.#P(f), this.#F(f, d, i), this.#p[f] = t, !l) {
+						let r = n && this.#G(n) ? n.__staleWhileFetching : n, a = r === void 0 ? `add` : t === r ? `update` : `replace`;
+						i && (i.set = a, r !== void 0 && (i.oldValue = r)), this.#D && this.onInsert?.(t, e, a);
 					}
-				} else c || (r && (r.set = "update"), this.#R && this.onInsert?.(e, t, "update"));
+				} else l || (this.#P(f), this.#F(f, d, i), i && (i.set = `update`), this.#D && this.onInsert?.(t, e, `update`));
 			}
-			if (n !== 0 && !this.#d && this.#k(), this.#d && (w || this.#H(d, n, o), r && this.#E(r, d)), !l && this.#f && this.#r) {
-				let p = this.#r, f;
-				for (; f = p?.shift();) this.#S?.(...f);
+			if (a !== 0 && !this.#S && this.#O(), this.#S && (u || this.#j(f, a, o), i && this.#A(i, f)), this.#E && this.#y) {
+				let e = this.#y, t;
+				for (; t = e?.shift();) this.#i?.(...t);
 			}
 			return this;
 		}
 		pop() {
 			try {
-				for (; this.#n;) {
-					let t = this.#t[this.#a];
-					if (this.#P(!0), this.#e(t)) {
-						if (t.__staleWhileFetching) return t.__staleWhileFetching;
-					} else if (t !== void 0) return t;
+				for (; this.#c;) {
+					let e = this.#p[this.#g];
+					if (this.#V(!0), this.#G(e)) {
+						if (e.__staleWhileFetching !== void 0) return e.__staleWhileFetching;
+					} else if (e !== void 0) return e;
 				}
 			} finally {
-				if (this.#f && this.#r) {
-					let t = this.#r, e;
-					for (; e = t?.shift();) this.#S?.(...e);
+				if (this.#E && this.#y) {
+					let e = this.#y, t;
+					for (; t = e?.shift();) this.#i?.(...t);
 				}
 			}
 		}
-		#P(t) {
-			let e = this.#a, i = this.#i[e], s = this.#t[e], n = this.#e(s);
-			n && s.__abortController.abort(/* @__PURE__ */ new Error("evicted"));
-			let o = n ? s.__staleWhileFetching : s;
-			return (this.#T || this.#f) && o !== void 0 && (this.#T && this.#m?.(o, i, "evict"), this.#f && this.#r?.push([
-				o,
-				i,
-				"evict"
-			])), this.#C(e), this.#g?.[e] && (clearTimeout(this.#g[e]), this.#g[e] = void 0), t && (this.#i[e] = void 0, this.#t[e] = void 0, this.#_.push(e)), this.#n === 1 ? (this.#a = this.#h = 0, this.#_.length = 0) : this.#a = this.#l[e], this.#s.delete(i), this.#n--, e;
+		#V(e) {
+			let t = this.#g;
+			this.#l++;
+			let n = this.#f[t], r = this.#p[t], i = this.#G(r);
+			i && r.__abortController.abort(/* @__PURE__ */ Error(`evicted`));
+			let a = i ? r.__staleWhileFetching : r;
+			return (this.#w || this.#E) && a !== void 0 && (this.#w && this.#n?.(a, n, `evict`), this.#E && this.#y?.push([
+				a,
+				n,
+				`evict`
+			])), this.#P(t), this.#C?.[t] && (clearTimeout(this.#C[t]), this.#C[t] = void 0), e && (this.#f[t] = void 0, this.#p[t] = void 0, this.#v.push(t)), this.#c === 1 ? (this.#g = this.#_ = 0, this.#v.length = 0) : this.#g = this.#m[t], this.#d.delete(n), this.#c--, t;
 		}
-		has(t, e = {}) {
-			let { status: i = g.metrics.hasSubscribers ? {} : void 0 } = e;
-			e.status = i, i && (i.op = "has", i.key = t, i.cache = this);
-			let s = this.#Y(t, e);
-			return g.metrics.hasSubscribers && g.metrics.publish(i), s;
+		has(e, t = {}) {
+			let { status: n = r.metrics.hasSubscribers ? {} : void 0 } = t;
+			n && (n.op = `has`, n.key = e, n.cache = this);
+			let i = this.#H(e, t, n);
+			return r.metrics.hasSubscribers && r.metrics.publish(n), i;
 		}
-		#Y(t, e = {}) {
-			let { updateAgeOnHas: i = this.updateAgeOnHas, status: s } = e, n = this.#s.get(t);
-			if (n !== void 0) {
-				let o = this.#t[n];
-				if (this.#e(o) && o.__staleWhileFetching === void 0) return !1;
-				if (this.#p(n)) s && (s.has = "stale", this.#E(s, n));
-				else return i && this.#D(n), s && (s.has = "hit", this.#E(s, n)), !0;
-			} else s && (s.has = "miss");
+		#H(e, t = {}, n = t.status) {
+			let { updateAgeOnHas: r = this.updateAgeOnHas } = t, i = this.#d.get(e);
+			if (i !== void 0) {
+				let e = this.#p[i];
+				if (this.#G(e) && e.__staleWhileFetching === void 0) return !1;
+				if (this.#M(i)) n && (n.has = `stale`, this.#A(n, i));
+				else return r && this.#k(i), n && (n.has = `hit`, this.#A(n, i)), !0;
+			} else n && (n.has = `miss`);
 			return !1;
 		}
-		peek(t, e = {}) {
-			let { status: i = C() ? {} : void 0 } = e;
-			i && (i.op = "peek", i.key = t, i.cache = this), e.status = i;
-			let s = this.#J(t, e);
-			return g.metrics.hasSubscribers && g.metrics.publish(i), s;
+		peek(e, t = {}) {
+			let { status: n = a() ? {} : void 0 } = t;
+			n && (n.op = `peek`, n.key = e, n.cache = this);
+			let i = this.#U(e, t, n);
+			return r.metrics.hasSubscribers && r.metrics.publish(n), i;
 		}
-		#J(t, e) {
-			let { status: i, allowStale: s = this.allowStale } = e, n = this.#s.get(t);
-			if (n === void 0 || !s && this.#p(n)) {
-				i && (i.peek = n === void 0 ? "miss" : "stale");
+		#U(e, t, n = t.status) {
+			let { allowStale: r = this.allowStale } = t, i = this.#d.get(e);
+			if (i === void 0 || !r && this.#M(i)) {
+				n && (n.peek = i === void 0 ? `miss` : `stale`);
 				return;
 			}
-			let o = this.#t[n], l = this.#e(o) ? o.__staleWhileFetching : o;
-			return i && (l !== void 0 ? (i.peek = "hit", i.value = l) : i.peek = "miss"), l;
+			let a = this.#p[i], o = this.#G(a) ? a.__staleWhileFetching : a;
+			return n && (o === void 0 ? n.peek = `miss` : (n.peek = `hit`, n.value = o)), o;
 		}
-		#G(t, e, i, s) {
-			let n = e === void 0 ? void 0 : this.#t[e];
-			if (this.#e(n)) return n;
-			let o = new AbortController(), { signal: l } = i;
-			l?.addEventListener("abort", () => o.abort(l.reason), { signal: o.signal });
-			let h = {
-				signal: o.signal,
-				options: i,
-				context: s
-			}, r = (f, _ = !1) => {
-				let { aborted: a } = o.signal, S = i.ignoreFetchAbort && f !== void 0, F = i.ignoreFetchAbort || !!(i.allowStaleOnFetchAbort && f !== void 0);
-				if (i.status && (a && !_ ? (i.status.fetchAborted = !0, i.status.fetchError = o.signal.reason, S && (i.status.fetchAbortIgnored = !0)) : i.status.fetchResolved = !0), a && !S && !_) return w(o.signal.reason, F);
-				let b = d, m = this.#t[e];
-				return (m === d || m === void 0 && S && _) && (f === void 0 ? b.__staleWhileFetching !== void 0 ? this.#t[e] = b.__staleWhileFetching : this.#v(t, "fetch") : (i.status && (i.status.fetchUpdated = !0), this.#O(t, f, h.options, b))), f;
-			}, c = (f) => (i.status && (i.status.fetchRejected = !0, i.status.fetchError = f), w(f, !1)), w = (f, _) => {
-				let { aborted: a } = o.signal, S = a && i.allowStaleOnFetchAbort, F = S || i.allowStaleOnFetchRejection, b = F || i.noDeleteOnFetchRejection, m = d;
-				if (this.#t[e] === d && (!b || !_ && m.__staleWhileFetching === void 0 ? this.#v(t, "fetch") : S || (this.#t[e] = m.__staleWhileFetching)), F) return i.status && m.__staleWhileFetching !== void 0 && (i.status.returnedStale = !0), m.__staleWhileFetching;
-				if (m.__returned === m) throw f;
-			}, y = (f, _) => {
-				let a = this.#x?.(t, n, h);
-				o.signal.addEventListener("abort", () => {
-					(!i.ignoreFetchAbort || i.allowStaleOnFetchAbort) && (f(void 0), i.allowStaleOnFetchAbort && (f = (S) => r(S, !0)));
-				}), a && a instanceof Promise ? a.then((S) => f(S === void 0 ? void 0 : S), _) : a !== void 0 && f(a);
+		#W(e, t, n, r) {
+			let i = t === void 0 ? void 0 : this.#p[t];
+			if (this.#G(i)) return i;
+			let a = new AbortController(), { signal: o } = n, s = () => a.abort(o?.reason), c, l = () => {
+				o?.removeEventListener(`abort`, s), c && a.signal.removeEventListener(`abort`, c);
 			};
-			i.status && (i.status.fetchDispatched = !0);
-			let d = new Promise(y).then(r, c), p = Object.assign(d, {
-				__abortController: o,
-				__staleWhileFetching: n,
+			o?.aborted ? a.abort(o.reason) : o?.addEventListener(`abort`, s);
+			let u = {
+				signal: a.signal,
+				options: n,
+				context: r
+			}, d = !1, f, p = (r, i = !1) => {
+				if (!f) return queueMicrotask(() => p(r, i)), r;
+				if (d && !i) return n.status && (n.status.fetchTimedOut = !0, n.status.returnedStale = !0), f.__staleWhileFetching;
+				l();
+				let { aborted: o } = a.signal, s = n.ignoreFetchAbort && r !== void 0, c = n.ignoreFetchAbort || !!(n.allowStaleOnFetchAbort && r !== void 0);
+				if (n.status && (o && !i ? (n.status.fetchAborted = !0, n.status.fetchError = a.signal.reason, s && (n.status.fetchAbortIgnored = !0)) : n.status.fetchResolved = !0), o && !s && !i) return h(a.signal.reason, c);
+				let m = f, g = this.#p[t];
+				return (g === f || g === void 0 && s && i) && (r === void 0 ? m.__staleWhileFetching === void 0 ? this.#$(e, `fetch`) : this.#p[t] = m.__staleWhileFetching : (n.status && (n.status.fetchUpdated = !0), this.#B(e, r, u.options, m))), r;
+			}, m = (e) => (l(), n.status && (n.status.fetchRejected = !0, n.status.fetchError = e), h(e, !1)), h = (r, i) => {
+				let { aborted: o } = a.signal, s = o && n.allowStaleOnFetchAbort, c = s || n.allowStaleOnFetchRejection, l = c || n.noDeleteOnFetchRejection, u = f;
+				if (this.#p[t] === f && (!l || u.__staleWhileFetching === void 0 && !(i && s) ? this.#$(e, `fetch`) : s || (this.#p[t] = u.__staleWhileFetching)), c) return n.status && u.__staleWhileFetching !== void 0 && (n.status.returnedStale = !0), u.__staleWhileFetching;
+				if (u.__returned === u) throw r;
+			}, g = () => {
+				if (l(), this.#p[t] !== f) return;
+				let r = f;
+				(n.noDeleteOnFetchRejection || n.allowStaleOnFetchRejection) && r.__staleWhileFetching !== void 0 ? this.#p[t] = r.__staleWhileFetching : this.#$(e, `fetch`);
+			}, _ = (t, r) => {
+				let o = this.#a?.(e, i, u), s, { staleFetchTimeout: f } = n;
+				f && i !== void 0 && o instanceof Promise && (s = setTimeout(() => {
+					d = !0, t(void 0), t = (e) => p(e, !0), r = g;
+				}, f)).unref && s.unref(), c = () => {
+					l(), d || (!n.ignoreFetchAbort || n.allowStaleOnFetchAbort) && (clearTimeout(s), t(void 0), n.allowStaleOnFetchAbort && (t = (e) => p(e, !0), r = g));
+				};
+				let m = c;
+				a.signal.addEventListener(`abort`, m), a.signal.aborted && m(), o && o instanceof Promise ? o.then((e) => {
+					clearTimeout(s), t(e === void 0 ? void 0 : e);
+				}, (e) => {
+					clearTimeout(s), r(e);
+				}) : t(o === void 0 ? void 0 : o);
+			};
+			n.status && (n.status.fetchDispatched = !0), f = new Promise(_).then(p, m);
+			let v = Object.assign(f, {
+				__abortController: a,
+				__staleWhileFetching: i,
 				__returned: void 0
 			});
-			return e === void 0 ? (this.#O(t, p, {
-				...h.options,
-				status: void 0
-			}), e = this.#s.get(t)) : this.#t[e] = p, p;
+			return t === void 0 ? (this.#B(e, v, {
+				...u.options,
+				status: void 0,
+				ttl: 0
+			}), t = this.#d.get(e)) : this.#p[t] = v, v;
 		}
-		#e(t) {
-			if (!this.#U) return !1;
-			let e = t;
-			return !!e && e instanceof Promise && e.hasOwnProperty("__staleWhileFetching") && e.__abortController instanceof AbortController;
+		#G(e) {
+			if (!this.#T) return !1;
+			let t = e;
+			return !!t && t instanceof Promise && Object.hasOwn(t, `__staleWhileFetching`) && t.__abortController instanceof AbortController;
 		}
-		fetch(t, e = {}) {
-			let i = g.tracing.hasSubscribers, { status: s = C() ? {} : void 0 } = e;
-			e.status = s, s && e.context && (s.context = e.context);
-			let n = this.#q(t, e);
-			return s && i && (s.trace = !0, g.tracing.tracePromise(() => n, s).catch(() => {})), n;
+		fetch(e, t = {}) {
+			let n = r.tracing.hasSubscribers, { status: i = a() ? {} : void 0 } = t;
+			i && t.context !== void 0 && (i.context = t.context);
+			let o = this.#K(e, t, i);
+			return i && n && (i.trace = !0, r.tracing.tracePromise(() => o, i).catch(() => {})), o;
 		}
-		async #q(t, e = {}) {
-			let { allowStale: i = this.allowStale, updateAgeOnGet: s = this.updateAgeOnGet, noDeleteOnStaleGet: n = this.noDeleteOnStaleGet, ttl: o = this.ttl, noDisposeOnSet: l = this.noDisposeOnSet, size: h = 0, sizeCalculation: r = this.sizeCalculation, noUpdateTTL: c = this.noUpdateTTL, noDeleteOnFetchRejection: w = this.noDeleteOnFetchRejection, allowStaleOnFetchRejection: y = this.allowStaleOnFetchRejection, ignoreFetchAbort: d = this.ignoreFetchAbort, allowStaleOnFetchAbort: p = this.allowStaleOnFetchAbort, context: f, forceRefresh: _ = !1, status: a, signal: S } = e;
-			if (a && (a.op = "fetch", a.key = t, _ && (a.forceRefresh = !0), a.cache = this), !this.#U) return a && (a.fetch = "get"), this.#L(t, {
-				allowStale: i,
-				updateAgeOnGet: s,
-				noDeleteOnStaleGet: n,
-				status: a
+		async #K(e, t = {}, n = t.status) {
+			let { allowStale: r = this.allowStale, updateAgeOnGet: i = this.updateAgeOnGet, noDeleteOnStaleGet: a = this.noDeleteOnStaleGet, ttl: o = this.ttl, noDisposeOnSet: s = this.noDisposeOnSet, size: c = 0, sizeCalculation: l = this.sizeCalculation, noUpdateTTL: u = this.noUpdateTTL, noDeleteOnFetchRejection: d = this.noDeleteOnFetchRejection, allowStaleOnFetchRejection: f = this.allowStaleOnFetchRejection, ignoreFetchAbort: p = this.ignoreFetchAbort, allowStaleOnFetchAbort: m = this.allowStaleOnFetchAbort, staleFetchTimeout: h = this.staleFetchTimeout, context: g, forceRefresh: _ = !1, signal: v } = t;
+			if (n && (n.op = `fetch`, n.key = e, _ && (n.forceRefresh = !0), n.cache = this), !this.#T) return n && (n.fetch = `get`), this.#Y(e, {
+				allowStale: r,
+				updateAgeOnGet: i,
+				noDeleteOnStaleGet: a,
+				status: n
 			});
-			let F = {
-				allowStale: i,
-				updateAgeOnGet: s,
-				noDeleteOnStaleGet: n,
+			let y = {
+				allowStale: r,
+				updateAgeOnGet: i,
+				noDeleteOnStaleGet: a,
 				ttl: o,
-				noDisposeOnSet: l,
-				size: h,
-				sizeCalculation: r,
-				noUpdateTTL: c,
-				noDeleteOnFetchRejection: w,
-				allowStaleOnFetchRejection: y,
-				allowStaleOnFetchAbort: p,
-				ignoreFetchAbort: d,
-				status: a,
-				signal: S
-			}, b = this.#s.get(t);
+				noDisposeOnSet: s,
+				size: c,
+				sizeCalculation: l,
+				noUpdateTTL: u,
+				noDeleteOnFetchRejection: d,
+				allowStaleOnFetchRejection: f,
+				allowStaleOnFetchAbort: m,
+				ignoreFetchAbort: p,
+				staleFetchTimeout: h,
+				status: n,
+				signal: v
+			}, b = this.#d.get(e);
 			if (b === void 0) {
-				a && (a.fetch = "miss");
-				let m = this.#G(t, b, F, f);
-				return m.__returned = m;
-			} else {
-				let m = this.#t[b];
-				if (this.#e(m)) {
-					let E = i && m.__staleWhileFetching !== void 0;
-					return a && (a.fetch = "inflight", E && (a.returnedStale = !0)), E ? m.__staleWhileFetching : m.__returned = m;
+				n && (n.fetch = `miss`);
+				let t = this.#W(e, b, y, g);
+				return t.__returned = t;
+			}
+			{
+				let t = this.#p[b];
+				if (this.#G(t)) {
+					let e = r && t.__staleWhileFetching !== void 0;
+					return n && (n.fetch = `inflight`, e && (n.returnedStale = !0)), e ? t.__staleWhileFetching : t.__returned = t;
 				}
-				let A = this.#p(b);
-				if (!_ && !A) return a && (a.fetch = "hit"), this.#M(b), s && this.#D(b), a && this.#E(a, b), m;
-				let z = this.#G(t, b, F, f), v = z.__staleWhileFetching !== void 0 && i;
-				return a && (a.fetch = A ? "stale" : "refresh", v && A && (a.returnedStale = !0)), v ? z.__staleWhileFetching : z.__returned = z;
+				let a = this.#M(b);
+				if (!_ && !a) return n && (n.fetch = `hit`), this.#Z(b), i && this.#k(b), n && this.#A(n, b), t;
+				let o = this.#W(e, b, y, g), s = o.__staleWhileFetching !== void 0 && r;
+				return n && (n.fetch = a ? `stale` : `refresh`, s && a && (n.returnedStale = !0)), s ? o.__staleWhileFetching : o.__returned = o;
 			}
 		}
-		forceFetch(t, e = {}) {
-			let i = g.tracing.hasSubscribers, { status: s = C() ? {} : void 0 } = e;
-			e.status = s, s && e.context && (s.context = e.context);
-			let n = this.#K(t, e);
-			return s && i && (s.trace = !0, g.tracing.tracePromise(() => n, s).catch(() => {})), n;
+		forceFetch(e, t = {}) {
+			let n = r.tracing.hasSubscribers, { status: i = a() ? {} : void 0 } = t;
+			i && t.context !== void 0 && (i.context = t.context);
+			let o = this.#q(e, t, i);
+			return i && n && (i.trace = !0, r.tracing.tracePromise(() => o, i).catch(() => {})), o;
 		}
-		async #K(t, e = {}) {
-			let i = await this.#q(t, e);
-			if (i === void 0) throw new Error("fetch() returned undefined");
-			return i;
+		async #q(e, t = {}, n = t.status) {
+			let r = await this.#K(e, t, n);
+			if (r === void 0) throw Error(`fetch() returned undefined`);
+			return r;
 		}
-		memo(t, e = {}) {
-			let { status: i = g.metrics.hasSubscribers ? {} : void 0 } = e;
-			e.status = i, i && (i.op = "memo", i.key = t, e.context && (i.context = e.context), i.cache = this);
-			let s = this.#Q(t, e);
-			return i && (i.value = s), g.metrics.hasSubscribers && g.metrics.publish(i), s;
+		memo(e, t = {}) {
+			let { status: n = r.metrics.hasSubscribers ? {} : void 0 } = t;
+			n && (n.op = `memo`, n.key = e, t.context !== void 0 && (n.context = t.context), n.cache = this);
+			let i = this.#J(e, t, n);
+			return n && (n.value = i), r.metrics.hasSubscribers && r.metrics.publish(n), i;
 		}
-		#Q(t, e = {}) {
-			let i = this.#j;
-			if (!i) throw new Error("no memoMethod provided to constructor");
-			let { context: s, status: n, forceRefresh: o, ...l } = e;
-			n && o && (n.forceRefresh = !0);
-			let h = this.#L(t, l), r = o || h === void 0;
-			if (n && (n.memo = r ? "miss" : "hit", r || (n.value = h)), !r) return h;
-			let c = i(t, h, {
-				options: l,
-				context: s
+		#J(e, t = {}, n = t.status) {
+			let r = this.#o;
+			if (!r) throw Error(`no memoMethod provided to constructor`);
+			let { context: i, status: a = n, forceRefresh: o, ...s } = t;
+			a && o && (a.forceRefresh = !0);
+			let c = this.#Y(e, s), l = o || c === void 0;
+			if (a && (a.memo = l ? `miss` : `hit`, l || (a.value = c)), !l) return c;
+			let u = r(e, c, {
+				options: s,
+				context: i
 			});
-			return n && (n.value = c), this.#O(t, c, l), c;
+			return a && (a.value = u), this.#B(e, u, s), u;
 		}
-		get(t, e = {}) {
-			let { status: i = g.metrics.hasSubscribers ? {} : void 0 } = e;
-			e.status = i, i && (i.op = "get", i.key = t, i.cache = this);
-			let s = this.#L(t, e);
-			return i && (s !== void 0 && (i.value = s), g.metrics.hasSubscribers && g.metrics.publish(i)), s;
+		get(e, t = o) {
+			let { status: n = r.metrics.hasSubscribers ? {} : void 0 } = t;
+			n && (n.op = `get`, n.key = e, n.cache = this);
+			let i = this.#Y(e, t, n);
+			return n && (i !== void 0 && (n.value = i), r.metrics.hasSubscribers && r.metrics.publish(n)), i;
 		}
-		#L(t, e = {}) {
-			let { allowStale: i = this.allowStale, updateAgeOnGet: s = this.updateAgeOnGet, noDeleteOnStaleGet: n = this.noDeleteOnStaleGet, status: o } = e, l = this.#s.get(t);
-			if (l === void 0) {
-				o && (o.get = "miss");
+		#Y(e, t = {}, n = t.status) {
+			let { allowStale: r = this.allowStale, updateAgeOnGet: i = this.updateAgeOnGet, noDeleteOnStaleGet: a = this.noDeleteOnStaleGet } = t, o = this.#d.get(e);
+			if (o === void 0) {
+				n && (n.get = `miss`);
 				return;
 			}
-			let h = this.#t[l], r = this.#e(h);
-			return o && this.#E(o, l), this.#p(l) ? r ? (o && (o.get = "stale-fetching"), i && h.__staleWhileFetching !== void 0 ? (o && (o.returnedStale = !0), h.__staleWhileFetching) : void 0) : (n || this.#v(t, "expire"), o && (o.get = "stale"), i ? (o && (o.returnedStale = !0), h) : void 0) : (o && (o.get = r ? "fetching" : "hit"), this.#M(l), s && this.#D(l), r ? h.__staleWhileFetching : h);
+			let s = this.#p[o], c = this.#G(s);
+			return n && this.#A(n, o), this.#M(o) ? c ? (n && (n.get = `stale-fetching`), r && s.__staleWhileFetching !== void 0 ? (n && (n.returnedStale = !0), s.__staleWhileFetching) : void 0) : (a || this.#$(e, `expire`), n && (n.get = `stale`), r ? (n && (n.returnedStale = !0), s) : void 0) : (n && (n.get = c ? `fetching` : `hit`), this.#Z(o), i && this.#k(o), c ? s.__staleWhileFetching : s);
 		}
-		#B(t, e) {
-			this.#u[e] = t, this.#l[t] = e;
+		#X(e, t) {
+			this.#h[t] = e, this.#m[e] = t;
 		}
-		#M(t) {
-			t !== this.#h && (t === this.#a ? this.#a = this.#l[t] : this.#B(this.#u[t], this.#l[t]), this.#B(this.#h, t), this.#h = t);
+		#Z(e) {
+			e !== this.#_ && (this.#l++, e === this.#g ? this.#g = this.#m[e] : this.#X(this.#h[e], this.#m[e]), this.#X(this.#_, e), this.#_ = e);
 		}
-		delete(t) {
-			return this.#v(t, "delete");
+		delete(e) {
+			return this.#$(e, `delete`);
 		}
-		#v(t, e) {
-			g.metrics.hasSubscribers && g.metrics.publish({
-				op: "delete",
-				delete: e,
-				key: t,
+		#Q(e) {
+			let t = this.#f[e], n = this.#p[e];
+			if (!this.#G(n)) {
+				this.#$(t, `expire`);
+				return;
+			}
+			let r = n.__staleWhileFetching;
+			n.__staleWhileFetching = void 0, this.#j(e, 0), this.#w && this.#n?.(r, t, `expire`), this.#E && this.#i?.(r, t, `expire`);
+		}
+		#$(e, t) {
+			r.metrics.hasSubscribers && r.metrics.publish({
+				op: `delete`,
+				delete: t,
+				key: e,
 				cache: this
 			});
-			let i = !1;
-			if (this.#n !== 0) {
-				let s = this.#s.get(t);
-				if (s !== void 0) if (this.#g?.[s] && (clearTimeout(this.#g[s]), this.#g[s] = void 0), i = !0, this.#n === 1) this.#$(e);
-				else {
-					this.#C(s);
-					let n = this.#t[s];
-					if (this.#e(n) ? n.__abortController.abort(/* @__PURE__ */ new Error("deleted")) : (this.#T || this.#f) && (this.#T && this.#m?.(n, t, e), this.#f && this.#r?.push([
-						n,
-						t,
-						e
-					])), this.#s.delete(t), this.#i[s] = void 0, this.#t[s] = void 0, s === this.#h) this.#h = this.#u[s];
-					else if (s === this.#a) this.#a = this.#l[s];
+			let n = !1;
+			if (this.#c !== 0) {
+				let r = this.#d.get(e);
+				if (r !== void 0) {
+					if (this.#C?.[r] && (clearTimeout(this.#C[r]), this.#C[r] = void 0), n = !0, this.#l++, this.#c === 1) this.#ee(t);
 					else {
-						let o = this.#u[s];
-						this.#l[o] = this.#l[s];
-						let l = this.#l[s];
-						this.#u[l] = this.#u[s];
+						this.#P(r);
+						let n = this.#p[r], i = this.#G(n);
+						i && n.__abortController.abort(/* @__PURE__ */ Error(`deleted`));
+						let a = i ? n.__staleWhileFetching : n;
+						if (a !== void 0 && (this.#w || this.#E) && (this.#w && this.#n?.(a, e, t), this.#E && this.#y?.push([
+							a,
+							e,
+							t
+						])), this.#d.delete(e), this.#f[r] = void 0, this.#p[r] = void 0, r === this.#_) this.#_ = this.#h[r];
+						else if (r === this.#g) this.#g = this.#m[r];
+						else {
+							let e = this.#h[r];
+							this.#m[e] = this.#m[r];
+							let t = this.#m[r];
+							this.#h[t] = this.#h[r];
+						}
+						this.#c--, this.#v.push(r);
 					}
-					this.#n--, this.#_.push(s);
 				}
 			}
-			if (this.#f && this.#r?.length) {
-				let s = this.#r, n;
-				for (; n = s?.shift();) this.#S?.(...n);
+			if (this.#E && this.#y?.length) {
+				let e = this.#y, t;
+				for (; t = e?.shift();) this.#i?.(...t);
 			}
-			return i;
+			return n;
 		}
 		clear() {
-			return this.#$("delete");
+			return this.#ee(`delete`);
 		}
-		#$(t) {
-			for (let e of this.#z({ allowStale: !0 })) {
-				let i = this.#t[e];
-				if (this.#e(i)) i.__abortController.abort(/* @__PURE__ */ new Error("deleted"));
-				else {
-					let s = this.#i[e];
-					this.#T && this.#m?.(i, s, t), this.#f && this.#r?.push([
+		#ee(e) {
+			this.#l++;
+			for (let t of this.#R({ allowStale: !0 })) {
+				let n = this.#p[t], r = this.#G(n);
+				r && n.__abortController.abort(/* @__PURE__ */ Error(`deleted`));
+				let i = r ? n.__staleWhileFetching : n;
+				if (i !== void 0) {
+					let n = this.#f[t];
+					this.#w && this.#n?.(i, n, e), this.#E && this.#y?.push([
 						i,
-						s,
-						t
+						n,
+						e
 					]);
 				}
 			}
-			if (this.#s.clear(), this.#t.fill(void 0), this.#i.fill(void 0), this.#d && this.#F) {
-				this.#d.fill(0), this.#F.fill(0);
-				for (let e of this.#g ?? []) e !== void 0 && clearTimeout(e);
-				this.#g?.fill(void 0);
+			if (this.#d.clear(), this.#p.fill(void 0), this.#f.fill(void 0), this.#S && this.#x) {
+				this.#S.fill(0), this.#x.fill(0);
+				for (let e of this.#C ?? []) e !== void 0 && clearTimeout(e);
+				this.#C?.fill(void 0);
 			}
-			if (this.#y && this.#y.fill(0), this.#a = 0, this.#h = 0, this.#_.length = 0, this.#b = 0, this.#n = 0, this.#f && this.#r) {
-				let e = this.#r, i;
-				for (; i = e?.shift();) this.#S?.(...i);
+			if (this.#b && this.#b.fill(0), this.#g = 0, this.#_ = 0, this.#v.length = 0, this.#u = 0, this.#c = 0, this.#E && this.#y) {
+				let e = this.#y, t;
+				for (; t = e?.shift();) this.#i?.(...t);
 			}
 		}
 	};
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/glob@13.0.6/node_modules/glob/dist/commonjs/index.min.js
-var require_index_min = /* @__PURE__ */ require_rolldown_runtime.__commonJSMin(((exports) => {
+// ../../node_modules/.pnpm/glob@13.0.7/node_modules/glob/dist/commonjs/index.min.js
+var require_index_min = /* @__PURE__ */ __commonJSMin(((exports) => {
 	var R = (n, t) => () => (t || n((t = { exports: {} }).exports, t), t.exports);
 	var Ge = R((Y) => {
 		"use strict";
@@ -3708,7 +2381,7 @@ globstar while`, t, d, e, u, m), this.matchOne(t.slice(d), e.slice(u), s)) retur
 		var ds = typeof process == "object" && process ? process : {
 			stdout: null,
 			stderr: null
-		}, _e = require("node:events"), ws = nr(require("node:stream")), hr = require("node:string_decoder"), or = (n) => !!n && typeof n == "object" && (n instanceof qt || n instanceof ws.default || (0, P.isReadable)(n) || (0, P.isWritable)(n));
+		}, _e = (/* @__PURE__ */ __require())("node:events"), ws = nr((/* @__PURE__ */ __require())("node:stream")), hr = (/* @__PURE__ */ __require())("node:string_decoder"), or = (n) => !!n && typeof n == "object" && (n instanceof qt || n instanceof ws.default || (0, P.isReadable)(n) || (0, P.isWritable)(n));
 		P.isStream = or;
 		var ar = (n) => !!n && typeof n == "object" && n instanceof _e.EventEmitter && typeof n.pipe == "function" && n.pipe !== ws.default.Writable.prototype.pipe;
 		P.isReadable = ar;
@@ -3852,8 +2525,8 @@ globstar while`, t, d, e, u, m), this.matchOne(t.slice(d), e.slice(u), s)) retur
 				return this[k] ? this[C] -= 1 : this[C] -= this[T][0].length, this[T].shift();
 			}
 			[Gt](t = !1) {
-				do				;
-while (this[ms](this[zt]()) && this[T].length);
+				do;
+				while (this[ms](this[zt]()) && this[T].length);
 				!t && !this[T].length && !this[$] && this.emit("drain");
 			}
 			[ms](t) {
@@ -4064,7 +2737,7 @@ while (this[ms](this[zt]()) && this[T].length);
 		};
 		Object.defineProperty(_, "__esModule", { value: !0 });
 		_.PathScurry = _.Path = _.PathScurryDarwin = _.PathScurryPosix = _.PathScurryWin32 = _.PathScurryBase = _.PathPosix = _.PathWin32 = _.PathBase = _.ChildrenCache = _.ResolveCache = void 0;
-		var Qt = fs(), Yt = require("node:path"), yr = require("node:url"), pt = require("fs"), Sr = br(require("node:fs")), vr = pt.realpathSync.native, Ht = require("node:fs/promises"), bs = Oe(), mt = {
+		var Qt = fs(), Yt = (/* @__PURE__ */ __require())("node:path"), yr = (/* @__PURE__ */ __require())("node:url"), pt = (/* @__PURE__ */ __require())("fs"), Sr = br((/* @__PURE__ */ __require())("node:fs")), vr = pt.realpathSync.native, Ht = (/* @__PURE__ */ __require())("node:fs/promises"), bs = Oe(), mt = {
 			lstatSync: pt.lstatSync,
 			readdir: pt.readdir,
 			readdirSync: pt.readdirSync,
@@ -5184,7 +3857,7 @@ while (this[ms](this[zt]()) && this[T].length);
 				for (; !this.paused && (t = this.#t.shift());) t();
 			}
 			onResume(t) {
-				this.signal?.aborted || (this.paused ? this.#t.push(t) : t());
+				this.paused ? this.#t.push(t) : t();
 			}
 			async matchCheck(t, e) {
 				if (e && this.opts.nodir) return;
@@ -5244,11 +3917,12 @@ while (this[ms](this[zt]()) && this[T].length);
 				i && this.matchFinish(i, e);
 			}
 			walkCB(t, e, s) {
-				this.signal?.aborted && s(), this.walkCB2(t, e, new Ns.Processor(this.opts), s);
+				if (this.signal?.aborted) return s();
+				this.walkCB2(t, e, new Ns.Processor(this.opts), s);
 			}
 			walkCB2(t, e, s, i) {
-				if (this.#h(t)) return i();
-				if (this.signal?.aborted && i(), this.paused) {
+				if (this.#h(t) || this.signal?.aborted) return i();
+				if (this.paused) {
 					this.onResume(() => this.walkCB2(t, e, s, i));
 					return;
 				}
@@ -5275,11 +3949,12 @@ while (this[ms](this[zt]()) && this[T].length);
 				h();
 			}
 			walkCBSync(t, e, s) {
-				this.signal?.aborted && s(), this.walkCB2Sync(t, e, new Ns.Processor(this.opts), s);
+				if (this.signal?.aborted) return s();
+				this.walkCB2Sync(t, e, new Ns.Processor(this.opts), s);
 			}
 			walkCB2Sync(t, e, s, i) {
-				if (this.#h(t)) return i();
-				if (this.signal?.aborted && i(), this.paused) {
+				if (this.#h(t) || this.signal?.aborted) return i();
+				if (this.paused) {
 					this.onResume(() => this.walkCB2Sync(t, e, s, i));
 					return;
 				}
@@ -5358,7 +4033,7 @@ while (this[ms](this[zt]()) && this[T].length);
 		"use strict";
 		Object.defineProperty(oe, "__esModule", { value: !0 });
 		oe.Glob = void 0;
-		var Dr = H(), Fr = require("node:url"), ne = Ms(), jr = Re(), he = Ls(), Nr = typeof process == "object" && process && typeof process.platform == "string" ? process.platform : "linux", Fe = class {
+		var Dr = H(), Fr = (/* @__PURE__ */ __require())("node:url"), ne = Ms(), jr = Re(), he = Ls(), Nr = typeof process == "object" && process && typeof process.platform == "string" ? process.platform : "linux", Fe = class {
 			absolute;
 			cwd;
 			root;
@@ -5497,10 +4172,7 @@ while (this[ms](this[zt]()) && this[T].length);
 	exports.globSync = We;
 	exports.globIterateSync = Tt;
 	exports.globIterate = Be;
-	var Ws = H();
-	var tt = je();
-	var Br = Ne();
-	var Is = H();
+	var Ws = H(), tt = je(), Br = Ne(), Is = H();
 	Object.defineProperty(exports, "escape", {
 		enumerable: !0,
 		get: function() {
@@ -5579,9 +4251,8 @@ while (this[ms](this[zt]()) && this[T].length);
 	});
 	exports.glob.glob = exports.glob;
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@gar+promise-retry@1.0.3/node_modules/@gar/promise-retry/lib/retry.js
-var require_retry = /* @__PURE__ */ require_rolldown_runtime.__commonJSMin(((exports, module) => {
+// ../../node_modules/.pnpm/@gar+promise-retry@1.0.3/node_modules/@gar/promise-retry/lib/retry.js
+var require_retry = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var RetryOperation = class {
 		#attempts = 1;
 		#cachedTimeouts = null;
@@ -5597,7 +4268,7 @@ var require_retry = /* @__PURE__ */ require_rolldown_runtime.__commonJSMin(((exp
 			this.#originalTimeouts = [...timeouts];
 			this.#timeouts = [...timeouts];
 			this.#unref = options.unref;
-			this.#maxRetryTime = options.maxRetryTime || Infinity;
+			this.#maxRetryTime = options.maxRetryTime || 1e400;
 			if (options.forever) this.#cachedTimeouts = [...this.#timeouts];
 		}
 		get timeouts() {
@@ -5664,9 +4335,8 @@ var require_retry = /* @__PURE__ */ require_rolldown_runtime.__commonJSMin(((exp
 	};
 	module.exports = { RetryOperation };
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/@gar+promise-retry@1.0.3/node_modules/@gar/promise-retry/lib/index.js
-var require_lib = /* @__PURE__ */ require_rolldown_runtime.__commonJSMin(((exports, module) => {
+// ../../node_modules/.pnpm/@gar+promise-retry@1.0.3/node_modules/@gar/promise-retry/lib/index.js
+var require_lib = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const { RetryOperation } = require_retry();
 	const createTimeout = (attempt, opts) => Math.min(Math.round((1 + (opts.randomize ? Math.random() : 0)) * Math.max(opts.minTimeout, 1) * Math.pow(opts.factor, attempt)), opts.maxTimeout);
 	const isRetryError = (err) => err?.code === "EPROMISERETRY" && Object.hasOwn(err, "retried");
@@ -5674,7 +4344,7 @@ var require_lib = /* @__PURE__ */ require_rolldown_runtime.__commonJSMin(((expor
 		let timeouts = [];
 		if (options instanceof Array) timeouts = [...options];
 		else {
-			if (options.retries === Infinity) {
+			if (options.retries === 1e400) {
 				options.forever = true;
 				delete options.retries;
 			}
@@ -5682,7 +4352,7 @@ var require_lib = /* @__PURE__ */ require_rolldown_runtime.__commonJSMin(((expor
 				retries: 10,
 				factor: 2,
 				minTimeout: 1e3,
-				maxTimeout: Infinity,
+				maxTimeout: 1e400,
 				randomize: false,
 				...options
 			};
@@ -5715,9 +4385,8 @@ var require_lib = /* @__PURE__ */ require_rolldown_runtime.__commonJSMin(((expor
 	};
 	module.exports = { promiseRetry };
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/balanced-match@4.0.4/node_modules/balanced-match/dist/commonjs/index.js
-var require_commonjs$2 = /* @__PURE__ */ require_rolldown_runtime.__commonJSMin(((exports) => {
+// ../../node_modules/.pnpm/balanced-match@4.0.4/node_modules/balanced-match/dist/commonjs/index.js
+var require_commonjs$2 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.range = exports.balanced = void 0;
 	const balanced = (a, b, str) => {
@@ -5769,23 +4438,25 @@ var require_commonjs$2 = /* @__PURE__ */ require_rolldown_runtime.__commonJSMin(
 	};
 	exports.range = range;
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/brace-expansion@5.0.9/node_modules/brace-expansion/dist/commonjs/index.js
-var require_commonjs$1 = /* @__PURE__ */ require_rolldown_runtime.__commonJSMin(((exports) => {
+// ../../node_modules/.pnpm/brace-expansion@5.1.6/node_modules/brace-expansion/dist/commonjs/index.js
+var require_commonjs$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
-	exports.EXPANSION_MAX_LENGTH = exports.EXPANSION_MAX = void 0;
+	exports.EXPANSION_MAX_STEPS = exports.EXPANSION_MAX_REWRITES = exports.EXPANSION_MAX_DEPTH = exports.EXPANSION_MAX_LENGTH = exports.EXPANSION_MAX = void 0;
 	exports.expand = expand;
+	exports.default = expand;
 	const balanced_match_1 = require_commonjs$2();
-	const escSlash = "\0SLASH" + Math.random() + "\0";
-	const escOpen = "\0OPEN" + Math.random() + "\0";
-	const escClose = "\0CLOSE" + Math.random() + "\0";
-	const escComma = "\0COMMA" + Math.random() + "\0";
-	const escPeriod = "\0PERIOD" + Math.random() + "\0";
+	const escSlash = "\0SLASH" + Math.random().toFixed(16) + "";
+	const escOpen = "\0OPEN" + Math.random().toFixed(16) + "";
+	const escClose = "\0CLOSE" + Math.random().toFixed(16) + "";
+	const escComma = "\0COMMA" + Math.random().toFixed(16) + "";
+	const escPeriod = "\0PERIOD" + Math.random().toFixed(16) + "";
+	const escRewrittenClose = "\0RCLOS" + Math.random().toFixed(16) + "";
 	const escSlashPattern = new RegExp(escSlash, "g");
 	const escOpenPattern = new RegExp(escOpen, "g");
 	const escClosePattern = new RegExp(escClose, "g");
 	const escCommaPattern = new RegExp(escComma, "g");
 	const escPeriodPattern = new RegExp(escPeriod, "g");
+	const escRewrittenClosePattern = new RegExp(escRewrittenClose, "g");
 	const slashPattern = /\\\\/g;
 	const openPattern = /\\{/g;
 	const closePattern = /\\}/g;
@@ -5793,41 +4464,192 @@ var require_commonjs$1 = /* @__PURE__ */ require_rolldown_runtime.__commonJSMin(
 	const periodPattern = /\\\./g;
 	exports.EXPANSION_MAX = 1e5;
 	exports.EXPANSION_MAX_LENGTH = 4e6;
+	exports.EXPANSION_MAX_DEPTH = 1e3;
+	exports.EXPANSION_MAX_REWRITES = 1e3;
+	exports.EXPANSION_MAX_STEPS = 2e7;
+	const CALL_STEPS = 16;
 	function numeric(str) {
 		return !isNaN(str) ? parseInt(str, 10) : str.charCodeAt(0);
 	}
 	function escapeBraces(str) {
+		if (str.indexOf("\\") === -1) return str;
 		return str.replace(slashPattern, escSlash).replace(openPattern, escOpen).replace(closePattern, escClose).replace(commaPattern, escComma).replace(periodPattern, escPeriod);
 	}
 	function unescapeBraces(str) {
-		return str.replace(escSlashPattern, "\\").replace(escOpenPattern, "{").replace(escClosePattern, "}").replace(escCommaPattern, ",").replace(escPeriodPattern, ".");
+		if (str.indexOf("\0") === -1) return str;
+		return str.replace(escSlashPattern, "\\").replace(escOpenPattern, "{").replace(escClosePattern, "}").replace(escRewrittenClosePattern, "}").replace(escCommaPattern, ",").replace(escPeriodPattern, ".");
+	}
+	function pushAll(target, items) {
+		for (let i = 0; i < items.length; i++) target.push(items[i]);
+	}
+	function unescapedLength(str, budget) {
+		return budget.escaped || budget.rewrote ? unescapeBraces(str).length : str.length;
+	}
+	function balancedWithBudget(str, masked, budget) {
+		if (budget.remaining < 0) return;
+		const r = (0, balanced_match_1.range)("{", "}", masked);
+		const unmatched = r !== void 0 && masked.indexOf("{") < r[0];
+		budget.remaining -= r && !unmatched ? r[1] + 1 : str.length;
+		if (!r || budget.remaining < 0) return;
+		return {
+			end: r[1],
+			pre: str.slice(0, r[0]),
+			body: str.slice(r[0] + 1, r[1]),
+			post: str.slice(r[1] + 1),
+			unmatched
+		};
+	}
+	function maskUnmatchedOpens(masked, budget) {
+		budget.remaining -= masked.length;
+		const open = [];
+		for (let i = 0; i < masked.length; i++) {
+			const c = masked.charCodeAt(i);
+			if (c === 123) open.push(i);
+			else if (c === 125 && open.length) open.pop();
+		}
+		let out = "";
+		let last = 0;
+		for (let i = 0; i < open.length; i++) {
+			const at = open[i];
+			out += masked.slice(last, at) + "\0";
+			last = at + 1;
+		}
+		return out + masked.slice(last);
+	}
+	function commaSetFollows(str, budget) {
+		budget.remaining -= str.length;
+		if (budget.remaining < 0) return false;
+		let close = false;
+		for (let i = str.length - 1; i >= 0; i--) {
+			const c = str.charCodeAt(i);
+			if (c === 125) close = true;
+			else if (c === 10 || c === 13 || c === 8232 || c === 8233) close = false;
+			else if (c === 44 && close && str.charCodeAt(i + 1) !== 44) return true;
+		}
+		return false;
+	}
+	const numericSequencePattern = /^[-+]?\d+\.\.[-+]?\d+(?:\.\.[-+]?\d+)?$/;
+	const alphaSequencePattern = /^[a-zA-Z]\.\.[a-zA-Z](?:\.\.[-+]?\d+)?$/;
+	function scanLiteralBody(body, maxInnerDepth, budget) {
+		if (body.indexOf("..") === -1) return "none";
+		budget.remaining -= body.length;
+		if (budget.remaining < 0) return "none";
+		const frames = [];
+		let hasNested = false;
+		for (let i = 0; i < body.length; i++) {
+			const c = body.charCodeAt(i);
+			if (c === 123) {
+				const top = frames[frames.length - 1];
+				if (top) top.hasChild = true;
+				frames.push({
+					start: i,
+					dollar: i > 0 && body.charCodeAt(i - 1) === 36,
+					hasChild: false,
+					hasSeqDots: false,
+					hasValid: false
+				});
+			} else if (c === 125) {
+				const frame = frames.pop();
+				/* c8 ignore start */
+				if (!frame) continue;
+				/* c8 ignore stop */
+				const frameDepth = frames.length + 1;
+				let expands = false;
+				if (!frame.dollar) {
+					if (frame.hasChild) expands = !frame.hasSeqDots && frame.hasValid;
+					else if (frame.hasSeqDots && frameDepth <= maxInnerDepth) {
+						const inner = body.slice(frame.start + 1, i);
+						expands = numericSequencePattern.test(inner) || alphaSequencePattern.test(inner);
+					}
+				}
+				if (expands) {
+					const parent = frames[frames.length - 1];
+					if (parent) parent.hasValid = true;
+					else hasNested = true;
+				}
+			} else if (c === 46 && body.charCodeAt(i + 1) === 46) {
+				const top = frames[frames.length - 1];
+				if (!top) {
+					if (i + 2 < body.length && !body.startsWith(escRewrittenClose, i + 2)) return "topLevelSeq";
+				} else if (body.charCodeAt(i + 2) !== 125 && !body.startsWith(escRewrittenClose, i + 2)) top.hasSeqDots = true;
+			}
+		}
+		return hasNested ? "nestedSeq" : "none";
+	}
+	function runsPast(str, budget) {
+		const limit = Math.min(str.length, budget.remaining + 1);
+		let depth = 0;
+		let separated = false;
+		for (let i = 0; i < limit; i++) {
+			const c = str.charCodeAt(i);
+			if (c === 123) depth++;
+			else if (c === 125) {
+				if (depth > 0) depth--;
+				else if (separated) {
+					budget.remaining -= i + 1;
+					return i;
+				}
+			} else if (depth === 0) {
+				if (c === 44 || c === 46 && str.charCodeAt(i + 1) === 46 && str.charCodeAt(i + 2) !== 125 && !str.startsWith(escRewrittenClose, i + 2)) separated = true;
+			}
+		}
+		budget.remaining -= str.length;
+		return -1;
 	}
 	/**
 	* Basically just str.split(","), but handling cases
 	* where we have nested braced sections, which should be
 	* treated as individual members, like {a,{b,c},d}
+	*
+	* Returns `undefined` if the step budget runs out before the whole set is
+	* split, since splitting what is left on every comma would tear apart the
+	* nested sets it still holds.
 	*/
-	function parseCommaParts(str) {
-		if (!str) return [""];
+	function parseCommaParts(str, budget) {
 		const parts = [];
-		const m = (0, balanced_match_1.balanced)("{", "}", str);
-		if (!m) return str.split(",");
-		const { pre, body, post } = m;
-		const p = pre.split(",");
-		p[p.length - 1] += "{" + body + "}";
-		const postParts = parseCommaParts(post);
-		if (post.length) {
-			p[p.length - 1] += postParts.shift();
-			p.push.apply(p, postParts);
+		let carry = "";
+		for (;;) {
+			const m = balancedWithBudget(str, str, budget);
+			if (budget.remaining < 0) return;
+			if (!m) {
+				const tail = str.split(",");
+				tail[0] = carry + tail[0];
+				pushAll(parts, tail);
+				return parts;
+			}
+			const { pre, body, post } = m;
+			const p = pre.split(",");
+			p[0] = carry + p[0];
+			p[p.length - 1] += "{" + body + "}";
+			if (!post.length) {
+				pushAll(parts, p);
+				return parts;
+			}
+			carry = p.pop();
+			pushAll(parts, p);
+			str = post;
 		}
-		parts.push.apply(parts, p);
-		return parts;
+	}
+	function bound(value, fallback) {
+		return value === void 0 || isNaN(value) ? fallback : value;
 	}
 	function expand(str, options = {}) {
 		if (!str) return [];
-		const { max = exports.EXPANSION_MAX, maxLength = exports.EXPANSION_MAX_LENGTH } = options;
+		const max = bound(options.max, exports.EXPANSION_MAX);
+		const maxLength = bound(options.maxLength, exports.EXPANSION_MAX_LENGTH);
+		const maxDepth = bound(options.maxDepth, exports.EXPANSION_MAX_DEPTH);
+		const maxRewrites = bound(options.maxRewrites, exports.EXPANSION_MAX_REWRITES);
+		const maxSteps = bound(options.maxSteps, exports.EXPANSION_MAX_STEPS);
 		if (str.slice(0, 2) === "{}") str = "\\{\\}" + str.slice(2);
-		return expand_(escapeBraces(str), max, maxLength, true).map(unescapeBraces);
+		const escaped = escapeBraces(str);
+		const budget = {
+			remaining: maxSteps,
+			rewrote: false,
+			escaped: escaped !== str
+		};
+		const out = expand_(escaped, max, maxLength, maxDepth, 0, maxRewrites, budget, true);
+		if (escaped === str && !budget.rewrote) return out;
+		return out.map(unescapeBraces);
 	}
 	function embrace(str) {
 		return "{" + str + "}";
@@ -5841,20 +4663,38 @@ var require_commonjs$1 = /* @__PURE__ */ require_rolldown_runtime.__commonJSMin(
 	function gte(i, y) {
 		return i >= y;
 	}
-	function combine(acc, pre, values, max, maxLength, dropEmpties) {
+	function combine(acc, accLengths, pre, values, max, maxLength, dropEmpties, budget, lengths = []) {
 		const out = [];
 		let length = 0;
-		for (let a = 0; a < acc.length; a++) for (let v = 0; v < values.length; v++) {
-			if (out.length >= max) return out;
-			const expansion = acc[a] + pre + values[v];
-			if (dropEmpties && !expansion) continue;
-			if (length + expansion.length > maxLength) return out;
-			out.push(expansion);
-			length += expansion.length;
+		let nonEmpty;
+		const measure = budget.escaped || budget.rewrote;
+		const preLength = unescapedLength(pre, budget);
+		const valueLengths = [];
+		const nonEmptyLengths = [];
+		outer: for (let a = 0; a < acc.length; a++) {
+			const prefix = acc[a] + pre;
+			const prefixLength = measure ? (accLengths[a] ?? acc[a].length) + preLength : prefix.length;
+			let vs = values;
+			let vLengths = valueLengths;
+			if (dropEmpties && !prefix) {
+				if (!nonEmpty) nonEmpty = values.filter((v) => v);
+				vs = nonEmpty;
+				vLengths = nonEmptyLengths;
+			}
+			for (let v = 0; v < vs.length; v++) {
+				if (out.length >= max) break outer;
+				const value = vs[v];
+				const expansionLength = prefixLength + (measure ? vLengths[v] ??= unescapeBraces(value).length : value.length);
+				if (length + expansionLength > maxLength) break outer;
+				out.push(prefix + value);
+				if (measure) lengths.push(expansionLength);
+				length += expansionLength;
+			}
 		}
+		budget.remaining -= out.length;
 		return out;
 	}
-	function expandSequence(body, isAlphaSequence, max, maxLength) {
+	function expandSequence(body, isAlphaSequence, max, maxLength, budget) {
 		const n = body.split(/\.\./);
 		const N = [];
 		/* c8 ignore start */
@@ -5869,9 +4709,12 @@ var require_commonjs$1 = /* @__PURE__ */ require_rolldown_runtime.__commonJSMin(
 			incr *= -1;
 			test = gte;
 		}
-		const pad = n.some(isPadded);
+		const pad = isPadded(n[0]) || isPadded(n[1]);
+		const cost = pad ? width : 1;
 		let length = 0;
 		for (let i = x; test(i, y) && N.length < max; i += incr) {
+			budget.remaining -= cost;
+			if (budget.remaining < 0) return;
 			let c;
 			if (isAlphaSequence) {
 				c = String.fromCharCode(i);
@@ -5893,76 +4736,152 @@ var require_commonjs$1 = /* @__PURE__ */ require_rolldown_runtime.__commonJSMin(
 		}
 		return N;
 	}
-	function expand_(str, max, maxLength, isTop) {
+	function expand_(str, max, maxLength, maxDepth, depth, maxRewrites, budget, isTop) {
+		budget.remaining -= CALL_STEPS;
+		if (depth > maxDepth) return [str];
 		let acc = [""];
+		let accLengths = [];
+		let rewrites = 0;
 		let dropEmpties = false;
 		let firstGroup = true;
+		let masked = str;
+		let noCommaSet = false;
+		let noRunsPast = false;
+		let pending = "";
 		for (;;) {
-			const m = (0, balanced_match_1.balanced)("{", "}", str);
-			if (!m) return combine(acc, str, [""], max, maxLength, dropEmpties);
-			const pre = m.pre;
-			if (/\$$/.test(pre)) {
-				acc = combine(acc, pre + "{" + m.body + "}", [""], max, maxLength, dropEmpties && !m.post.length);
+			const m = balancedWithBudget(str, masked, budget);
+			if (!m) {
+				const tail = pending + str;
+				return combine(acc, accLengths, tail, [""], max, maxLength, dropEmpties, budget);
+			}
+			if (m.unmatched) masked = maskUnmatchedOpens(masked, budget);
+			const pre = pending + m.pre;
+			const literal = () => combine(acc, accLengths, pre + "{" + m.body + "}" + m.post, [""], max, maxLength, dropEmpties, budget);
+			if (/\$$/.test(m.pre)) {
+				pending = "";
+				const lengths = [];
+				acc = combine(acc, accLengths, pre + "{" + m.body + "}", [""], max, maxLength, dropEmpties && !m.post.length, budget, lengths);
+				accLengths = lengths;
 				firstGroup = false;
 				if (!m.post.length) break;
 				str = m.post;
+				masked = masked.slice(m.end + 1);
 				continue;
 			}
-			const isNumericSequence = /^-?\d+\.\.-?\d+(?:\.\.-?\d+)?$/.test(m.body);
-			const isAlphaSequence = /^[a-zA-Z]\.\.[a-zA-Z](?:\.\.-?\d+)?$/.test(m.body);
+			const isNumericSequence = numericSequencePattern.test(m.body);
+			const isAlphaSequence = alphaSequencePattern.test(m.body);
 			const isSequence = isNumericSequence || isAlphaSequence;
 			const isOptions = m.body.indexOf(",") >= 0;
 			if (!isSequence && !isOptions) {
-				if (m.post.match(/,(?!,).*\}/)) {
-					str = m.pre + "{" + m.body + escClose + m.post;
-					isTop = true;
+				const bodyInfo = scanLiteralBody(m.body, maxDepth - depth, budget);
+				if (budget.remaining < 0) return literal();
+				if (m.post.length && bodyInfo !== "topLevelSeq") {
+					if (!noCommaSet && rewrites < maxRewrites) {
+						if (commaSetFollows(m.post, budget)) {
+							rewrites++;
+							budget.rewrote = true;
+							str = m.pre + "{" + m.body + escRewrittenClose + m.post;
+							masked = masked.slice(0, m.end) + escRewrittenClose + masked.slice(m.end + 1);
+							isTop = true;
+							continue;
+						}
+						if (budget.remaining < 0) return literal();
+						noCommaSet = true;
+					}
+					if (!noRunsPast) {
+						const past = runsPast(m.post, budget);
+						if (budget.remaining < 0) return literal();
+						if (past >= 0) {
+							firstGroup = false;
+							pending = pre + "{" + m.body + "}" + m.post.slice(0, past + 1);
+							str = m.post.slice(past + 1);
+							masked = masked.slice(m.end + 1 + past + 1);
+							continue;
+						}
+						noRunsPast = true;
+					}
+				}
+				if (bodyInfo === "nestedSeq") {
+					const inner = expand_(m.body, max, maxLength, maxDepth, depth + 1, maxRewrites, budget, false);
+					if (budget.remaining < 0) return literal();
+					pending = "";
+					firstGroup = false;
+					const lengths = [];
+					const next = combine(acc, accLengths, pre, inner.map(embrace), max, maxLength, dropEmpties && !m.post.length, budget, lengths);
+					if (budget.remaining < 0) return literal();
+					acc = next;
+					accLengths = lengths;
+					if (!m.post.length) break;
+					str = m.post;
+					masked = masked.slice(m.end + 1);
 					continue;
 				}
-				return combine(acc, pre + "{" + m.body + "}" + m.post, [""], max, maxLength, dropEmpties);
+				firstGroup = false;
+				pending = pre + "{" + m.body + "}";
+				str = m.post;
+				masked = masked.slice(m.end + 1);
+				continue;
 			}
+			pending = "";
 			if (firstGroup) {
 				dropEmpties = isTop && !isSequence;
 				firstGroup = false;
 			}
 			let values;
-			if (isSequence) values = expandSequence(m.body, isAlphaSequence, max, maxLength);
-			else {
-				let n = parseCommaParts(m.body);
+			if (isSequence) {
+				values = expandSequence(m.body, isAlphaSequence, max, maxLength, budget);
+				if (!values) return literal();
+			} else {
+				let n = parseCommaParts(m.body, budget);
+				if (!n) return literal();
 				if (n.length === 1 && n[0] !== void 0) {
-					n = expand_(n[0], max, maxLength, false).map(embrace);
+					n = expand_(n[0], max, maxLength, maxDepth, depth + 1, maxRewrites, budget, false).map(embrace);
+					if (budget.remaining < 0) return literal();
 					/* c8 ignore start */
 					if (n.length === 1) {
-						acc = combine(acc, pre + n[0], [""], max, maxLength, dropEmpties && !m.post.length);
+						const lengths = [];
+						const next = combine(acc, accLengths, pre + n[0], [""], max, maxLength, dropEmpties && !m.post.length, budget, lengths);
+						if (budget.remaining < 0) return literal();
+						acc = next;
+						accLengths = lengths;
 						if (!m.post.length) break;
 						str = m.post;
+						masked = masked.slice(m.end + 1);
 						continue;
 					}
+					/* c8 ignore stop */
 				}
 				let dropsEmpties = dropEmpties && !m.post.length && !pre;
 				for (let d = 0; dropsEmpties && d < acc.length; d++) if (acc[d]) dropsEmpties = false;
 				values = [];
 				let valuesLength = 0;
 				outer: for (let j = 0; j < n.length; j++) {
-					const expanded = expand_(n[j], max, maxLength, false);
+					const expanded = expand_(n[j], max, maxLength, maxDepth, depth + 1, maxRewrites, budget, false);
+					if (budget.remaining < 0) return literal();
 					for (let k = 0; k < expanded.length; k++) {
 						const v = expanded[k];
 						if (dropsEmpties && !v) continue;
-						if (values.length >= max || valuesLength + v.length > maxLength) break outer;
+						const vLength = unescapedLength(v, budget);
+						if (values.length >= max || valuesLength + vLength > maxLength) break outer;
 						values.push(v);
-						valuesLength += v.length;
+						valuesLength += vLength;
 					}
 				}
 			}
-			acc = combine(acc, pre, values, max, maxLength, dropEmpties && !m.post.length);
+			const lengths = [];
+			const next = combine(acc, accLengths, pre, values, max, maxLength, dropEmpties && !m.post.length, budget, lengths);
+			if (budget.remaining < 0) return literal();
+			acc = next;
+			accLengths = lengths;
 			if (!m.post.length) break;
 			str = m.post;
+			masked = masked.slice(m.end + 1);
 		}
 		return acc;
 	}
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/minimatch@10.2.5/node_modules/minimatch/dist/commonjs/assert-valid-pattern.js
-var require_assert_valid_pattern = /* @__PURE__ */ require_rolldown_runtime.__commonJSMin(((exports) => {
+// ../../node_modules/.pnpm/minimatch@10.2.5/node_modules/minimatch/dist/commonjs/assert-valid-pattern.js
+var require_assert_valid_pattern = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.assertValidPattern = void 0;
 	const MAX_PATTERN_LENGTH = 65536;
@@ -5972,9 +4891,8 @@ var require_assert_valid_pattern = /* @__PURE__ */ require_rolldown_runtime.__co
 	};
 	exports.assertValidPattern = assertValidPattern;
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/minimatch@10.2.5/node_modules/minimatch/dist/commonjs/brace-expressions.js
-var require_brace_expressions = /* @__PURE__ */ require_rolldown_runtime.__commonJSMin(((exports) => {
+// ../../node_modules/.pnpm/minimatch@10.2.5/node_modules/minimatch/dist/commonjs/brace-expressions.js
+var require_brace_expressions = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.parseClass = void 0;
 	const posixClasses = {
@@ -6101,9 +5019,8 @@ var require_brace_expressions = /* @__PURE__ */ require_rolldown_runtime.__commo
 	};
 	exports.parseClass = parseClass;
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/minimatch@10.2.5/node_modules/minimatch/dist/commonjs/unescape.js
-var require_unescape = /* @__PURE__ */ require_rolldown_runtime.__commonJSMin(((exports) => {
+// ../../node_modules/.pnpm/minimatch@10.2.5/node_modules/minimatch/dist/commonjs/unescape.js
+var require_unescape = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.unescape = void 0;
 	/**
@@ -6131,9 +5048,8 @@ var require_unescape = /* @__PURE__ */ require_rolldown_runtime.__commonJSMin(((
 	};
 	exports.unescape = unescape;
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/minimatch@10.2.5/node_modules/minimatch/dist/commonjs/ast.js
-var require_ast = /* @__PURE__ */ require_rolldown_runtime.__commonJSMin(((exports) => {
+// ../../node_modules/.pnpm/minimatch@10.2.5/node_modules/minimatch/dist/commonjs/ast.js
+var require_ast = /* @__PURE__ */ __commonJSMin(((exports) => {
 	var _a;
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.AST = void 0;
@@ -6393,7 +5309,9 @@ var require_ast = /* @__PURE__ */ require_rolldown_runtime.__commonJSMin(((expor
 					continue;
 				}
 				/* c8 ignore stop */
-				if (!opt.noext && isExtglobType(c) && str.charAt(i) === "(" && (extDepth <= maxDepth || ast && ast.#canAdoptType(c))) {
+				if (!opt.noext && isExtglobType(c) && str.charAt(i) === "(" && 
+				/* c8 ignore start - the maxDepth is sufficient here */
+				(extDepth <= maxDepth || ast && ast.#canAdoptType(c))) {
 					const depthAdd = ast && ast.#canAdoptType(c) ? 0 : 1;
 					part.push(acc);
 					acc = "";
@@ -6647,9 +5565,8 @@ var require_ast = /* @__PURE__ */ require_rolldown_runtime.__commonJSMin(((expor
 	exports.AST = AST;
 	_a = AST;
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/minimatch@10.2.5/node_modules/minimatch/dist/commonjs/escape.js
-var require_escape = /* @__PURE__ */ require_rolldown_runtime.__commonJSMin(((exports) => {
+// ../../node_modules/.pnpm/minimatch@10.2.5/node_modules/minimatch/dist/commonjs/escape.js
+var require_escape = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.escape = void 0;
 	/**
@@ -6670,9 +5587,8 @@ var require_escape = /* @__PURE__ */ require_rolldown_runtime.__commonJSMin(((ex
 	};
 	exports.escape = escape;
 }));
-//#endregion
-//#region ../../node_modules/.pnpm/minimatch@10.2.5/node_modules/minimatch/dist/commonjs/index.js
-var require_commonjs = /* @__PURE__ */ require_rolldown_runtime.__commonJSMin(((exports) => {
+// ../../node_modules/.pnpm/minimatch@10.2.5/node_modules/minimatch/dist/commonjs/index.js
+var require_commonjs = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.unescape = exports.escape = exports.AST = exports.Minimatch = exports.match = exports.makeRe = exports.braceExpand = exports.defaults = exports.filter = exports.GLOBSTAR = exports.sep = exports.minimatch = void 0;
 	const brace_expansion_1 = require_commonjs$1();
@@ -7198,6 +6114,7 @@ var require_commonjs = /* @__PURE__ */ require_rolldown_runtime.__commonJSMin(((
 			if (fi === fl && pi === pl) return true;
 			else if (fi === fl) return partial;
 			else if (pi === pl) return fi === fl - 1 && file[fi] === "";
+			/* c8 ignore start */
 			else throw new Error("wtf?");
 			/* c8 ignore stop */
 		}
@@ -7262,6 +6179,7 @@ var require_commonjs = /* @__PURE__ */ require_rolldown_runtime.__commonJSMin(((
 			if (this.negate) re = "^(?!" + re + ").+$";
 			try {
 				this.regexp = new RegExp(re, [...flags].join(""));
+				/* c8 ignore start */
 			} catch {
 				this.regexp = false;
 			}
@@ -7330,64 +6248,6 @@ var require_commonjs = /* @__PURE__ */ require_rolldown_runtime.__commonJSMin(((
 	exports.minimatch.escape = escape_js_1.escape;
 	exports.minimatch.unescape = unescape_js_1.unescape;
 }));
-//#endregion
-Object.defineProperty(exports, "require_clean", {
-	enumerable: true,
-	get: function() {
-		return require_clean;
-	}
-});
-Object.defineProperty(exports, "require_commonjs", {
-	enumerable: true,
-	get: function() {
-		return require_commonjs;
-	}
-});
-Object.defineProperty(exports, "require_index_min", {
-	enumerable: true,
-	get: function() {
-		return require_index_min;
-	}
-});
-Object.defineProperty(exports, "require_index_min$1", {
-	enumerable: true,
-	get: function() {
-		return require_index_min$1;
-	}
-});
-Object.defineProperty(exports, "require_lib", {
-	enumerable: true,
-	get: function() {
-		return require_lib;
-	}
-});
-Object.defineProperty(exports, "require_lib$1", {
-	enumerable: true,
-	get: function() {
-		return require_lib$1;
-	}
-});
-Object.defineProperty(exports, "require_satisfies", {
-	enumerable: true,
-	get: function() {
-		return require_satisfies;
-	}
-});
-Object.defineProperty(exports, "require_semver", {
-	enumerable: true,
-	get: function() {
-		return require_semver;
-	}
-});
-Object.defineProperty(exports, "require_valid", {
-	enumerable: true,
-	get: function() {
-		return require_valid;
-	}
-});
-Object.defineProperty(exports, "require_valid$1", {
-	enumerable: true,
-	get: function() {
-		return require_valid$1;
-	}
-});
+export { require_commonjs, require_index_min, require_index_min$1, require_lib, require_lib$1 };
+
+//# sourceMappingURL=commonjs-b048ab9f.js.map

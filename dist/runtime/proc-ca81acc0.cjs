@@ -1,15 +1,9 @@
-const require_rolldown_runtime = require("./rolldown-runtime-BGT596CS.cjs");
+const require_rolldown_runtime = require("./rolldown-runtime-15335311.cjs");
 let node_child_process = require("node:child_process");
-let node_path = require("node:path");
 let node_fs = require("node:fs");
-//#region src/state/proc.ts
-var proc_exports = /* @__PURE__ */ require_rolldown_runtime.__exportAll({
-	isLive: () => isLive,
-	ownIdentity: () => ownIdentity,
-	powershellPath: () => powershellPath,
-	shellBinary: () => shellBinary,
-	startIdentity: () => startIdentity
-});
+let node_path = require("node:path");
+// src/state/proc.ts
+var proc_exports = /* @__PURE__ */ require_rolldown_runtime.__exportAll({ startIdentity: () => startIdentity });
 function powershellPath(env = process.env) {
 	return (0, node_path.join)(env["SystemRoot"] ?? "C:\\Windows", "System32", "WindowsPowerShell", "v1.0", "powershell.exe");
 }
@@ -94,7 +88,6 @@ function isLive(identity, platform = process.platform) {
 	const current = startIdentity(identity.pid, platform);
 	return current === null || current === identity.start;
 }
-//#endregion
 Object.defineProperty(exports, "isLive", {
 	enumerable: true,
 	get: function() {

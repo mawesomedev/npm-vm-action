@@ -1,8 +1,8 @@
-const require_messages = require("./messages-vUDkl1-0.cjs");
-const require_install = require("./install-C_M5WK98.cjs");
-let node_path = require("node:path");
 let node_fs = require("node:fs");
-//#region src/project.ts
+let node_path = require("node:path");
+const require_messages = require("./messages-eb3f1874.cjs");
+const require_install = require("./install-ac45a0c4.cjs");
+// src/project.ts
 const BOOLEANS = /* @__PURE__ */ new Set(["global", "workspaces"]);
 const SHORTHANDS = {
 	C: "prefix",
@@ -177,8 +177,7 @@ function findProject(argv, cwd, env = process.env) {
 		cliPrefix: null
 	};
 }
-//#endregion
-//#region src/index.ts
+// src/index.ts
 /** Resolves the npm to run for `argv` in `cwd` (spec section 5); writes only under the cache, spawns npm only as the transport. */
 function resolveNpm(argv, cwd, options = {}) {
 	const env = options.env ?? process.env;
@@ -293,7 +292,6 @@ function readSpecs(file) {
 function nonEmpty(value) {
 	return value !== void 0 && value !== "";
 }
-//#endregion
 Object.defineProperty(exports, "findProject", {
 	enumerable: true,
 	get: function() {

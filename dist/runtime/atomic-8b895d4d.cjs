@@ -1,7 +1,7 @@
-const require_lease = require("./lease-HBD4CmBx.cjs");
-let node_path = require("node:path");
 let node_fs = require("node:fs");
-//#region src/state/atomic.ts
+let node_path = require("node:path");
+const require_lease = require("./lease-ff3a55d9.cjs");
+// src/state/atomic.ts
 const RETRY_CODES = /* @__PURE__ */ new Set([
 	"EBUSY",
 	"EPERM",
@@ -61,7 +61,6 @@ function removeWithRetry(path) {
 		force: true
 	}));
 }
-//#endregion
 Object.defineProperty(exports, "atomicRename", {
 	enumerable: true,
 	get: function() {

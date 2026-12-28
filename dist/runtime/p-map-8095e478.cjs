@@ -1,5 +1,6 @@
-import { n as __esmMin } from "./rolldown-runtime-CbG-q-O0.js";
-//#region ../../node_modules/.pnpm/p-map@7.0.4/node_modules/p-map/index.js
+Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
+const require_rolldown_runtime = require("./rolldown-runtime-15335311.cjs");
+// ../../node_modules/.pnpm/p-map@7.0.4/node_modules/p-map/index.js
 async function pMap(iterable, mapper, { concurrency = Number.POSITIVE_INFINITY, stopOnError = true, signal } = {}) {
 	return new Promise((resolve_, reject_) => {
 		if (iterable[Symbol.iterator] === void 0 && iterable[Symbol.asyncIterator] === void 0) throw new TypeError(`Expected \`input\` to be either an \`Iterable\` or \`AsyncIterable\`, got (${typeof iterable})`);
@@ -98,10 +99,7 @@ async function pMap(iterable, mapper, { concurrency = Number.POSITIVE_INFINITY, 
 	});
 }
 var pMapSkip;
-//#endregion
-__esmMin((() => {
+require_rolldown_runtime.__esmMin((() => {
 	pMapSkip = Symbol("skip");
 }))();
-export { pMap as default };
-
-//# sourceMappingURL=p-map-CGpa6KYX.js.map
+exports.default = pMap;
